@@ -1,5 +1,6 @@
 ---
 import UiIcon from './UiIcon.astro';
+import { url } from '../utils/site.mjs';
 
 const { lang = 'es' } = Astro.props;
 const en = lang === 'en';
@@ -21,12 +22,17 @@ const stops = [
     </li>)}</ol>
     <a href={campus + 'campus'}>{en ? 'Full official UNT map' : 'Mapa oficial completo de la UNT'}</a>
   </div>
+  <figure>
+    <img src={url('assets/contact/croquis-unt.svg')} width="440" height="440" loading="lazy" alt={en ? 'Campus map marking the faculty (1) and the astronomical observatory (2)' : 'Croquis con la Facultad (1) y el Observatorio Astronómico (2) señalados'} />
+  </figure>
 </section>
 <style>
-.contact-map { grid-column: 1 / -1;  }
+.contact-map { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: center; gap: 1.5rem; }
 .contact-map ol { display: grid; gap: 1em; }
 .contact-map li::marker { font-weight: 700; color: #23478c; }
 .contact-map li:nth-child(2)::marker { color: #9c5905; }
 .map-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
 .map-links svg { vertical-align: middle; }
+.contact-map figure { margin: 0; }
+.contact-map img { width: 100%; max-width: 440px; height: auto; border: 1px solid var(--border); border-radius: .7rem; }
 </style>
