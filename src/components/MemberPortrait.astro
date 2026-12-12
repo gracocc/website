@@ -7,6 +7,6 @@ const portrait = memberPortrait(member.slug);
 const alt = (lang==='en'?'Portrait of ':'Retrato de ')+member.name;
 const initials = member.name.split(/\s+/).slice(0,2).map(word=>word[0]).join('');
 ---
-{portrait?.local ? <figure class="review-portrait member-portrait portrait-watermark"><img class:list={{'portrait-close': member.slug === 'ana-belen-de-los-angeles-ordonez-rengifo'}} src={url(portrait.local)} {alt} loading="lazy" decoding="async" /></figure>
+{portrait?.local ? <figure class="review-portrait member-portrait portrait-watermark"><img src={url(portrait.local)} {alt} loading="lazy" decoding="async" /></figure>
   : portrait?.archived ? <ReviewImage file={portrait.archived} variant="review-portrait portrait-watermark" altOverride={alt} />
   : <div class="review-portrait member-portrait member-portrait-placeholder" aria-hidden="true">{initials}</div>}
