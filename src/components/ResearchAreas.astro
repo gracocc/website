@@ -1,0 +1,22 @@
+---
+import ReviewImage from './ReviewImage.astro';
+import ResearchIllustration from './ResearchIllustration.astro';
+import {reviewMedia} from '../utils/review.mjs';
+const {items,lang='es'}=Astro.props;
+const en=lang==='en';
+const sections=en?['Projects','Working groups','Topics','Collaborations']:['Proyectos','Grupos de trabajo','Temas','Colaboraciones'];
+---
+<section class="wrap band research-card-grid">
+  {items.map(item=><article class="card" id={item.slug}>
+    <h2>{item.title}</h2>
+    {item.slug==='matematicas'
+      ? <div class="research-math-art"><ResearchIllustration kind="matematicas" /></div>
+      : <ReviewImage file={reviewMedia.research[item.slug]} variant="review-research" altOverride={en?item.title+' illustration':undefined} />}
+    <div class="prose">
+      {item.paragraphs.map(paragraph=><p>{paragraph}</p>)}
+      {[item.projects,item.workingGroups,item.topics,item.collaborations].map((entries,index)=>entries?.length>0 && <section>
+        <h3>{sections[index]}</h3><ul>{entries.map(entry=><li><a href={entry.source}>{entry.title}</a><p>{entry.description}</p></li>)}</ul>
+      </section>)}
+    </div>
+  </article>)}
+</section>

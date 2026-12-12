@@ -98,15 +98,6 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
 <script>
 import { status } from '../utils/site.mjs';
 
-const directory = document.querySelector<HTMLElement>('[data-member-directory]');
-const referenceCards = directory?.querySelectorAll('[data-member-reference] .card');
-if (directory && referenceCards?.length) {
-  const observer = new ResizeObserver(() => {
-    const height = Math.max(...Array.from(referenceCards, card => card.getBoundingClientRect().height));
-    directory.style.setProperty('--member-card-height', height + 'px');
-  });
-  referenceCards.forEach(card => observer.observe(card));
-}
 for (const node of document.querySelectorAll<HTMLElement>('[data-start]')) {
   const current = status({start: node.dataset.start, end: node.dataset.end, endMonth: node.dataset.endMonth});
   node.textContent = document.documentElement.lang==='en' ? ({'Finalizado':'Past','En curso':'In progress','Próximo':'Upcoming','Fecha por confirmar':'Date to be confirmed'}[current] || current) : current;

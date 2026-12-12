@@ -7,8 +7,8 @@
 .icon-link svg{flex:none;color:var(--accent)}
 .profile-links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem 1.7rem}
 .orcid-inline{font-size:.82rem;margin-top:.8rem}
-.profile-publications li+li{margin-top:.75rem}
-.profile-publications a{font-weight:600}
+:is(.profile-publications,.member-academic-works) li+li{margin-top:.75rem}
+:is(.profile-publications,.member-academic-works) a{font-weight:600}
 .event-card h3 a{text-decoration:underline;text-underline-offset:.18em}
 .event-link{margin-top:auto;align-self:flex-start}
 .event-link svg,.agenda-item .row-arrow{flex:none}
@@ -76,9 +76,28 @@
   .about-group-photos,.contact-layout{grid-template-columns:minmax(0,1fr)}
 }
 
-.member-grid:not([data-member-reference]) .card{min-block-size:var(--member-card-height,auto)}
 
 .member-category{padding-block:1.1rem;border-top:1px solid var(--border)}
 .member-portrait{margin:0 0 1rem;aspect-ratio:4/5;overflow:hidden;width:100%;max-width:26rem}
 .member-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .member-portrait-placeholder{display:grid;place-items:center;background:var(--pale);color:var(--muted);font-size:clamp(1.7rem,4vw,3rem);font-weight:650}
+
+.member-grid .member-card{display:grid;grid-template-rows:auto 4.8rem 7.5rem 3.3rem;gap:.75rem}
+.member-card .review-portrait{width:100%;max-width:none;margin:0;aspect-ratio:4/5}
+.member-card .review-portrait img{height:100%}
+.member-card-name{margin:0;line-height:1.2}
+.member-card-education p{margin:0 0 .35rem;font-size:.875rem;line-height:1.35}
+.member-card-links{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.55rem 1.55rem;align-items:center;gap:.2rem .5rem;font-size:.8rem}
+.member-card-links .member-orcid{grid-area:1/1/2/-1}
+.member-card-links .member-cti{grid-area:2/1}
+.member-card-links .member-email{grid-area:2/2}
+
+.research-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.5rem)}
+.research-card-grid .card{min-width:0}
+.research-card-grid .review-research,.research-math-art{width:100%;aspect-ratio:16/10}
+.research-card-grid .review-research img{width:100%;height:100%;object-fit:contain}
+.research-math-art{margin-block:1rem;background:var(--pale);color:var(--accent)}
+.research-math-art svg{position:static;display:block;width:100%;height:100%;color:inherit}
+/* Keep the three summaries on one row while their text fits comfortably. */
+@media(max-width:850px){.research-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.research-card-grid{grid-template-columns:1fr}}

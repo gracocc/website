@@ -142,19 +142,53 @@
     "slug": "mauricio-cataldo-monsalves",
     "name": "Mauricio Cataldo Monsalves",
     "category": "Integrantes",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "institution": "Universidad del Bío-Bío",
+    "degree": "Doctor en Física y Matemáticas",
+    "degreeEn": "PhD in Physics and Mathematics",
+    "role": "Profesor titular",
+    "roleEn": "Full professor",
+    "areas": "Gravitación, cosmología, agujeros negros y agujeros de gusano.",
+    "areasEn": "Gravitation, cosmology, black holes and wormholes.",
+    "email": "mcataldo@ubiobio.cl",
+    "academicUrls": [
+      "https://dfis.ubiobio.cl/academicos/",
+      "https://investigadores.anid.cl/es/public_search/researcher?id=3187",
+      "https://inspirehep.net/authors/1014285"
+    ],
+    "orcid": "https://orcid.org/0000-0002-0784-7269"
   },
   {
     "slug": "segundo-aristides-tavara-aponte",
     "name": "Segundo Arístides Távara Aponte",
     "category": "Investigadores",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "institution": "Universidad Nacional de Trujillo",
+    "degree": "Doctor en Ciencia de Materiales",
+    "degreeEn": "PhD in Materials Science",
+    "areas": "Ciencia de materiales y mecánica de fractura.",
+    "areasEn": "Materials science and fracture mechanics.",
+    "email": "stavara@unitru.edu.pe",
+    "cti": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=0001186",
+    "academicUrls": [
+      "https://dpaunt.edu.pe/reforma/coteccu/FacultaddeCienciasFisicasyMatem%C3%A1ticas/EscuelaProfesionaldeFisica.pdf"
+    ],
+    "orcid": "https://orcid.org/0000-0003-0415-6224"
   },
   {
     "slug": "giovanni-otalora-patino",
     "name": "Giovanni Otalora Patiño",
     "category": "Investigadores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "institution": "Universidad de Tarapacá",
+    "email": "giovanni.otalora@academicos.uta.cl",
+    "areas": "Gravitación, cosmología y teorías modificadas de la gravedad.",
+    "areasEn": "Gravitation, cosmology and modified theories of gravity.",
+    "academicUrls": [
+      "https://www.uta.cl/index.php/departamentos-facultad-de-ciencias/",
+      "https://link.springer.com/article/10.1140/epjc/s10052-025-14454-w"
+    ],
+    "orcid": "https://orcid.org/0000-0001-6753-0565"
   },
   {
     "slug": "carlos-kristofer-mairon-rios-morales",
@@ -166,13 +200,26 @@
     "slug": "martin-dionisio-arteaga-tupia",
     "name": "Martín Dionisio Arteaga Tupia",
     "category": "Investigadores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "email": "marteagat@pucp.edu.pe",
+    "cti": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=88304",
+    "academicUrls": [
+      "https://www.pucp.edu.pe/profesor/martin-arteaga-tupia",
+      "https://cris.ulima.edu.pe/es/persons/martin-dionisio-arteaga-tupia/"
+    ],
+    "orcid": "https://orcid.org/0000-0002-2167-0295"
   },
   {
     "slug": "andres-burton-villalobos",
     "name": "Andrés Burton Villalobos",
     "category": "Investigadores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "areas": "Cosmología clásica y cuántica, gravedad modificada e inflación.",
+    "areasEn": "Classical and quantum cosmology, modified gravity and inflation.",
+    "academicUrls": [
+      "https://inspirehep.net/authors/2849850",
+      "https://cosmoconce.cl/wp-content/uploads/2025/11/andres-burton-villalobos_cosmoconce_2025_qc.pdf"
+    ]
   },
   {
     "slug": "anthony-esteban-figueroa-quinones",
@@ -184,7 +231,12 @@
     "slug": "andre-tanus-cesario-de-souza",
     "name": "André Tanus Cesário De Souza",
     "category": "Investigadores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "academicUrls": [
+      "https://periodicos.ufmg.br/index.php/rdes/avaliadores2024",
+      "https://lattes.cnpq.br/6784780323871941"
+    ],
+    "orcid": "https://orcid.org/0000-0002-6972-2576"
   },
   {
     "slug": "sandro-aldhair-bautista-sena",
@@ -234,7 +286,10 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0009-0537-2851"
+    "orcid": "https://orcid.org/0009-0009-0537-2851",
+    "academicUrls": [
+      "https://indico.uni.edu.pe/event/130/registrations/participants"
+    ]
   },
   {
     "slug": "gabriel-alberto-martinez-aliaga",
@@ -301,7 +356,12 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0007-6181-3725"
+    "orcid": "https://orcid.org/0009-0007-6181-3725",
+    "academicUrls": [
+      "https://vrinv.unprg.edu.pe/Selgestiun/proyecto?idofi=0&idtra=13746"
+    ],
+    "areas": "Cosmología y modelos de interacción entre materia oscura y energía oscura.",
+    "areasEn": "Cosmology and models of interactions between dark matter and dark energy."
   },
   {
     "slug": "arnhol-kevin-campos-bocanegra",
@@ -311,7 +371,9 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0004-2816-9868"
+    "orcid": "https://orcid.org/0009-0004-2816-9868",
+    "areas": "Cosmología y modelos de interacción entre materia oscura y energía oscura.",
+    "areasEn": "Cosmology and models of interactions between dark matter and dark energy."
   },
   {
     "slug": "kenyi-raul-llauce-baldera",
@@ -321,7 +383,12 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0007-4831-1405"
+    "orcid": "https://orcid.org/0009-0007-4831-1405",
+    "academicUrls": [
+      "https://repositorio.unprg.edu.pe/handle/20.500.12893/653/browse?etal=-1&offset=55&order=ASC&rpp=20&sort_by=1&starts_with=E&type=title"
+    ],
+    "areas": "Cosmología y modelos de interacción entre materia oscura y energía oscura.",
+    "areasEn": "Cosmology and models of interactions between dark matter and dark energy."
   },
   {
     "slug": "moises-barrios-cespedes",
@@ -331,7 +398,9 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0008-6984-3563"
+    "orcid": "https://orcid.org/0009-0008-6984-3563",
+    "areas": "Cosmología y modelos de interacción entre materia oscura y energía oscura.",
+    "areasEn": "Cosmology and models of interactions between dark matter and dark energy."
   },
   {
     "slug": "segundo-manuel-gonzalez-hernandez",
@@ -341,7 +410,9 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0002-5380-5817"
+    "orcid": "https://orcid.org/0009-0002-5380-5817",
+    "areas": "Cosmología y modelos de interacción entre materia oscura y energía oscura.",
+    "areasEn": "Cosmology and models of interactions between dark matter and dark energy."
   },
   {
     "slug": "vaukelyn-vikelvin-viloria-leon",
@@ -351,7 +422,9 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0002-4698-9208"
+    "orcid": "https://orcid.org/0009-0002-4698-9208",
+    "areas": "Cosmología y modelos de interacción entre materia oscura y energía oscura.",
+    "areasEn": "Cosmology and models of interactions between dark matter and dark energy."
   },
   {
     "slug": "nelson-ruben-mechan-zurita",
@@ -361,6 +434,11 @@
     "role": "Investigador en formación",
     "degree": "Bachiller en Ciencias Físicas",
     "institution": "Universidad Nacional de Trujillo",
-    "orcid": "https://orcid.org/0009-0005-6157-2023"
+    "orcid": "https://orcid.org/0009-0005-6157-2023",
+    "academicUrls": [
+      "https://repositorio.unprg.edu.pe/handle/20.500.12893/653/browse?etal=-1&offset=55&order=ASC&rpp=20&sort_by=1&starts_with=E&type=title"
+    ],
+    "areas": "Cosmología y modelos de interacción entre materia oscura y energía oscura.",
+    "areasEn": "Cosmology and models of interactions between dark matter and dark energy."
   }
 ]

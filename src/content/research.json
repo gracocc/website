@@ -14,5 +14,13 @@
     "paragraphs": [
       "La cosmología estudia el universo en su conjunto: su origen, su estructura a gran escala y su evolución. Nuestro trabajo se centra en la expansión acelerada del universo y en el papel de la materia oscura y la energía oscura en la evolución cósmica. Mediante modelos teóricos, exploramos cómo estos componentes afectan la expansión y qué pueden revelar sobre el origen y el futuro del universo."
     ]
+  },
+  {
+    "slug": "matematicas",
+    "title": "Matemáticas",
+    "intro": "Análisis matemático, ecuaciones diferenciales y matemática aplicada.",
+    "paragraphs": [
+      "Esta línea estudia las propiedades de las funciones y las soluciones de ecuaciones diferenciales e integrodiferenciales. El trabajo del grupo incluye el análisis de funciones casi periódicas y de ecuaciones no locales que involucran derivadas de orden infinito."
+    ]
   }
 ]

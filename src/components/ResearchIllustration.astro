@@ -3,5 +3,6 @@ const {kind}=Astro.props;
 ---
 <svg class="field-art" aria-hidden="true" viewBox="0 0 240 180" fill="none">
         {kind==='gravitacion' ? <g stroke="currentColor" stroke-width="1.5"><ellipse cx="125" cy="90" rx="112" ry="35" transform="rotate(-26 125 90)"/><circle cx="125" cy="90" r="42"/><circle cx="125" cy="90" r="33"/><circle cx="125" cy="90" r="58"/><path d="M125 2v176M31 90h188" stroke-dasharray="3 5"/></g> :
+        kind==='matematicas' ? <g stroke="currentColor" stroke-width="1.5"><path d="M30 145h180M53 26v137M33 122c23 0 31-76 61-76s36 78 62 78 33-56 53-56"/><path d="M30 85h180M96 26v137m43-137v137m43-137v137" stroke-dasharray="3 5"/></g> :
         <g stroke="currentColor" stroke-width="1.5"><path d="M34 40 166 18 219 119 75 157ZM52 59l128-13m-111 42 126-15M83 116l127-15M65 33l52 113M99 28l54 109m-20-114 53 105"/><circle cx="145" cy="78" r="21" fill="currentColor"/><circle cx="59" cy="112" r="5" fill="currentColor"/></g>}
       </svg>

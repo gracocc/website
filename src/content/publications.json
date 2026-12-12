@@ -27,7 +27,14 @@
     "members": [
       "carlos-edgardo-rodriguez-benites",
       "sergio-santa-maria-linarez",
-      "fredy-medina-gamboa"
+      "fredy-medina-gamboa",
+      "nelson-ruben-mechan-zurita",
+      "kenyi-raul-llauce-baldera",
+      "arnhol-kevin-campos-bocanegra",
+      "cristhian-alexander-nunura-cotrina",
+      "segundo-manuel-gonzalez-hernandez",
+      "vaukelyn-vikelvin-viloria-leon",
+      "moises-barrios-cespedes"
     ],
     "affiliation": "GRACOCC (Gravitación, Cosmología, Campos y Cuerdas) Research Group, Universidad Nacional de Trujillo",
     "affiliatedAuthors": [
@@ -67,7 +74,9 @@
     ],
     "members": [
       "carlos-edgardo-rodriguez-benites",
-      "manuel-alberto-gonzalez-espinoza"
+      "manuel-alberto-gonzalez-espinoza",
+      "giovanni-otalora-patino",
+      "carlos-kristofer-mairon-rios-morales"
     ]
   },
   {
@@ -91,7 +100,8 @@
     "members": [
       "carlos-edgardo-rodriguez-benites",
       "manuel-alberto-gonzalez-espinoza",
-      "manuel-alva-morales"
+      "manuel-alva-morales",
+      "giovanni-otalora-patino"
     ],
     "affiliation": "GRACOCC and OASIS Research Groups, Universidad Nacional de Trujillo",
     "affiliatedAuthors": [
@@ -121,12 +131,131 @@
     "members": [
       "carlos-edgardo-rodriguez-benites",
       "manuel-alberto-gonzalez-espinoza",
-      "manuel-alva-morales"
+      "manuel-alva-morales",
+      "giovanni-otalora-patino"
     ],
     "affiliation": "GRACOCC and OASIS Research Groups, Universidad Nacional de Trujillo",
     "affiliatedAuthors": [
       "Carlos Rodriguez-Benites",
       "Manuel Alva-Morales"
+    ]
+  },
+  {
+    "slug": "asymptotically-almost-periodic-several-variables",
+    "title": "Asymptotically almost periodic type functions of several variables and applications",
+    "authors": [
+      "Alan Chávez",
+      "Kamal Khalil",
+      "Marko Kostić",
+      "Manuel Pinto"
+    ],
+    "year": 2025,
+    "journal": "Filomat",
+    "doi": "10.2298/FIL2531061C",
+    "source": "https://www.pmf.ni.ac.rs/filomat-content/2025/39-31/39-31-9-22793.pdf",
+    "link": "https://www.pmf.ni.ac.rs/filomat-content/2025/39-31/39-31-9-22793.pdf",
+    "area": "Matemáticas",
+    "type": "Artículo de revista",
+    "affiliation": "OASIS and GRACOCC Research Groups, Instituto de Investigación en Matemáticas, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Alan Chávez"
+    ],
+    "members": [
+      "alan-jhonatan-chavez-obregon"
+    ]
+  },
+  {
+    "slug": "compact-almost-automorphic-dynamics",
+    "title": "Compact almost automorphic dynamics of linear non-autonomous differential equations with exponential dichotomy and of delayed biological models",
+    "authors": [
+      "Alan Chávez",
+      "Nelson Aragonés",
+      "Ulices Zavaleta",
+      "Manuel Pinto"
+    ],
+    "year": 2025,
+    "journal": "Electronic Journal of Differential Equations",
+    "doi": "10.58997/ejde.2025.91",
+    "source": "https://ejde.math.txstate.edu/Volumes/2025/91/abstr.html",
+    "link": "https://ejde.math.txstate.edu/Volumes/2025/91/abstr.html",
+    "area": "Matemáticas",
+    "type": "Artículo de revista",
+    "affiliation": "OASIS and GRACOCC Research Groups, Instituto de Investigación en Matemáticas, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Alan Chávez"
+    ],
+    "members": [
+      "alan-jhonatan-chavez-obregon"
+    ]
+  },
+  {
+    "slug": "vector-valued-piecewise-continuous-almost-automorphic-functions",
+    "title": "Vector valued piecewise continuous almost automorphic functions and some consequences",
+    "authors": [
+      "Alan Chávez",
+      "Lenin Quiñones Huatangari"
+    ],
+    "year": 2025,
+    "journal": "Journal of Mathematical Analysis and Applications",
+    "doi": "10.1016/j.jmaa.2024.128768",
+    "source": "https://api.openalex.org/works/https://doi.org/10.1016/j.jmaa.2024.128768",
+    "link": "https://doi.org/10.1016/j.jmaa.2024.128768",
+    "area": "Matemáticas",
+    "type": "Artículo de revista",
+    "affiliation": "OASIS and GRACOCC Research Groups, Instituto de Investigación en Matemáticas, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Alan Chávez"
+    ],
+    "members": [
+      "alan-jhonatan-chavez-obregon"
+    ]
+  },
+  {
+    "slug": "linear-equations-infinite-derivatives-zeta",
+    "title": "Linear equations with infinitely many derivatives and explicit solutions to zeta nonlocal equations",
+    "authors": [
+      "Alan Chávez",
+      "M. Ortiz",
+      "H. Prado",
+      "E. G. Reyes"
+    ],
+    "year": 2024,
+    "journal": "Nuclear Physics B",
+    "doi": "10.1016/j.nuclphysb.2024.116680",
+    "source": "https://scoap3-prod-backend.s3.cern.ch/media/files/88478/10.1016/j.nuclphysb.2024.116680.pdf",
+    "link": "https://scoap3-prod-backend.s3.cern.ch/media/files/88478/10.1016/j.nuclphysb.2024.116680.pdf",
+    "area": "Matemáticas",
+    "type": "Artículo de revista",
+    "affiliation": "OASIS and GRACOCC Research Groups, Instituto de Investigación en Matemáticas, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Alan Chávez"
+    ],
+    "members": [
+      "alan-jhonatan-chavez-obregon"
+    ]
+  },
+  {
+    "slug": "compact-almost-automorphic-poisson-heat",
+    "title": "Compact Almost Automorphic Solutions to Poisson’s and Heat Equations",
+    "authors": [
+      "Alan Chávez",
+      "Kamal Khalil",
+      "Alejandro Pereyra",
+      "Manuel Pinto"
+    ],
+    "year": 2024,
+    "journal": "Bulletin of the Malaysian Mathematical Sciences Society",
+    "doi": "10.1007/s40840-023-01637-5",
+    "source": "https://link.springer.com/article/10.1007/s40840-023-01637-5",
+    "link": "https://link.springer.com/article/10.1007/s40840-023-01637-5",
+    "area": "Matemáticas",
+    "type": "Artículo de revista",
+    "affiliation": "OASIS and GRACOCC Research Groups, Instituto de Investigación en Matemáticas, Universidad Nacional de Trujillo",
+    "affiliatedAuthors": [
+      "Alan Chávez"
+    ],
+    "members": [
+      "alan-jhonatan-chavez-obregon"
     ]
   }
 ]

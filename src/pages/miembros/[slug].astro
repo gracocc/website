@@ -5,6 +5,7 @@ import MemberPortrait from '../../components/MemberPortrait.astro';
 import members from '../../content/members.json';
 import UiIcon from '../../components/UiIcon.astro';
 import {url} from '../../utils/site.mjs';
+import MemberBibliography from '../../components/MemberBibliography.astro';
 import MemberPapers from '../../components/MemberPapers.astro';
 export function getStaticPaths(){return members.map(member=>({params:{slug:member.slug},props:{member}}));}
 const {member}=Astro.props;
@@ -19,5 +20,6 @@ const links=[['ORCID',member.orcid],['Google Scholar',member.scholar],['arXiv',m
 {member.email && <p><a href={'mailto:'+member.email}>{member.email}</a></p>}
 {links.length>0 && <ul class="profile-links">{links.map(([label,href])=><li><a class="icon-link" href={href}>{label==='ORCID' && <UiIcon name="orcid" size={20} />}{label}{label==='ORCID' && <span>{href.split('/').at(-1)}</span>}</a></li>)}</ul>}
 <MemberPapers {member} />
+<MemberBibliography {member} />
 </div></section>
 </Base>

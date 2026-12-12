@@ -42,11 +42,14 @@ test('la búsqueda real solo usa los autores afiliados a GRACOCC', async ({page}
   await page.goto('publicaciones/');
   const options = page.getByLabel('Autor').locator('option');
   const areas = page.getByLabel('Área').locator('option');
-  await expect(areas).toHaveText(['Todas','Cosmología','Gravitación']);
+  await expect(areas).toHaveText(['Todas','Cosmología','Gravitación','Matemáticas']);
   await expect(options).toContainText(['Carlos Rodriguez-Benites']);
   expect(await options.allTextContents()).not.toContain('Giovanni Otalora');
   await page.getByLabel('Búsqueda').fill('Giovanni Otalora');
   await expect(page.locator('.publication:visible')).toHaveCount(0);
   await page.getByLabel('Búsqueda').fill('Carlos Rodriguez-Benites');
   await expect(page.locator('.publication:visible')).toHaveCount(4);
+  await page.getByLabel('Búsqueda').fill('');
+  await page.getByLabel('Área').selectOption('Matemáticas');
+  await expect(page.locator('.publication:visible')).toHaveCount(5);
 });

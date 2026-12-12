@@ -34,7 +34,7 @@ html{scroll-padding-top:1rem}
 .editorial-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:1.1rem;margin-bottom:1.7rem}
 .editorial-heading h2,.agenda-layout h2,.team-spread h2{font-size:clamp(2rem,4.8vw,4.25rem);line-height:.98;letter-spacing:-.07em}
 .editorial-heading h2{margin-bottom:0}
-.research-spread{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.research-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
 .research-panel{min-width:0;min-height:17rem;display:grid;grid-template-rows:minmax(8.75rem,1fr) auto;position:relative;padding:clamp(1.2rem,3vw,2.1rem);text-decoration:none;background:var(--primary);color:white;overflow:hidden}
 .research-panel.cosmologia{background:var(--secondary)}
 .research-panel h3{font-size:clamp(1.5rem,3vw,2.7rem);margin-bottom:.3rem}

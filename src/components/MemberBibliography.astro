@@ -1,0 +1,26 @@
+---
+import works from '../content/member-works.json';
+const {member,lang='es'}=Astro.props;
+const en=lang==='en';
+const entries=works[member.slug]??[];
+const sources=member.academicUrls??[];
+const sourceName=(href)=>{
+  const domain=new URL(href).hostname.replace(/^www\./,'');
+  if(domain==='inspirehep.net')return 'INSPIRE';
+  if(domain.endsWith('.ubiobio.cl'))return en?'Universidad del Bío-Bío faculty profile':'Perfil académico en la Universidad del Bío-Bío';
+  if(domain==='investigadores.anid.cl')return 'ANID';
+  if(domain==='lattes.cnpq.br')return 'Currículo Lattes';
+  return domain;
+};
+---
+{entries.length>0 && <section>
+  <h2>{en?'Other academic works':'Otros trabajos académicos'}</h2>
+  <p>{en?'Works listed in academic records and repositories.':'Trabajos que figuran en registros académicos y repositorios.'}</p>
+  <ul class="member-academic-works">
+    {entries.map(work=><li><a href={work.url}>{work.title}</a>{work.year && <> <span class="meta">· {work.year}</span></>}</li>)}
+  </ul>
+</section>}
+{sources.length>0 && <section>
+  <h2>{en?'Academic sources':'Fuentes académicas'}</h2>
+  <ul class="profile-links">{sources.map(href=><li><a href={href}>{sourceName(href)}</a></li>)}</ul>
+</section>}

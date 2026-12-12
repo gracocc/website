@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import MemberDirectory from '../../components/MemberDirectory.astro';
 import MemberPortrait from '../../components/MemberPortrait.astro';
-import OfficialResearch from '../../components/OfficialResearch.astro';
+import ResearchAreas from '../../components/ResearchAreas.astro';
+import SustainableDevelopmentGoals from '../../components/SustainableDevelopmentGoals.astro';
 import PageHead from '../../components/PageHead.astro';
 import BrandBackdrop from '../../components/BrandBackdrop.astro';
 import ResearchIllustration from '../../components/ResearchIllustration.astro';
@@ -10,6 +11,7 @@ import ReviewImage from '../../components/ReviewImage.astro';
 import LocalImage from '../../components/LocalImage.astro';
 import UiIcon from '../../components/UiIcon.astro';
 import PublicationCatalog from '../../components/PublicationCatalog.astro';
+import MemberBibliography from '../../components/MemberBibliography.astro';
 import MemberPapers from '../../components/MemberPapers.astro';
 import GlobalSearch from '../../components/GlobalSearch.astro';
 import FormerMembers from '../../components/FormerMembers.astro';
@@ -65,7 +67,7 @@ const heroDate=e=>period(e,'en');
   <div class="actions"><a class="button" href={link('investigacion')}>Explore our research <span aria-hidden="true">↗</span></a><a class="text-link" href={link('miembros')}>Meet the team <span aria-hidden="true">↗</span></a></div>
 </div></div></section>
 <div class="front-index"><nav class="wrap" aria-label="On this page"><a href="#research-areas">Research areas <span aria-hidden="true">↓</span></a><a href="#agenda">Academic events <span aria-hidden="true">↓</span></a><a href="#team">The group <span aria-hidden="true">↓</span></a></nav></div>
-<section class="wrap editorial-band" id="research-areas"><div class="editorial-heading"><div><p class="kicker"><span></span> Research</p><h2>Two research areas</h2></div><a class="text-link" href={link('investigacion')}>View research areas <span aria-hidden="true">↗</span></a></div><div class="research-spread">
+<section class="wrap editorial-band" id="research-areas"><div class="editorial-heading"><div><p class="kicker"><span></span> Research</p><h2>Three research areas</h2></div><a class="text-link" href={link('investigacion')}>View research areas <span aria-hidden="true">↗</span></a></div><div class="research-spread">
 {researchEn.map(item=><a class:list={['research-panel',item.slug]} href={link('investigacion')+'#'+item.slug}><ResearchIllustration kind={item.slug} /><div><h3>{item.title}</h3><p>{item.intro}</p></div><span class="panel-arrow" aria-hidden="true">↗</span></a>)}
 </div></section>
 <section class="agenda-band" id="agenda"><div class="wrap editorial-band agenda-layout"><div><p class="kicker"><span></span> Events</p><h2>Academic events</h2><a class="text-link" href={link('eventos')}>All events <span aria-hidden="true">↗</span></a></div><div class="editorial-list">
@@ -75,7 +77,7 @@ const heroDate=e=>period(e,'en');
 <section class="publications-band"><div class="wrap editorial-band"><div class="editorial-heading"><div><p class="kicker"><span></span> Research output</p><h2>Publications</h2></div><a class="text-link" href={link('publicaciones')}>Browse catalogue <span aria-hidden="true">↗</span></a></div><div class="publication-spread">{featured.map(item=><article><p class="kicker">{item.journal} · {item.year}</p><h3><a href={item.link||link('publicaciones')}>{item.title}</a></h3></article>)}</div></div></section></div>}
 {key==='nosotros' && <>
 <section class="wrap band about-group"><h2>The group</h2>
-<p class="about-group-copy">GRACOCC is a research group in the Academic Department of Physics at Universidad Nacional de Trujillo. Its assigned workspace is the UNT Astronomy Laboratory. The current resolution is <a href={url('documentos/resolucion-115-2026-vin-unt.pdf')}>Research Vice-Rectorate Resolution No. 115-2026-VIN/UNT</a>.</p>
+<p class="about-group-copy">GRACOCC is a consolidated theoretical physics research group affiliated with the Academic Department of Physics in the Faculty of Physical and Mathematical Sciences at Universidad Nacional de Trujillo. The team had already been collaborating in theoretical physics before its formal recognition in 2023. The <a href="https://insin.unitru.edu.pe/?p=4745">UNT Research Institute</a> documents its involvement in Fondecyt and PIC projects, international meetings, and undergraduate and graduate training in the physical sciences. The group conducts its research at its assigned workspace, the UNT Astronomy Laboratory. Its current institutional resolution is <a href={url('documentos/resolucion-115-2026-vin-unt.pdf')}>Research Vice-Rectorate Resolution No. 115-2026-VIN/UNT</a>.</p>
 <div class="about-group-photos">
   <ReviewImage file={reviewMedia.about[0]} variant="review-photo" altOverride="Group photograph of GRACOCC members" />
   <div class="about-group-side">{reviewMedia.about.slice(1).map(file=><ReviewImage {file} variant="review-photo" altOverride="Archival photograph of the research group" />)}</div>
@@ -90,10 +92,9 @@ const heroDate=e=>period(e,'en');
 {record.areas&&<section><h2>Research areas</h2><p>{record.areas}</p></section>}
 {record.email&&<p><a href={'mailto:'+record.email}>{record.email}</a></p>}
 {profileLinks.length>0&&<ul class="profile-links">{profileLinks.map(([label,href])=><li><a class="icon-link" href={href}>{label==='ORCID'&&<UiIcon name="orcid" size={20} />}{label}{label==='ORCID'&&<span>{href.split('/').at(-1)}</span>}</a></li>)}</ul>}
-<MemberPapers member={record} lang="en" /></div></section>}
+<MemberPapers member={record} lang="en" /><MemberBibliography member={record} lang="en" /></div></section>}
 {key==='antiguos-integrantes' && <FormerMembers lang="en" />}
-{key==='investigacion' && <section class="wrap band flow">{researchEn.map(item=><article class="card" id={item.slug}><h2>{item.title}</h2><ReviewImage file={reviewMedia.research[item.slug]} variant="review-research" altOverride={item.title+' illustration'} /><div class="prose">{item.paragraphs.map(line=><p>{line}</p>)}</div></article>)}</section>}
-{key==='investigacion' && <OfficialResearch lang="en" />}
+{key==='investigacion' && <><ResearchAreas items={researchEn} lang="en" /><SustainableDevelopmentGoals lang="en" /></>}
 {key==='publicaciones' && <PublicationCatalog lang="en" />}
 {key==='eventos' && !record && <div class="wrap band flow">{eventGroups.map(group=><section><h2>{group}</h2><div class="event-grid">{eventsEn.filter(e=>e.category===group).sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(event=>{
  const poster=mediaEnabled&&reviewMedia.events[event.slug];

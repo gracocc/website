@@ -9,12 +9,12 @@ const descriptions = {
     'GRACOCC at Universidad Nacional de Trujillo studies gravitation, cosmology, fields and strings. Explore its theoretical physics research and publications.'
   ],
   investigacion: [
-    'Explora las líneas de gravitación y cosmología del grupo de física teórica GRACOCC de la Universidad Nacional de Trujillo.',
-    'Explore gravitation and cosmology research at GRACOCC, the theoretical physics group at Universidad Nacional de Trujillo.'
+    'Explora las líneas de gravitación, cosmología y matemáticas del grupo de física teórica GRACOCC de la Universidad Nacional de Trujillo.',
+    'Explore gravitation, cosmology and mathematics research at GRACOCC, the theoretical physics group at Universidad Nacional de Trujillo.'
   ],
   publicaciones: [
-    'Consulta los artículos científicos con afiliación a GRACOCC en gravitación y cosmología. Descarga las citas en BibTeX o RIS.',
-    'Browse gravitation and cosmology papers with a GRACOCC affiliation. Download bibliographic citations in BibTeX or RIS.'
+    'Consulta los artículos científicos con afiliación a GRACOCC en gravitación, cosmología y matemáticas. Descarga las citas en BibTeX o RIS.',
+    'Browse gravitation, cosmology and mathematics papers with a GRACOCC affiliation. Download bibliographic citations in BibTeX or RIS.'
   ]
 };
 

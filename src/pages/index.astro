@@ -38,7 +38,7 @@ const featured = publications.filter(item=>item.featured).slice(0,2);
   <a href="#equipo">El grupo <span aria-hidden="true">↓</span></a>
 </nav></div>
 <section class="wrap editorial-band" id="lineas">
-  <div class="editorial-heading"><div><p class="kicker"><span></span> Investigación</p><h2>Dos líneas de trabajo</h2></div><a class="text-link" href={url('investigacion/')}>Ver líneas completas <span aria-hidden="true">↗</span></a></div>
+  <div class="editorial-heading"><div><p class="kicker"><span></span> Investigación</p><h2>Tres líneas de trabajo</h2></div><a class="text-link" href={url('investigacion/')}>Ver líneas completas <span aria-hidden="true">↗</span></a></div>
   <div class="research-spread">
     {research.map(item => <a class:list={['research-panel',item.slug]} href={url('investigacion/#'+item.slug)}>
       <ResearchIllustration kind={item.slug} />

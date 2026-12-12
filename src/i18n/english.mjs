@@ -1,7 +1,7 @@
 import members from '../content/members.json';
 import events from '../content/events.json';
 export const nameEn='Consolidated Research Group in Gravitation, Cosmology, Fields and Strings';
-export const areasEn={'Cosmología':'Cosmology','Gravitación':'Gravitation'};
+export const areasEn={'Cosmología':'Cosmology','Gravitación':'Gravitation','Matemáticas':'Mathematics'};
 const categories={
  'Investigadores':'Researchers','Investigadores externos':'External researchers','Estudiantes de posgrado':'Graduate students','Estudiantes de pregrado':'Undergraduate students',
  'Integrantes':'Members',
@@ -23,7 +23,7 @@ const profiles={
 export const membersEn=members.map(member=>{
  const [degree,role,areas]=profiles[member.slug]||[];
  const officialRoles={'Investigador en formación':'Researcher in training'};
- return {...member,degree:member.degree==='Bachiller en Ciencias Físicas'?'Bachelor’s degree in Physical Sciences':degree,role:role ?? officialRoles[member.role],areas,category:categories[member.category]};
+ return {...member,degree:member.degree==='Bachiller en Ciencias Físicas'?'Bachelor’s degree in Physical Sciences':member.degreeEn ?? degree,role:member.roleEn ?? role ?? officialRoles[member.role],areas:member.areasEn ?? areas,category:categories[member.category]};
 });
 const eventCopy={
  'i-congreso-trujillano':['First Trujillo Meeting on Gravitation and Cosmology','A meeting with talks, roundtables and workshops on spacetime, cosmology and field theory.'],
@@ -55,6 +55,7 @@ export const eventsEn=events.map(event=>{
 export const researchEn=[
  {slug:'gravitacion',title:'Gravitation',intro:'Black holes, thermodynamics and the geometry of spacetime.',paragraphs:["Gravitation is a fundamental branch of physics that studies gravitational interactions between objects with mass. Within Einstein’s general relativity, our group investigates the properties and thermodynamics of black holes. We also study wormholes, hypothetical structures that could connect different regions of spacetime. We use numerical simulations to better understand these phenomena and their relationship to the geometry of spacetime."]},
  {slug:'cosmologia',title:'Cosmology',intro:'Cosmic expansion, dark matter and dark energy.',paragraphs:["Cosmology studies the universe as a whole: its origin, large-scale structure and evolution. Our research focuses on the accelerated expansion of the universe and the role of dark matter and dark energy in cosmic evolution. Through theoretical models, we explore how these components influence expansion and what they can reveal about the origin and future of the universe."]},
+ {"slug":"matematicas","title":"Mathematics","intro":"Mathematical analysis, differential equations and applied mathematics.","paragraphs":["This area studies the properties of functions and solutions of differential and integro-differential equations. The group’s work includes the analysis of almost periodic functions and nonlocal equations involving infinitely many derivatives."]},
 ];
 export const summariesEn={
  'interacting-ricci-type-holographic-dark-energy':'The study tests three models of interaction between dark matter and Ricci-type holographic dark energy using observations from cosmic chronometers and Type Ia supernovae.',

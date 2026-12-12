@@ -15,16 +15,22 @@ const surname = member => compoundSurnames[member.slug] ?? member.name.split(' '
 const alphabetic = (a,b) => collator.compare(surname(a),surname(b)) || collator.compare(a.name,b.name);
 const link=path=>url(localizedPath(path,lang));
 ---
-<div class="wrap band flow" data-member-directory>
+<div class="wrap band flow">
   {groups.map((group,index)=><section class="member-category" id={'categoria-'+(index+1)}>
     <h2>{group}</h2>
-    <div class="grid member-grid" data-member-reference={index===0?'':undefined}>
-      {members.filter(member=>member.category===group).sort(alphabetic).map(member=><article class="card">
+    <div class="grid member-grid">
+      {members.filter(member=>member.category===group).sort(alphabetic).map(member=><article class="card member-card">
         <MemberPortrait {member} {lang} />
-        <h3><a href={link('miembros/'+member.slug)}>{member.name}</a></h3>
-        {member.degree && <p>{member.degree}</p>}
-        {member.institution && <p class="meta">{member.institution}</p>}
-        {member.orcid && <a class="icon-link orcid-inline" href={member.orcid}><UiIcon name="orcid" size={18} />ORCID <span>{member.orcid.split('/').at(-1)}</span></a>}
+        <h3 class="member-card-name"><a href={link('miembros/'+member.slug)}>{member.name}</a></h3>
+        <div class="member-card-education">
+          {member.degree && <p>{member.degree}</p>}
+          {member.institution && <p class="meta">{member.institution}</p>}
+        </div>
+        <div class="member-card-links">
+          {member.orcid && <a class="icon-link member-orcid" href={member.orcid}><UiIcon name="orcid" size={18} />ORCID <span>{member.orcid.split('/').at(-1)}</span></a>}
+          {member.cti && <a class="member-cti" href={member.cti}>CTI Vitae</a>}
+          {member.email && <a class="icon-link member-email" href={'mailto:'+member.email}><UiIcon name="mail" size={17} />{en?'Email':'Correo'}</a>}
+        </div>
       </article>)}
     </div>
   </section>)}

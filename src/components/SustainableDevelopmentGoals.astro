@@ -1,0 +1,19 @@
+---
+const {lang='es'}=Astro.props;
+const en=lang==='en';
+const goals=en ? [
+  ['Quality education','Promote inclusive, equitable education and lifelong learning opportunities.'],
+  ['Reduced inequalities','Promote social and economic inclusion and reduce disparities within and between countries.'],
+  ['Partnerships for the Goals','Strengthen cooperation among institutions, sectors and countries to achieve sustainable development.']
+] : [
+  ['Educación de calidad','Promover una educación inclusiva y equitativa, con oportunidades de aprendizaje a lo largo de la vida.'],
+  ['Reducción de las desigualdades','Promover la inclusión social y económica, y reducir las desigualdades dentro de los países y entre ellos.'],
+  ['Alianzas para lograr los objetivos','Fortalecer la cooperación entre instituciones, sectores y países para alcanzar el desarrollo sostenible.']
+];
+---
+<section class="wrap band">
+  <h2>{en?'Sustainable Development Goals':'Objetivos de Desarrollo Sostenible'}</h2>
+  <div class="research-card-grid">
+    {goals.map(([title,description])=><article class="card"><h3>{title}</h3><p>{description}</p></article>)}
+  </div>
+</section>
