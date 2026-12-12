@@ -137,5 +137,186 @@
     "email": "ksantos@unitru.edu.pe",
     "areas": "Cosmología, Gravitación, Supersimetría de partículas",
     "cti": "https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=261213"
+  },
+  {
+    "slug": "mauricio-cataldo-monsalves",
+    "name": "Mauricio Cataldo Monsalves",
+    "category": "Integrantes",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
+  },
+  {
+    "slug": "segundo-aristides-tavara-aponte",
+    "name": "Segundo Arístides Távara Aponte",
+    "category": "Colaboradores internos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Colaborador interno"
+  },
+  {
+    "slug": "giovanni-otalora-patino",
+    "name": "Giovanni Otalora Patiño",
+    "category": "Colaboradores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Colaborador externo"
+  },
+  {
+    "slug": "carlos-kristofer-mairon-rios-morales",
+    "name": "Carlos Kristofer Mairon Ríos Morales",
+    "category": "Colaboradores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Colaborador externo"
+  },
+  {
+    "slug": "martin-dionisio-arteaga-tupia",
+    "name": "Martín Dionisio Arteaga Tupia",
+    "category": "Colaboradores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Colaborador externo"
+  },
+  {
+    "slug": "andres-burton-villalobos",
+    "name": "Andrés Burton Villalobos",
+    "category": "Colaboradores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Colaborador externo"
+  },
+  {
+    "slug": "anthony-esteban-figueroa-quinones",
+    "name": "Anthony Esteban Figueroa Quiñones",
+    "category": "Colaboradores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Colaborador externo"
+  },
+  {
+    "slug": "andre-tanus-cesario-de-souza",
+    "name": "André Tanus Cesário De Souza",
+    "category": "Colaboradores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Colaborador externo"
+  },
+  {
+    "slug": "sandro-aldhair-bautista-sena",
+    "name": "Sandro Aldhair Bautista Sena",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "matias-alexei-cuba-jimenez",
+    "name": "Matías Alexei Cuba Jiménez",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "kevin-paul-paredes-gonzalez",
+    "name": "Kevin Paul Paredes González",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "aldo-oliver-arce-santa-cruz",
+    "name": "Aldo Oliver Arce Santa Cruz",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "ana-belen-de-los-angeles-ordonez-rengifo",
+    "name": "Ana Belén de los Ángeles Ordóñez Rengifo",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "gabriel-alberto-martinez-aliaga",
+    "name": "Gabriel Alberto Martínez Aliaga",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "jherson-miguel-herrera-monteza",
+    "name": "Jherson Miguel Herrera Monteza",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "cristian-adolfo-ortiz-villavicencio",
+    "name": "Cristian Adolfo Ortiz Villavicencio",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "julius-jharen-zuniga-chavez",
+    "name": "Julius Jharen Zuñiga Chávez",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "jackson-smith-campana-vergara",
+    "name": "Jackson Smith Campaña Vergara",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "frank-josue-pastor-salazar",
+    "name": "Frank Josue Pastor Salazar",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "cristhian-alexander-nunura-cotrina",
+    "name": "Cristhian Alexander Nunura Cotrina",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "arnhol-kevin-campos-bocanegra",
+    "name": "Arnhol Kevin Campos Bocanegra",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "kenyi-raul-llauce-baldera",
+    "name": "Kenyi Raúl Llauce Baldera",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "moises-barrios-cespedes",
+    "name": "Moisés Barrios Céspedes",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "segundo-manuel-gonzalez-hernandez",
+    "name": "Segundo Manuel González Hernández",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "vaukelyn-vikelvin-viloria-leon",
+    "name": "Vaukelyn Vikelvin Viloria León",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
+  },
+  {
+    "slug": "nelson-ruben-mechan-zurita",
+    "name": "Nelson Rubén Mechán Zurita",
+    "category": "Estudiantes de pregrado",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
+    "role": "Investigador en formación"
   }
 ]

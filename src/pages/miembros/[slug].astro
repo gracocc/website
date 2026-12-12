@@ -1,8 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import ReviewImage from '../../components/ReviewImage.astro';
-import {reviewMedia} from '../../utils/review.mjs';
+import MemberPortrait from '../../components/MemberPortrait.astro';
 import members from '../../content/members.json';
 import UiIcon from '../../components/UiIcon.astro';
 import {url} from '../../utils/site.mjs';
@@ -13,8 +12,9 @@ const links=[['ORCID',member.orcid],['Google Scholar',member.scholar],['arXiv',m
 ---
 <Base title={member.name} section="miembros/" description={[member.degree,member.institution].filter(Boolean).join(' · ')} schema={{'@type':'Person',name:member.name,affiliation:{'@type':'Organization',name:member.institution}}}>
 <PageHead title={member.name} eyebrow={member.category} intro={member.degree} parent={{path:'miembros/',label:'Miembros'}} />
-<section class="wrap band"><div class="prose flow"><ReviewImage file={reviewMedia.members[member.slug]} variant="review-portrait" />
-<p>{member.institution}{member.role && <><br />{member.role}</>}</p>
+<section class="wrap band"><div class="prose flow"><MemberPortrait {member} />
+{(member.institution||member.role) && <p>{[member.institution,member.role].filter(Boolean).join(' · ')}</p>}
+{member.source.startsWith('/') && <p><a href={url(member.source)}>Resolución N.º 115-2026-VIN/UNT (PDF)</a></p>}
 {member.areas && <section><h2>Áreas de investigación</h2><p>{member.areas}</p></section>}
 {member.email && <p><a href={'mailto:'+member.email}>{member.email}</a></p>}
 {links.length>0 && <ul class="profile-links">{links.map(([label,href])=><li><a class="icon-link" href={href}>{label==='ORCID' && <UiIcon name="orcid" size={20} />}{label}{label==='ORCID' && <span>{href.split('/').at(-1)}</span>}</a></li>)}</ul>}

@@ -1,4 +1,5 @@
 ---
+import OfficialResearch from '../components/OfficialResearch.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ReviewImage from '../components/ReviewImage.astro';
@@ -11,4 +12,5 @@ import research from '../content/research.json';
 <section class="wrap band"><div class="flow">{research.map(item => <article class="card" id={item.slug}><h2>{item.title}</h2><ReviewImage file={reviewMedia.research[item.slug]} variant="review-research" /><div class="prose">{item.paragraphs.map(paragraph => <p>{paragraph}</p>)}
 {[['Proyectos',item.projects],['Grupos de trabajo',item.workingGroups],['Temas',item.topics],['Colaboraciones',item.collaborations]].map(([heading,entries])=>entries?.length>0 && <section><h3>{heading}</h3><ul>{entries.map(entry=><li><a href={entry.source}>{entry.title}</a><p>{entry.description}</p></li>)}</ul></section>)}
 </div></article>)}</div></section>
+<OfficialResearch />
 </Base>

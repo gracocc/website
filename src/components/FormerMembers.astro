@@ -1,7 +1,8 @@
 ---
+import {url} from '../utils/site.mjs';
 import records from '../content/former-members.json';
 const {lang='es'}=Astro.props;
 ---
 <section class="wrap band prose">
-{records.length ? <ul>{records.map(person=><li><strong>{person.name}</strong>{(lang==='en'?person.periodEn:person.period) && <> · {lang==='en'?person.periodEn:person.period}</>} · <a href={person.source}>{lang==='en'?'Source':'Fuente'}</a></li>)}</ul> : <p>{lang==='en'?'There are currently no confirmed former-member profiles in this directory.':'Todavía no hay perfiles de antiguos integrantes confirmados en este directorio.'}</p>}
+{records.length ? <ul>{records.map(person=><li><strong>{person.name}</strong>{(lang==='en'?person.periodEn:person.period) && <> · {lang==='en'?person.periodEn:person.period}</>} · <a href={person.source.startsWith('/')?url(person.source):person.source}>{lang==='en'?'Source':'Fuente'}</a></li>)}</ul> : <p>{lang==='en'?'There are currently no confirmed former-member profiles in this directory.':'Todavía no hay perfiles de antiguos integrantes confirmados en este directorio.'}</p>}
 </section>

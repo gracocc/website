@@ -1,0 +1,28 @@
+---
+import MemberPortrait from './MemberPortrait.astro';
+import UiIcon from './UiIcon.astro';
+import {localizedPath} from '../i18n/config.mjs';
+import {url} from '../utils/site.mjs';
+const {members,lang='es'}=Astro.props;
+const groups=[...new Set(members.map(member=>member.category))];
+const en=lang==='en';
+const link=path=>url(localizedPath(path,lang));
+---
+<div class="wrap band flow" data-member-directory>
+  <nav class="member-directory-nav" aria-label={en?'Membership categories':'Categorías de integrantes'}>
+    {groups.map((group,index)=><a href={'#categoria-'+(index+1)}>{group}</a>)}
+    <a href={link('antiguos-integrantes')}>{en?'Former members':'Antiguos integrantes'} <span aria-hidden="true">↗</span></a>
+  </nav>
+  {groups.map((group,index)=><section class="member-category" id={'categoria-'+(index+1)}>
+    <h2>{group}</h2>
+    <div class="grid member-grid" data-member-reference={index===0?'':undefined}>
+      {members.filter(member=>member.category===group).map(member=><article class="card">
+        <MemberPortrait {member} {lang} />
+        <h3><a href={link('miembros/'+member.slug)}>{member.name}</a></h3>
+        {member.degree && <p>{member.degree}</p>}
+        {member.institution && <p class="meta">{member.institution}</p>}
+        {member.orcid && <a class="icon-link orcid-inline" href={member.orcid}><UiIcon name="orcid" size={18} />ORCID <span>{member.orcid.split('/').at(-1)}</span></a>}
+      </article>)}
+    </div>
+  </section>)}
+</div>

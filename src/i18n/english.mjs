@@ -4,6 +4,7 @@ export const nameEn='Consolidated Research Group in Gravitation, Cosmology, Fiel
 export const areasEn={'Cosmología':'Cosmology','Gravitación':'Gravitation'};
 const categories={
  'Investigadores':'Researchers','Investigadores externos':'External researchers','Estudiantes de posgrado':'Graduate students','Estudiantes de pregrado':'Undergraduate students',
+ 'Integrantes':'Members','Colaboradores internos':'Internal collaborators','Colaboradores externos':'External collaborators',
  'Congresos':'Meetings','Conferencias':'Conferences','Seminarios':'Seminars','Coloquios':'Colloquia','Cursos':'Courses','Talleres':'Workshops',
 };
 const profiles={
@@ -21,7 +22,8 @@ const profiles={
 };
 export const membersEn=members.map(member=>{
  const [degree,role,areas]=profiles[member.slug]||[];
- return {...member,degree,role,areas,category:categories[member.category]};
+ const officialRoles={'Colaborador interno':'Internal collaborator','Colaborador externo':'External collaborator','Investigador en formación':'Researcher in training'};
+ return {...member,degree,role:role ?? officialRoles[member.role],areas,category:categories[member.category]};
 });
 const eventCopy={
  'i-congreso-trujillano':['First Trujillo Meeting on Gravitation and Cosmology','A meeting with talks, roundtables and workshops on spacetime, cosmology and field theory.'],

@@ -25,6 +25,10 @@ test('todas las rutas, anclas y recursos locales',async ({page,request,baseURL})
     for(const {href,hash} of await page.locator('a[href]:not([download])').evaluateAll(links=>links.map(a=>({href:a.href,hash:a.hash})))){
       if(!href.startsWith(baseURL)){ if(/^https?:/.test(href)) external.add(href); continue; }
       const path=href.split('#')[0];
+      if (path.endsWith('.pdf')) {
+        expect((await request.head(path)).ok(),path).toBeTruthy();
+        continue;
+      }
       if(hash) anchors.push({path,id:decodeURIComponent(hash.slice(1))});
       if(!visited.has(path)) pending.push(path);
     }
