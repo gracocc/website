@@ -10,6 +10,6 @@ const groups=[...new Set(members.map(member=>member.category))];
 ---
 <Base title="Miembros" section="miembros/" description="Investigadores y estudiantes que integran GRACOCC.">
 <PageHead title="Miembros" intro="Investigadores y estudiantes que integran GRACOCC." />
-<div class="wrap band flow"><a class="text-link" href={url("antiguos-integrantes/")}>Antiguos integrantes <span aria-hidden="true">↗</span></a>{groups.map(group=><section><h2>{group}</h2><div class="grid">{members.filter(m=>m.category===group).map(member=><article class="card">
+<div class="wrap band flow" data-member-directory><a class="text-link" href={url("antiguos-integrantes/")}>Antiguos integrantes <span aria-hidden="true">↗</span></a>{groups.map(group=><section><h2>{group}</h2><div class="grid member-grid" data-member-reference={group===groups[0] ? '':undefined}>{members.filter(m=>m.category===group).map(member=><article class="card">
 <ReviewImage file={reviewMedia.members[member.slug]} variant="review-portrait" /><h3><a href={url('miembros/'+member.slug+'/')}>{member.name}</a></h3><p>{member.degree}</p><p class="meta">{member.institution}</p>{member.orcid && <a class="icon-link orcid-inline" href={member.orcid}><UiIcon name="orcid" size={18} />ORCID <span>{member.orcid.split("/").at(-1)}</span></a>}</article>)}</div></section>)}</div>
 </Base>

@@ -45,7 +45,7 @@ export function pageSeo({ title, description, lang, path, canonical, home }) {
         isPartOf: { '@type': 'Periodical', name: paper.journal }, datePublished: String(paper.year) }
     }))
   } : undefined;
-  const pageTitle = section ? title + ' · GRACOCC' : 'GRACOCC · ' + (en ? 'Theoretical physics' : 'Física teórica') + ' · ' + university;
+  const pageTitle = section ? title + ' | GRACOCC' : en ? 'GRACOCC | Theoretical Physics - UNT' : 'GRACOCC | Física Teórica - UNT';
   const summary = person
     ? [person.name + (en ? ' — GRACOCC researcher profile' : ' — Perfil de investigación en GRACOCC'), description, en ? 'Research and publications.' : 'Investigación y publicaciones.'].filter(Boolean).join('. ')
     : descriptions[section === 'research' ? 'investigacion' : section === 'publications' ? 'publicaciones' : section]?.[en ? 1 : 0] || description;

@@ -1,18 +1,6 @@
 {
   "images": [
     {
-      "file": "584db8e67123039c3614c31641e574970ff38eaef18615f69eecd01a9f363822.png",
-      "width": 72,
-      "height": 56,
-      "alt": "Isotipo blanco de GRACOCC"
-    },
-    {
-      "file": "ef331f5f66a853c2f0065ff381178d6b37ca97b58da4f9557286a3cc1a225c59.png",
-      "width": 1280,
-      "height": 816,
-      "alt": "Versión blanca del logotipo de GRACOCC"
-    },
-    {
       "file": "ae0cfbe1b437e43291a3a24934c797468cab2d7d4c56155b31c8ef72907c71f9.png",
       "width": 2048,
       "height": 1152,
@@ -224,9 +212,7 @@
     }
   ],
   "brand": "fe0be84bdac146bd152b1f0812611b89e6c76a820db4c983c0173ddb2a06ce80.png",
-  "heroLogo": "ef331f5f66a853c2f0065ff381178d6b37ca97b58da4f9557286a3cc1a225c59.png",
   "backdrop": "ae0cfbe1b437e43291a3a24934c797468cab2d7d4c56155b31c8ef72907c71f9.png",
-  "icon": "584db8e67123039c3614c31641e574970ff38eaef18615f69eecd01a9f363822.png",
   "about": [
     "9ce2d4b35cd4cda437c519bc1d238c4b3b6e90c3d0ace4b0b94456a294460388.jpg",
     "08b7cfaa427aafeb5da8e0af240709ad7f83536b7715bc47e3ff8b31e88c9ff0.jpg",

@@ -5,8 +5,7 @@
 .purpose-card h3{font-size:clamp(1.5rem,3vw,2rem)}
 .icon-link{display:inline-flex;align-items:center;gap:.7rem;overflow-wrap:anywhere}
 .icon-link svg{flex:none;color:var(--accent)}
-.channel-list,.profile-links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem 1.7rem}
-.channel-list li{min-width:min(100%,12rem)}
+.profile-links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:1rem 1.7rem}
 .orcid-inline{font-size:.82rem;margin-top:.8rem}
 .profile-publications li+li{margin-top:.75rem}
 .profile-publications a{font-weight:600}
@@ -39,3 +38,37 @@
 .event-status[data-status="En curso"]{background:var(--warm-bg);color:var(--warm-ink)}
 .event-status[data-status="Próximo"]{background:var(--pale);color:var(--accent)}
 .agenda-date .event-status{margin-top:.35rem}
+
+
+.about-group-layout,.contact-layout{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(1.25rem,3vw,3rem);
+}
+.about-group-photos,.about-group-copy{display:grid;gap:clamp(.85rem,1.8vw,1.5rem)}
+.about-group-photos .review-photo{margin:0}
+.about-group-copy section + section{padding-top:1rem;border-top:1px solid var(--border)}
+.about-group-copy p:last-child{margin-bottom:0}
+.about-group-layout:not(:has(.review-photo)){grid-template-columns:1fr}
+.about-group-photos:not(:has(.review-photo)){display:none}
+
+.member-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(17rem,(100% - 2.2rem) / 3)),1fr))}
+
+.contact-social{grid-column:1/-1;text-align:center}
+.channel-list{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:1.5rem clamp(2rem,6vw,5rem);
+  list-style:none;
+  padding:0;
+}
+.channel-list a{text-align:start}
+
+@media(max-width:650px){
+  .about-group-layout,.contact-layout{grid-template-columns:minmax(0,1fr)}
+}
+
+.member-grid:not([data-member-reference]) .card{min-block-size:var(--member-card-height,auto)}

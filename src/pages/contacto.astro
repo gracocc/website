@@ -11,9 +11,9 @@ const channels=[
 ---
 <Base title="Contacto" description="Canales institucionales de GRACOCC." section="contacto/">
 <PageHead title="Contacto" intro="Canales institucionales de GRACOCC." />
-<section class="wrap band"><div class="split">
-  <div class="flow"><section><h2>Coordinación</h2><p>Dr. Carlos Rodriguez Benites</p><a class="icon-link" href={'mailto:'+email}><UiIcon name="mail" />{email}</a></section>
-  <section><h2>Redes sociales</h2><ul class="channel-list">{channels.map(channel=><li><a class="icon-link" href={channel.href}><UiIcon name={channel.icon} /><span><strong>{channel.label}</strong><br />{channel.detail}</span></a></li>)}</ul></section></div>
+<section class="wrap band contact-layout">
+<section><h2>Coordinación</h2><p>Dr. Carlos Rodriguez Benites</p><a class="icon-link" href={'mailto:'+email}><UiIcon name="mail" />{email}</a></section>
   <div><h2>Sede</h2><p>{faculty}<br />{university}</p><address>{address}</address></div>
-</div></section>
+  <section class="contact-social"><h2>Redes sociales</h2><ul class="channel-list">{channels.map(channel=><li><a class="icon-link" href={channel.href}><UiIcon name={channel.icon} /><span><strong>{channel.label}</strong><br />{channel.detail}</span></a></li>)}</ul></section>
+</section>
 </Base>

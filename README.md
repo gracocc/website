@@ -50,7 +50,7 @@ Añade antiguos integrantes confirmados en `src/content/former-members.json` con
 
 Los colores se centralizan en `src/styles/palette.css` y su procedencia figura en [el sistema visual](migration/visual.md). Montserrat y Poppins se empaquetan como WOFF2 desde Fontsource. Las licencias OFL se incluyen en `public/assets/fonts/`.
 
-La compilación de producción sirve las 37 imágenes originales, incluidos los logotipos, el fondo, los retratos y los afiches. Incluye los PNG y JPG de `migration/review/` al subir el código a GitHub. Astro los copia a `dist/assets/revision/`, y las páginas usan rutas que respetan `SITE_BASE`. El inventario y el estado de los permisos están documentados en [el registro de recursos](migration/review-permissions.md).
+La compilación de producción sirve 35 imágenes recuperadas, incluidos el fondo, los retratos y los afiches, junto con el favicon y el logotipo nuevos. Incluye los PNG y JPG de `migration/review/` al subir el código a GitHub. Astro los copia a `dist/assets/revision/`, y las páginas usan rutas que respetan `SITE_BASE`. El inventario y el estado de los permisos están documentados en [el registro de recursos](migration/review-permissions.md).
 
 Para reproducir la auditoría, instala Chromium y ejecuta `npm run scrape` seguido de `npm run assets`. Las capturas, copias de revisión y sus permisos se gestionan fuera de `public/`. El inventario registra la procedencia y el hash de cada archivo. Para preparar imágenes aprobadas, añade su hash y nombre ASCII a `migration/approved-assets.json` y ejecuta `npm run optimize`.
 
@@ -72,4 +72,4 @@ Consulta [el informe de migración](migration/audit.md), [el inventario](migrati
 
 La compilación sin `SITE_URL` sirve para revisar la versión de producción antes de conocer su URL pública. Define el origen HTTPS real con `SITE_URL` y el subdirectorio con `SITE_BASE` antes de publicar. El workflow de Pages obtiene ambos valores automáticamente. Para Search Console, configura `GOOGLE_SITE_VERIFICATION` en las variables de Actions y envía el sitemap tras verificar la propiedad. Consulta la [auditoría final](migration/auditoria-produccion.md).
 
-El ZIP actualizado incluye las 37 imágenes para la compilación pública. La galería de auditoría y el PDF de la resolución se conservan en el entorno de revisión local. Se puede compilar una versión sin los originales con `GRACOCC_PUBLIC_IMAGES=0`.
+La compilación pública usa los archivos de marca de `public/`. La galería de auditoría y el PDF de la resolución se conservan en el entorno de revisión local. Se puede compilar una versión sin los originales con `GRACOCC_PUBLIC_IMAGES=0`.
