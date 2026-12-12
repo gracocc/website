@@ -4,8 +4,7 @@
     "title": "Gravitación",
     "intro": "Agujeros negros, termodinámica y geometría del espacio-tiempo.",
     "paragraphs": [
-      "El grupo estudia las interacciones gravitatorias en el marco de la relatividad general. Investiga las propiedades y la termodinámica de los agujeros negros, así como los agujeros de gusano, estructuras hipotéticas que conectarían distintas regiones del espacio-tiempo.",
-      "Emplea simulaciones numéricas para analizar estos fenómenos."
+      "La gravitación es una rama fundamental de la física que estudia las interacciones gravitatorias entre objetos con masa. En el marco de la relatividad general de Einstein, nuestro grupo investiga las propiedades y la termodinámica de los agujeros negros. También estudia los agujeros de gusano, estructuras hipotéticas que conectarían distintas regiones del espacio-tiempo. Usamos simulaciones numéricas para comprender mejor estos fenómenos y su relación con la geometría del espacio-tiempo."
     ]
   },
   {
@@ -13,8 +12,7 @@
     "title": "Cosmología",
     "intro": "Expansión del universo, materia oscura y energía oscura.",
     "paragraphs": [
-      "La línea investiga la expansión acelerada del universo, la naturaleza de la materia oscura y la energía oscura, y la evolución cósmica.",
-      "El grupo desarrolla modelos teóricos para estudiar el origen y el destino del universo."
+      "La cosmología estudia el universo en su conjunto: su origen, su estructura a gran escala y su evolución. Nuestro trabajo se centra en la expansión acelerada del universo y en el papel de la materia oscura y la energía oscura en la evolución cósmica. Mediante modelos teóricos, exploramos cómo estos componentes afectan la expansión y qué pueden revelar sobre el origen y el futuro del universo."
     ]
   }
 ]

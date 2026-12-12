@@ -93,7 +93,7 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
       <a class="footer-link" href={url(localizedPath('convocatorias',lang))}><UiIcon name="announcement" size={17} />{labels("convocatorias",lang)}</a>
     </div>
   </div>
-  <p class="wrap footer-copyright"><small>&copy; {footerYear} GRACOCC · {university}</small></p>
+  <p class="wrap footer-copyright"><small>&copy; {footerYear} GRACOCC · {university}. {en?'All rights reserved.':'Todos los derechos reservados.'}</small></p>
 </footer>
 <script>
 import { status } from '../utils/site.mjs';
