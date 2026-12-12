@@ -1,0 +1,39 @@
+---
+import {localizedPath} from '../i18n/config.mjs';
+import {university,url} from '../utils/site.mjs';
+const {lang='es'}=Astro.props;
+const en=lang==='en';
+const heading=en?'Scientific Research Projects (PIC)':'Proyectos de Investigación Científica (PIC)';
+const researcher=url(localizedPath('miembros/carlos-edgardo-rodriguez-benites',lang));
+const source='https://picfedu.unitru.edu.pe/system/buscador.php';
+const projects=[
+  {year:2026,es:'Fundamentos de física teórica, una visión desde la filosofía de la física',en:'Foundations of theoretical physics from the philosophy of physics'},
+  {year:2025,es:'Energía oscura holográfica',en:'Holographic dark energy'},
+  {year:2024,es:'El enigma de los componentes oscuros del universo',en:'The puzzle of the dark components of the universe'},
+  {year:2023,es:'Dinámica cosmológica de la energía oscura tipo vectorial',en:'Cosmological dynamics of vector-like dark energy'},
+];
+---
+<section class="wrap band" id="proyectos-pic" aria-labelledby="proyectos-pic-titulo">
+  <h2 id="proyectos-pic-titulo">{heading}</h2>
+  <p>{university}</p>
+  <table class="pic-table" aria-labelledby="proyectos-pic-titulo">
+    <thead><tr>
+      <th scope="col">{en?'Year':'Año'}</th>
+      <th scope="col">{en?'Research project':'Proyecto de investigación'}</th>
+      <th scope="col">{en?'Principal investigator':'Investigador responsable'}</th>
+    </tr></thead>
+    <tbody>{projects.map(project=><tr>
+      <td>{project.year}</td>
+      <th scope="row">{project[lang]}</th>
+      <td><a href={researcher}>Carlos Edgardo Rodríguez Benites</a></td>
+    </tr>)}</tbody>
+  </table>
+  <p><a href={source}>{en?'UNT official research project registry (PICFEDU)':'Registro oficial de proyectos PICFEDU de la UNT'}</a></p>
+</section>
+<style>
+  .pic-table{width:100%;border-collapse:collapse;text-align:start;margin-block:1rem;background:var(--bg)}
+  .pic-table :is(th,td){text-align:start;vertical-align:top;border-block-end:1px solid var(--border);padding:clamp(.5rem,1.5vw,1rem)}
+  .pic-table thead{background:var(--pale)}
+  .pic-table tbody th{font-weight:600}
+  @media(max-width:450px){.pic-table{font-size:.875rem}}
+</style>

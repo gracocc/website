@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import MemberDirectory from '../../components/MemberDirectory.astro';
 import MemberPortrait from '../../components/MemberPortrait.astro';
 import ResearchAreas from '../../components/ResearchAreas.astro';
+import ResearchProjects from '../../components/ResearchProjects.astro';
 import SustainableDevelopmentGoals from '../../components/SustainableDevelopmentGoals.astro';
 import PageHead from '../../components/PageHead.astro';
 import BrandBackdrop from '../../components/BrandBackdrop.astro';
@@ -95,7 +96,7 @@ const heroDate=e=>period(e,'en');
 {record.biographyEn && <section><h2>Academic activity</h2><p>{record.biographyEn}</p></section>}
 <MemberPapers member={record} lang="en" /><MemberBibliography member={record} lang="en" /></div></section>}
 {key==='antiguos-integrantes' && <FormerMembers lang="en" />}
-{key==='investigacion' && <><ResearchAreas items={researchEn} lang="en" /><SustainableDevelopmentGoals lang="en" /></>}
+{key==='investigacion' && <><ResearchAreas items={researchEn} lang="en" /><ResearchProjects lang="en" /><SustainableDevelopmentGoals lang="en" /></>}
 {key==='publicaciones' && <PublicationCatalog lang="en" />}
 {key==='eventos' && !record && <div class="wrap band flow">{eventGroups.map(group=><section><h2>{group}</h2><div class="event-grid">{eventsEn.filter(e=>e.category===group).sort((a,b)=>(b.start||'').localeCompare(a.start||'')).map(event=>{
  const poster=mediaEnabled&&reviewMedia.events[event.slug];

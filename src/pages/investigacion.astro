@@ -1,5 +1,6 @@
 ---
 import ResearchAreas from '../components/ResearchAreas.astro';
+import ResearchProjects from '../components/ResearchProjects.astro';
 import SustainableDevelopmentGoals from '../components/SustainableDevelopmentGoals.astro';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -8,5 +9,6 @@ import research from '../content/research.json';
 <Base title="Investigación" description="Líneas de investigación documentadas por GRACOCC." section="investigacion/">
 <PageHead title="Investigación" intro="Líneas de investigación documentadas por GRACOCC." />
 <ResearchAreas items={research} />
+<ResearchProjects />
 <SustainableDevelopmentGoals />
 </Base>
