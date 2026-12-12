@@ -1,4 +1,6 @@
 ---
+import UiIcon from './UiIcon.astro';
+const icons = [[4, 'education'], [10, 'equality'], [17, 'collaboration']];
 const {lang='es'}=Astro.props;
 const en=lang==='en';
 const goals=en ? [
@@ -14,6 +16,12 @@ const goals=en ? [
 <section class="wrap band">
   <h2>{en?'Sustainable Development Goals':'Objetivos de Desarrollo Sostenible'}</h2>
   <div class="research-card-grid">
-    {goals.map(([title,description])=><article class="card"><h3>{title}</h3><p>{description}</p></article>)}
+    {goals.map(([title,description], index)=><article class="card"><span class="goal-icon" data-goal={icons[index][0]}><UiIcon name={icons[index][1]} />{icons[index][0]}</span><h3>{title}</h3><p>{description}</p></article>)}
   </div>
 </section>
+
+<style>
+.goal-icon { display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .65rem; margin-bottom: .55rem; border-radius: .5rem; color: white; background: #a51d3c; font-weight: 700; }
+.goal-icon[data-goal="10"] { background: #9c2267; }
+.goal-icon[data-goal="17"] { background: #174b74; }
+</style>

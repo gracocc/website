@@ -1,0 +1,38 @@
+---
+import UiIcon from './UiIcon.astro';
+import { email } from '../utils/site.mjs';
+const {lang='es'}=Astro.props;
+const en=lang==='en';
+const title=en?'GRACOCC 2027 call for members':'Convocatoria de integrantes GRACOCC 2027';
+const message=en?'Name:\nORCID:\nPlease attach your short CV.':'Nombre:\nORCID:\nAdjunta tu CV resumido.';
+---
+<details class="floating-call" id="convocatoria-2027">
+  <summary><UiIcon name="announcement" size={16} />{en?'2027 call':'Convocatoria 2027'} <span aria-hidden="true">+</span></summary>
+  <div class="floating-call-panel">
+    <div class="floating-call-heading"><UiIcon name="announcement" size={26} /><h2>{title}</h2></div>
+    <p>{en?'A new call for GRACOCC members will open soon. To express your interest, email the group with:':'Próximamente se abrirá una nueva convocatoria para integrantes de GRACOCC. Si te interesa postular, escribe al grupo con:'}</p>
+    <ul class="floating-call-requirements">
+      <li><UiIcon name="cti" size={17} />{en ? 'Short CV' : 'CV resumido'}</li>
+      <li><UiIcon name="orcid" size={17} />ORCID iD</li>
+    </ul>
+    <a class="floating-call-email" href={'mailto:'+email+'?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(message)}><UiIcon name="mail" size={19} />{email}</a>
+  </div>
+</details>
+<script>
+const call=document.querySelector<HTMLDetailsElement>('.floating-call');
+function openFromHash(){
+  if(call && location.hash==='#convocatoria-2027'){
+    call.open=true;
+    call.querySelector('summary')?.focus({preventScroll:true});
+  }
+}
+addEventListener('hashchange',openFromHash);
+openFromHash();
+call?.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){call.open=false;call.querySelector('summary')?.focus();}
+});
+document.querySelector('a[href="#convocatoria-2027"]')?.addEventListener('click',event=>{
+  event.preventDefault();
+  if(call){call.open=true;call.querySelector('summary')?.focus({preventScroll:true});}
+});
+</script>

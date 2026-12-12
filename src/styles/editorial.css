@@ -81,8 +81,6 @@ html{scroll-padding-top:1rem}
 .footer-links{display:grid;justify-items:start;align-content:start;gap:.36rem}
 .footer-link{display:inline-flex;align-items:center;gap:.55rem;min-height:1.55rem;overflow-wrap:anywhere}
 .footer-link svg{flex:none;color:var(--hero-ink)}
-.entered{animation:rise-in .45s cubic-bezier(.18,.78,.35,1) both}
-@keyframes rise-in{from{transform:translateY(.7rem)}to{transform:translateY(0)}}
 @media(max-width:850px){
   .wrap{width:calc(100% - 2.6rem)}
   #nav a::after{right:auto;width:2rem}
@@ -107,7 +105,7 @@ html{scroll-padding-top:1rem}
   .publication-spread{grid-template-columns:1fr}
   .publication-spread article+article{border-inline-start:0;border-top:1px solid var(--line-dark);padding-left:0}
 }
-@media(prefers-reduced-motion:reduce){.entered{animation:none!important}a span,.field-art,#nav a::after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){a span,.field-art,#nav a::after{transition:none!important}}
 
 .footer .footer-copyright{margin:1.15rem auto 0;padding-top:.7rem;border-top:1px solid var(--line-dark);color:var(--hero-ink);font-size:.72rem}
 .footer-copyright small{font-size:inherit}

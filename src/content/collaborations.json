@@ -1,14 +1,47 @@
 [
   {
-    "slug": "segundo-encuentro",
-    "title": "Segundo encuentro internacional de cosmología y gravitación",
+    "slug": "international-joint-meeting",
+    "title": "International Joint Meeting on Cosmology and Gravitation",
+    "edition": "Arica, Chile · 2024",
+    "description": "La UNT coorganizó la primera edición y Carlos Rodríguez Benites integró el comité organizador.",
+    "descriptionEn": "UNT co-organized the inaugural edition, with Carlos Rodríguez Benites serving on the organizing committee.",
+    "institutions": [
+      "Universidad de Tarapacá",
+      "Universidad Nacional de Trujillo"
+    ],
+    "source": "https://sites.google.com/unitru.edu.pe/gracocc/eventos",
+    "website": "https://ijmcg-uta.cl/home/",
+    "event": "international-joint-meeting"
+  },
+  {
+    "slug": "2nd-international-joint-meeting",
+    "title": "2nd International Joint Meeting on Cosmology and Gravitation",
+    "edition": "Lima, Perú · 2025",
+    "description": "GRACOCC figura entre los grupos que apoyaron el encuentro y Carlos Rodríguez Benites integró el comité científico en representación de la UNT.",
+    "descriptionEn": "GRACOCC is listed among the supporting groups, and Carlos Rodríguez Benites represented UNT on the scientific committee.",
     "institutions": [
       "Pontificia Universidad Católica del Perú",
       "Universidad Nacional de Trujillo",
       "Universidad de Tarapacá"
     ],
-    "description": "El sitio de GRACOCC indica que el encuentro de 2025 se celebró bajo un acuerdo institucional entre las tres universidades.",
-    "source": "https://departamento-ciencias.pucp.edu.pe/noticias/2nd-international-joint-meeting-cosmology-and-gravitation-ijmcg",
+    "source": "https://indico.global/event/15095/overview",
+    "website": "https://sites.google.com/unitru.edu.pe/2ijmcg/home",
     "event": "2nd-international-joint-meeting"
+  },
+  {
+    "slug": "3rd-international-joint-meeting",
+    "title": "3rd International Joint Meeting on Cosmology and Gravitation",
+    "edition": "Arica, Chile · 2026",
+    "description": "GRACOCC figura entre los grupos organizadores y Carlos Rodríguez Benites integró el comité científico organizador en representación de la UNT.",
+    "descriptionEn": "GRACOCC is listed among the organizing groups, and Carlos Rodríguez Benites represented UNT on the scientific organizing committee.",
+    "institutions": [
+      "Universidad de Tarapacá",
+      "Universidad Arturo Prat",
+      "Pontificia Universidad Católica del Perú",
+      "Universidad Nacional de Trujillo",
+      "Universidad Nacional Mayor de San Marcos"
+    ],
+    "source": "https://indico.global/event/17840/",
+    "website": "https://sites.google.com/view/3rd-ijm-cg"
   }
 ]

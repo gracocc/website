@@ -2,9 +2,6 @@
 .header-tool{display:inline-flex;align-items:center;justify-content:center;gap:.38rem;min-height:2.45rem;padding:.34rem .55rem;color:var(--primary);background:var(--bg);border:1px solid var(--border);text-decoration:none;font:600 .75rem Poppins}
 .header-tool:hover{background:var(--pale)}
 .header-tool svg{flex:none}
-@media(min-width:851px){.head-inner{flex-wrap:wrap}.header-tools{margin-left:auto}#nav{order:2;margin-inline:auto}}
-@media(max-width:850px){.header-tools{order:0;margin-left:auto}.head-inner .menu{order:0}#nav{order:1}}
-@media(max-width:450px){.header-tools{order:2;margin:0;width:100%;padding-top:.3rem}.head-inner .menu{margin-left:auto}#nav{order:3}}
 .citation-links{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .75rem;margin-block:.4rem .65rem;font-size:.78rem}
 .citation-links span{color:var(--muted)}
 .citation-links a{display:inline-flex;align-items:center;min-height:1.9rem;border:1px solid var(--border);padding:.17rem .5rem;color:var(--accent);font-weight:600}

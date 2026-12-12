@@ -1,17 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import collaborations from '../content/collaborations.json';
-import {url} from '../utils/site.mjs';
+import CollaborationMeetings from '../components/CollaborationMeetings.astro';
 ---
 <Base title="Colaboraciones" description="Cooperación académica documentada en actividades científicas.">
 <PageHead title="Colaboraciones" intro="Cooperación académica documentada en actividades científicas." />
-<section class="wrap band flow">
-{collaborations.map(item=><article class="card prose">
-<h2>{item.title}</h2><p>{item.description}</p>
-<ul>{item.institutions.map(institution=><li>{institution}</li>)}</ul>
-{item.event && <p><a href={url('eventos/'+item.event+'/')}>Ver la ficha del encuentro</a></p>}
-<p><a href={item.source}>Fuente institucional</a></p>
-</article>)}
-</section>
+<CollaborationMeetings />
 </Base>

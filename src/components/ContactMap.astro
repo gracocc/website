@@ -1,0 +1,32 @@
+---
+import UiIcon from './UiIcon.astro';
+
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const campus = 'https://www.unitru.edu.pe/';
+const stops = [
+  { name: en ? 'Faculty of Physical and Mathematical Sciences' : 'Facultad de Ciencias Físicas y Matemáticas', slug: 'facultad-de-ciencias-fisicas-y-matematicas', coordinates: '-8.112924,-79.038111' },
+  { name: en ? 'Astronomical Observatory' : 'Observatorio Astronómico', slug: 'observatorio-astronomico', coordinates: '-8.114982,-79.038261' }
+];
+---
+<section class="contact-map">
+  <div>
+    <h2>{en ? 'Campus map' : 'Croquis de la Ciudad Universitaria'}</h2>
+    <ol>{stops.map(stop => <li>
+      <strong>{stop.name}</strong>
+      <div class="map-links">
+        <a href={campus + 'recorrido?parada=' + stop.slug}>{en ? 'UNT campus tour' : 'Recorrido UNT'}</a>
+        <a href={'https://www.google.com/maps/dir/?api=1&destination=' + stop.coordinates}>{en ? 'Directions' : 'Cómo llegar'} <UiIcon name="arrow" size={16} /></a>
+      </div>
+    </li>)}</ol>
+    <a href={campus + 'campus'}>{en ? 'Full official UNT map' : 'Mapa oficial completo de la UNT'}</a>
+  </div>
+</section>
+<style>
+.contact-map { grid-column: 1 / -1;  }
+.contact-map ol { display: grid; gap: 1em; }
+.contact-map li::marker { font-weight: 700; color: #23478c; }
+.contact-map li:nth-child(2)::marker { color: #9c5905; }
+.map-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.map-links svg { vertical-align: middle; }
+</style>

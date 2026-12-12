@@ -75,7 +75,7 @@ La compilación sin `SITE_URL` sirve para revisar la versión de producción ant
 La compilación pública usa los archivos de marca de `public/`. La galería de auditoría y el PDF de la resolución se conservan en el entorno de revisión local. Se puede compilar una versión sin los originales con `GRACOCC_PUBLIC_IMAGES=0`.
 ### Retratos de integrantes
 
-Guarda cada foto en `public/assets/members/` con el identificador `slug` de la ficha como nombre. Se admiten `.avif`, `.webp`, `.png`, `.jpg` y `.jpeg`. La siguiente compilación de Astro la mostrará en el directorio y el perfil. Mientras la foto esté pendiente, se mostrarán las iniciales o el retrato existente en el inventario.
+Guarda cada foto en `public/assets/members/` con el identificador `slug` de la ficha como nombre. Se admiten `.avif`, `.webp`, `.png`, `.jpg` y `.jpeg`. La siguiente compilación de Astro la mostrará en el directorio y el perfil, con el isotipo superpuesto automáticamente. Mientras la foto esté pendiente, se mostrarán las iniciales o el retrato existente en el inventario.
 
 ### Vista previa al compartir
 

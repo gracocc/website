@@ -1,0 +1,18 @@
+---
+import collaborations from '../content/collaborations.json';
+import { url } from '../utils/site.mjs';
+
+const { en = false, eventLink = url } = Astro.props;
+---
+<section class="wrap band flow">
+  {collaborations.map(item => (
+    <article class="card prose">
+      <h2>{item.title}</h2>
+      <p><strong>{en ? item.edition.replace('Perú', 'Peru') : item.edition}</strong></p>
+      <p>{en ? item.descriptionEn : item.description}</p>
+      <ul>{item.institutions.map(institution => <li>{institution}</li>)}</ul>
+      {item.event && <p><a href={eventLink(`eventos/${item.event}/`)}>{en ? 'View event details' : 'Ver la ficha del encuentro'}</a></p>}
+      <p><a href={item.website}>{en ? 'Official event website' : 'Sitio oficial del encuentro'}</a> · <a href={item.source}>{en ? 'Source and committee' : 'Fuente y comité'}</a></p>
+    </article>
+  ))}
+</section>

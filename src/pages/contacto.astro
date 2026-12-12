@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import ContactMap from '../components/ContactMap.astro';
 import UiIcon from '../components/UiIcon.astro';
 import {address,email,faculty,university} from '../utils/site.mjs';
 
@@ -14,6 +15,7 @@ const channels=[
 <section class="wrap band contact-layout">
 <section><h2>Coordinación</h2><p>Dr. Carlos Rodriguez Benites</p><a class="icon-link" href={'mailto:'+email}><UiIcon name="mail" />{email}</a></section>
   <div><h2>Sede</h2><p>{faculty}<br />{university}</p><address>{address}</address></div>
-  <section class="contact-social"><h2>Redes sociales</h2><ul class="channel-list">{channels.map(channel=><li><a class="icon-link" href={channel.href}><UiIcon name={channel.icon} /><span><strong>{channel.label}</strong><br />{channel.detail}</span></a></li>)}</ul></section>
+  <ContactMap />
+<section class="contact-social"><h2>Redes sociales</h2><ul class="channel-list">{channels.map(channel=><li><a class="icon-link" href={channel.href}><UiIcon name={channel.icon} /><span><strong>{channel.label}</strong><br />{channel.detail}</span></a></li>)}</ul></section>
 </section>
 </Base>

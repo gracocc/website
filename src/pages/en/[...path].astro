@@ -10,6 +10,7 @@ import BrandBackdrop from '../../components/BrandBackdrop.astro';
 import ResearchIllustration from '../../components/ResearchIllustration.astro';
 import ReviewImage from '../../components/ReviewImage.astro';
 import LocalImage from '../../components/LocalImage.astro';
+import ContactMap from '../../components/ContactMap.astro';
 import UiIcon from '../../components/UiIcon.astro';
 import PublicationCatalog from '../../components/PublicationCatalog.astro';
 import MemberBibliography from '../../components/MemberBibliography.astro';
@@ -17,7 +18,7 @@ import MemberPapers from '../../components/MemberPapers.astro';
 import GlobalSearch from '../../components/GlobalSearch.astro';
 import FormerMembers from '../../components/FormerMembers.astro';
 import calls from '../../content/calls.json';
-import collaborations from '../../content/collaborations.json';
+import CollaborationMeetings from '../../components/CollaborationMeetings.astro';
 import papers from '../../content/publications.json';
 import { localizedPath, labels } from '../../i18n/config.mjs';
 import {eventsEn,membersEn,researchEn,nameEn} from '../../i18n/english.mjs';
@@ -111,9 +112,10 @@ const heroDate=e=>period(e,'en');
 {(record.link||record.resources?.length)&&<section><h2>Official links</h2><ul>{record.link&&<li><a href={record.link}>Official event website</a></li>}{record.resources?.map(r=><li><a href={r.href}>{r.label}</a></li>)}</ul></section>}
 </div><ReviewImage file={reviewMedia.events[record.slug]} variant="review-poster" altOverride={'Poster for '+record.title} originalLink lang="en" /></section>}
 {key==='contacto' && <section class="wrap band contact-layout">
-<section><h2>Coordinator</h2><p>Dr. Carlos Rodriguez Benites</p><a class="icon-link" href={'mailto:'+email}><UiIcon name="mail" />{email}</a></section><div><h2>Location</h2><p>Faculty of Physical and Mathematical Sciences<br />{university}</p><address>{address.replace('Perú','Peru')}</address></div><section class="contact-social"><h2>Social media</h2><ul class="channel-list"><li><a class="icon-link" href="https://www.facebook.com/gracocc"><UiIcon name="facebook" /><span><strong>Facebook</strong><br />GRACOCC-UNT</span></a></li><li><a class="icon-link" href="https://www.youtube.com/@GRACOCC_FISICA_UNT"><UiIcon name="youtube" /><span><strong>YouTube</strong><br />GRACOCC Física UNT</span></a></li></ul></section>
+<section><h2>Coordinator</h2><p>Dr. Carlos Rodriguez Benites</p><a class="icon-link" href={'mailto:'+email}><UiIcon name="mail" />{email}</a></section><div><h2>Location</h2><p>Faculty of Physical and Mathematical Sciences<br />{university}</p><address>{address.replace('Perú','Peru')}</address></div><ContactMap lang="en" />
+<section class="contact-social"><h2>Social media</h2><ul class="channel-list"><li><a class="icon-link" href="https://www.facebook.com/gracocc"><UiIcon name="facebook" /><span><strong>Facebook</strong><br />GRACOCC-UNT</span></a></li><li><a class="icon-link" href="https://www.youtube.com/@GRACOCC_FISICA_UNT"><UiIcon name="youtube" /><span><strong>YouTube</strong><br />GRACOCC Física UNT</span></a></li></ul></section>
 </section>}
-{key==='colaboraciones' && <section class="wrap band flow">{collaborations.map(item=><article class="card prose"><h2>Second International Joint Meeting on Cosmology and Gravitation</h2><p>The GRACOCC event page states that the 2025 meeting took place under an institutional agreement among the three universities.</p><ul>{item.institutions.map(inst=><li>{inst}</li>)}</ul>{item.event&&<p><a href={link('eventos/'+item.event)}>View event details</a></p>}<p><a href={item.source}>Institutional source</a></p></article>)}</section>}
+{key==='colaboraciones' && <CollaborationMeetings en eventLink={link} />}
 {key==='convocatorias' && <section class="wrap band">{active.length ? <div class="grid">{active.map(call=><article class="card"><p class="meta">Open until {dateLabel(call.end,'en')}</p><h2><a href={call.link}>{call.titleEn||call.title}</a></h2>{call.summaryEn&&<p>{call.summaryEn}</p>}</article>)}</div> : <p>There are no open calls at the moment.</p>}</section>}
 {key==='buscar' && <GlobalSearch lang="en" />}
 {key==='revision-recursos' && reviewEnabled && <section class="wrap band"><p><a href={reviewHref(reviewMedia.resolution)} download>Research Vice-Rectorate Resolution No. 035-2023-VIN-UNT (PDF)</a></p><div class="grid review-gallery">{reviewMedia.images.map((item,i)=><ReviewImage file={item.file} variant="review-tile" originalLink altOverride={'Archive image '+(i+1)} lang="en" />)}</div></section>}

@@ -12,7 +12,10 @@ import '../styles/features.css';
 import {alternatePath,labels,localizedPath,navigation} from '../i18n/config.mjs';
 import {nameEn} from '../i18n/english.mjs';
 import '../styles/scientific-backdrop.css';
+import '../styles/motion.css';
 import ScientificBackdrop from '../components/ScientificBackdrop.astro';
+import QuickSearch from '../components/QuickSearch.astro';
+import FloatingCall from '../components/FloatingCall.astro';
 import UiIcon from '../components/UiIcon.astro';
 import {reviewEnabled} from '../utils/review.mjs';
 import {name, university, faculty, address, email, url} from '../utils/site.mjs';
@@ -75,14 +78,15 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
 <div class="institution"><div class="wrap institution-inner"><a href="https://www.unitru.edu.pe/">{university}</a><span>{en?"Trujillo, Peru":"Trujillo, Perú"}</span></div></div>
 <header class="site-head"><div class="wrap head-inner">
 <a class="brand" href={url(localizedPath("",lang))} aria-label={en?"GRACOCC, home":"GRACOCC, inicio"}><span class="site-logo"><img src={url("favicon.png")} alt="" width="96" height="96" /></span><strong>GRACOCC</strong></a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="nav" hidden>{en?"Menu":"Menú"} <span aria-hidden="true">☰</span></button>
+<div class="header-tools">
+<QuickSearch {lang} />
+{switchLang && <a class="header-tool" href={url(other)} hreflang={en?'es':'en'} lang={en?'es':'en'} aria-label={en?'Español':'English'}><span class="header-tool-label">{en?'Español':'English'}</span><svg class="language-flag" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true">{en ? <><rect width="30" height="20" fill="#d52637"/><path d="M10 0h10v20H10z" fill="white"/></> : <><rect width="30" height="20" fill="#263a77"/><path d="M0 0l30 20m0-20L0 20" stroke="white" stroke-width="4"/><path d="M0 0l30 20m0-20L0 20" stroke="#d52637" stroke-width="1.4"/><path d="M0 10h30M15 0v20" stroke="white" stroke-width="7"/><path d="M0 10h30M15 0v20" stroke="#d52637" stroke-width="4"/></>}</svg></a>}
+<button class="menu header-tool" type="button" aria-expanded="false" aria-controls="nav" aria-label={en?"Menu":"Menú"} hidden><span class="header-tool-label">{en?"Menu":"Menú"}</span><span class="menu-symbol" aria-hidden="true">☰</span></button>
+</div>
 <nav id="nav" aria-label={en?"Main navigation":"Navegación principal"}>{nav.map(([path,label,key]) => <a href={url(path)} aria-current={section === key ? "page" : undefined}>{label}</a>)}
 </nav>
-<div class="header-tools">
-<a class="header-tool" href={url(localizedPath('buscar',lang))}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>{en?'Search':'Buscar'}</a>
-{switchLang && <a class="header-tool" href={url(other)} hreflang={en?'es':'en'} lang={en?'es':'en'}>{en?'Español':'English'}</a>}
-</div></div></header>
-<main id="contenido" tabindex="-1"><ScientificBackdrop /><slot /></main>
+</div></header>
+<main id="contenido" tabindex="-1" style={'--portrait-mark:url("'+url('favicon.png')+'")'}><ScientificBackdrop /><slot /></main>
 <footer class="footer">
   <div class="wrap footer-grid">
     <div>
@@ -96,13 +100,15 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
     <div class="footer-links">
       <a class="footer-link" href={'mailto:'+email}><UiIcon name="mail" size={17} />{email}</a>
       <a class="footer-link" href={url(localizedPath('colaboraciones',lang))}><UiIcon name="collaboration" size={17} />{labels("colaboraciones",lang)}</a>
-      <a class="footer-link" href={url(localizedPath('convocatorias',lang))}><UiIcon name="announcement" size={17} />{labels("convocatorias",lang)}</a>
+      <a class="footer-link" href="#convocatoria-2027"><UiIcon name="announcement" size={17} />{labels("convocatorias",lang)}</a>
     </div>
   </div>
   <p class="wrap footer-copyright"><small>&copy; {footerYear} GRACOCC · {university}. {en?'All rights reserved.':'Todos los derechos reservados.'}</small></p>
 </footer>
+<FloatingCall {lang} />
 <script>
 import { status } from '../utils/site.mjs';
+import '../scripts/motion';
 
 for (const node of document.querySelectorAll<HTMLElement>('[data-start]')) {
   const current = status({start: node.dataset.start, end: node.dataset.end, endMonth: node.dataset.endMonth});
@@ -111,22 +117,21 @@ for (const node of document.querySelectorAll<HTMLElement>('[data-start]')) {
 }
 const button = document.querySelector<HTMLButtonElement>('.menu');
 const nav = document.querySelector<HTMLElement>('#nav');
-const mobile = matchMedia('(max-width: 850px)');
+
 if (button && nav) {
   function sync() {
     if (!button || !nav) return;
-    button.hidden = !mobile.matches;
-    nav.hidden = mobile.matches;
+    button.hidden = false;
+    nav.hidden = true;
     button.setAttribute('aria-expanded','false');
   }
   sync();
-  mobile.addEventListener('change', sync);
   button.addEventListener('click', () => {
     nav.hidden = !nav.hidden;
     button.setAttribute('aria-expanded', String(!nav.hidden));
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+    if (event.key === 'Escape' && !nav.hidden) {
       sync();
       button.focus();
     }

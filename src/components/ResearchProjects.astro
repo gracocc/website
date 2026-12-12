@@ -1,7 +1,7 @@
 ---
 import {localizedPath} from '../i18n/config.mjs';
 import {university,url} from '../utils/site.mjs';
-const {lang='es'}=Astro.props;
+const {lang='es', profile=false}=Astro.props;
 const en=lang==='en';
 const heading=en?'Scientific Research Projects (PIC)':'Proyectos de Investigación Científica (PIC)';
 const researcher=url(localizedPath('miembros/carlos-edgardo-rodriguez-benites',lang));
@@ -13,19 +13,19 @@ const projects=[
   {year:2023,es:'Dinámica cosmológica de la energía oscura tipo vectorial',en:'Cosmological dynamics of vector-like dark energy'},
 ];
 ---
-<section class="wrap band" id="proyectos-pic" aria-labelledby="proyectos-pic-titulo">
+<section class={profile ? undefined : "wrap band"} id="proyectos-pic" aria-labelledby="proyectos-pic-titulo">
   <h2 id="proyectos-pic-titulo">{heading}</h2>
   <p>{university}</p>
   <table class="pic-table" aria-labelledby="proyectos-pic-titulo">
     <thead><tr>
       <th scope="col">{en?'Year':'Año'}</th>
       <th scope="col">{en?'Research project':'Proyecto de investigación'}</th>
-      <th scope="col">{en?'Principal investigator':'Investigador responsable'}</th>
+      {!profile && <th scope="col">{en?'Principal investigator':'Investigador responsable'}</th>}
     </tr></thead>
     <tbody>{projects.map(project=><tr>
       <td>{project.year}</td>
       <th scope="row">{project[lang]}</th>
-      <td><a href={researcher}>Carlos Edgardo Rodríguez Benites</a></td>
+      {!profile && <td><a href={researcher}>Carlos Edgardo Rodríguez Benites</a></td>}
     </tr>)}</tbody>
   </table>
   <p><a href={source}>{en?'UNT official research project registry (PICFEDU)':'Registro oficial de proyectos PICFEDU de la UNT'}</a></p>

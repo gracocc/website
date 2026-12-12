@@ -1,4 +1,4 @@
-const fold = value => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+export const fold = value => String(value ?? '').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 export function matchesPublication(item, criteria){
   const query=fold(criteria.search).trim();
   return (!query || fold(item.text).includes(query))

@@ -197,6 +197,13 @@
       "kind": "article"
     },
     {
+      "title": "Cosmología en Trujillo",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
+    },
+    {
       "title": "Decay Width of 3-3-1 Model Charged Higgs and Gauge Bosons",
       "year": 2022,
       "journal": "MOMENTO",
@@ -420,6 +427,13 @@
       "kind": "article"
     },
     {
+      "title": "Perturbaciones impares en teorías generalizadas SVT",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
+    },
+    {
       "title": "Parametrized post-Newtonian formalism in higher-order Teleparallel Gravity",
       "year": 2022,
       "journal": "Journal of Cosmology and Astroparticle Physics",
@@ -534,6 +548,12 @@
       "kind": "article"
     },
     {
+      "title": "Structure and astrophysical properties of dark energy admixed neutron stars",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2609.21891",
+      "kind": "preprint"
+    },
+    {
       "title": "Dark matter in White Dwarfs: Implications for their structure",
       "year": 2025,
       "journal": "Journal of High Energy Astrophysics",
@@ -644,6 +664,13 @@
       "journal": "Annals of Physics",
       "url": "https://doi.org/10.1016/j.aop.2023.169440",
       "kind": "article"
+    },
+    {
+      "title": "Compact stars in massive scalar-tensor gravity and the corresponding f(R) theory",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
     },
     {
       "title": "Anisotropic quark stars in f(R) = R 1+ϵ gravity",
@@ -1309,6 +1336,13 @@
       "kind": "article"
     },
     {
+      "title": "Fluctuaciones primordiales en gravedad teleparalela modificada",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
+    },
+    {
       "title": "Inflation and primordial fluctuations in F(T) gravity’s rainbow",
       "year": 2022,
       "journal": "Physical review. D/Physical review. D.",
@@ -1503,6 +1537,13 @@
   ],
   "andres-burton-villalobos": [
     {
+      "title": "Stochastic inflation in scalar-torsion f(T, φ) gravity",
+      "year": 2026,
+      "url": "https://indico.global/event/17840/contributions/171644/",
+      "journal": "3rd International Joint Meeting on Cosmology and Gravitation",
+      "kind": "talk"
+    },
+    {
       "title": "Classical and quantum cosmology of f(R) gravity’s rainbow in Schutz’s formalism",
       "year": 2025,
       "journal": "The European Physical Journal C",
@@ -1515,6 +1556,13 @@
       "journal": "The European Physical Journal C",
       "url": "https://doi.org/10.1140/epjc/s10052-024-13550-7",
       "kind": "article"
+    },
+    {
+      "title": "Cosmología cuántica en la teoría de arcoíris de gravedad f(R)",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
     }
   ],
   "andre-tanus-cesario-de-souza": [
@@ -1580,6 +1628,13 @@
       "title": "Materia y energía oscura: Una revisión en la frontera del conocimiento",
       "year": 2025,
       "url": "https://repositorio.unprg.edu.pe/handle/20.500.12893/14992"
+    },
+    {
+      "title": "Avances recientes en la comprensión de la energía oscura en la cosmología moderna",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
     }
   ],
   "nelson-ruben-mechan-zurita": [
@@ -1587,6 +1642,13 @@
       "title": "Materia y energía oscura: Una revisión en la frontera del conocimiento",
       "year": 2025,
       "url": "https://repositorio.unprg.edu.pe/handle/20.500.12893/14992"
+    },
+    {
+      "title": "Teoría cuántica de materia oscura: Una revisión en la frontera del conocimiento",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
     }
   ],
   "carlos-kristofer-mairon-rios-morales": [
@@ -1596,6 +1658,13 @@
       "journal": "Journal of Cosmology and Astroparticle Physics",
       "url": "https://doi.org/10.1088/1475-7516/2026/06/083",
       "kind": "article"
+    },
+    {
+      "title": "Reconstruyendo un universo inflacionario en gravedad f(φ)T",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
     }
   ],
   "axel-jamil-leon-arteaga": [
@@ -1604,6 +1673,31 @@
       "year": 2026,
       "url": "https://arxiv.org/abs/2603.09169",
       "kind": "preprint"
+    },
+    {
+      "title": "Sombras de agujeros de gusano bajo el formalismo de la métrica de Jacobi generalizada",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
+    }
+  ],
+  "anthony-esteban-figueroa-quinones": [
+    {
+      "title": "Quantum Fields in Classical Backgrounds: Schwarzschild Spacetime",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
+    }
+  ],
+  "arnhol-kevin-campos-bocanegra": [
+    {
+      "title": "Estudio de la radiación de fondo de microondas y sus modelos cosmológicos",
+      "year": 2023,
+      "url": "https://sites.google.com/unitru.edu.pe/graccoc/programa/ponencias",
+      "journal": "I Congreso Trujillano de Gravitación y Cosmología",
+      "kind": "talk"
     }
   ]
 }

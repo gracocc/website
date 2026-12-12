@@ -11,3 +11,7 @@ La entrega de revisión local contiene 37 imágenes originales y un PDF en `migr
 | Resolución vicerrectoral | Confirmar autorización para alojar una copia y revisar su contenido antes de redistribuirla. |
 
 Por solicitud de GRACOCC, la compilación de producción incluye las 37 imágenes originales para GitHub Pages. Los PNG y JPG van en el ZIP y en el repositorio. El PDF y la galería se mantienen en la revisión local. La decisión de incluir las imágenes no aporta evidencia nueva de titularidad, licencia o consentimiento, que siguen registrados como pendientes. Para generar una compilación sin originales, usa `GRACOCC_PUBLIC_IMAGES=0`.
+
+## Croquis de la Ciudad Universitaria
+
+`migration/crawl/croquis-unt.svg` conserva la geometría del [mapa oficial del campus de la UNT](https://www.unitru.edu.pe/campus), con un encuadre y dos marcadores añadidos por GRACOCC para la revisión local. La copia se guarda fuera de Git y de la compilación. La página pública de Contacto enlaza al mapa original y a las indicaciones de los dos puntos. Queda pendiente confirmar con la UNT la autorización de reutilización pública de la geometría del croquis antes de publicar el SVG.

@@ -18,21 +18,21 @@ test('profiles and catalogue export complete BibTeX and RIS citations',async ({p
   await expect(page.locator('.publication-profiles').first().getByRole('link',{name:'Carlos Edgardo Rodriguez Benites'})).toBeVisible();
 });
 
-test('global search works in Spanish and English and returns relevant links',async ({page})=>{
+test('the header searches in place in Spanish and English',async ({page})=>{
   await page.goto('./');
-  await page.locator('.header-tools').getByRole('link',{name:'Buscar',exact:true}).click();
-  const input=page.getByRole('searchbox');
+  const search=page.locator('.quick-search');
+  await search.locator('summary').click();
+  const input=search.getByRole('searchbox');
   await input.fill('Katherine Santos');
-  const identical=page.locator('[data-search-item]:visible');
-  await expect(identical).toHaveCount(1);
-  await expect(identical).toContainText('Katherine Emilia Santos Cortijo');
-  await input.press('Enter');
-  expect(new URL(page.url()).searchParams.get('q')).toBe('Katherine Santos');
+  await expect(search.getByRole('link',{name:'Katherine Emilia Santos Cortijo'})).toBeVisible();
+  expect(new URL(page.url()).search).toBe('');
+  await input.press('Escape');
+  await expect(search).not.toHaveAttribute('open','');
   await page.locator('.header-tools').getByRole('link',{name:'English',exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
-  await expect(page.getByRole('heading',{name:'Search',exact:true})).toBeVisible();
+  await search.locator('summary').click();
   await input.fill('Quantum Information');
-  await expect(page.getByRole('link',{name:'Introduction to Quantum Information',exact:true})).toBeVisible();
+  await expect(search.getByRole('link',{name:'Introduction to Quantum Information',exact:true})).toBeVisible();
 });
 
 test('the light palette stays active and the English switch keeps the current profile',async ({page})=>{
@@ -40,7 +40,7 @@ test('the light palette stays active and the English switch keeps the current pr
   await page.addInitScript(() => localStorage.setItem('gracocc-theme', 'dark'));
   await page.goto('miembros/fredy-medina-gamboa/');
   const locale=page.locator('.header-tools');
-  await expect(locale.getByRole('button')).toHaveCount(0);
+  await expect(locale.getByRole('button',{name:/modo oscuro|dark mode/i})).toHaveCount(0);
   await expect(page.locator('html')).toHaveCSS('color-scheme','light only');
   await locale.getByRole('link',{name:'English',exact:true}).click();
   await expect(page).toHaveURL(/\/en\/members\/fredy-medina-gamboa\/$/);

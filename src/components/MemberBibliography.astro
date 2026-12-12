@@ -1,13 +1,15 @@
 ---
+import ResearchProjects from './ResearchProjects.astro';
 import works from '../content/member-works.json';
 const {member,lang='es'}=Astro.props;
 const en=lang==='en';
 const entries=works[member.slug]??[];
 const articles=entries.filter(work=>work.kind==='article');
-const otherWorks=entries.filter(work=>work.kind!=='article');
+const talks=entries.filter(work=>work.kind==='talk');
+const otherWorks=entries.filter(work=>work.kind!=='article'&&work.kind!=='talk');
 const sections=en
-  ? [['Other published articles',articles],['Other academic works',otherWorks]]
-  : [['Otros artículos publicados',articles],['Otros trabajos académicos',otherWorks]];
+  ? [['Other published articles',articles],['Other academic works',otherWorks],['Conference presentations',talks]]
+  : [['Otros artículos publicados',articles],['Otros trabajos académicos',otherWorks],['Ponencias en congresos',talks]];
 const sources=member.academicUrls??[];
 const sourceName=(href)=>{
   const domain=new URL(href).hostname.replace(/^www\./,'');
@@ -18,6 +20,7 @@ const sourceName=(href)=>{
   return domain;
 };
 ---
+{member.slug === 'carlos-edgardo-rodriguez-benites' && <ResearchProjects {lang} profile />}
 {sections.map(([heading,items])=>items.length>0 && <section>
   <h2>{heading}</h2>
   <ul class="member-academic-works">

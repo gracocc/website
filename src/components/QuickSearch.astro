@@ -1,0 +1,65 @@
+---
+import { searchIndex } from '../utils/search-index.mjs';
+const {lang='es'}=Astro.props;
+const en=lang==='en';
+---
+<details class="quick-search">
+  <summary class="header-tool" aria-label={en?"Search":"Buscar"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="header-tool-label">{en?'Search':'Buscar'}</span></summary>
+  <div class="quick-search-panel" role="search" data-empty={en?'No results.':'No se encontraron resultados.'}>
+    <label for="quick-search-input">{en?'Search the website':'Buscar en el sitio web'}</label>
+    <input id="quick-search-input" type="search" placeholder={en?'Member, publication, event…':'Integrante, publicación, evento…'} autocomplete="off" />
+    <p role="status"></p>
+    <ul aria-label={en?'Search results':'Resultados de búsqueda'}></ul>
+    <script type="application/json" is:inline set:html={JSON.stringify(searchIndex(lang)).replace(/</g,'\\u003c')} />
+  </div>
+</details>
+<script>
+import {fold} from '../utils/publications.mjs';
+const search=document.querySelector<HTMLDetailsElement>('.quick-search');
+const input=search?.querySelector('input');
+const list=search?.querySelector('ul');
+const status=search?.querySelector('[role=status]');
+const data=search?.querySelector('script[type="application/json"]');
+if(search && input && list && status && data){
+  const records=JSON.parse(data.textContent || '[]').map((entry:{title:string;description:string;extra:string;href:string})=>({
+    ...entry, titleKey:fold(entry.title), haystack:fold([entry.title,entry.description,entry.extra].join(' '))
+  }));
+  input.addEventListener('input',()=>{
+    const query=fold(input.value).trim();
+    const words=query.split(/\s+/);
+    const matches=query ? records.filter((item:{haystack:string})=>words.every(word=>item.haystack.includes(word)))
+      .sort((a:{titleKey:string},b:{titleKey:string})=>Number(b.titleKey.includes(query))-Number(a.titleKey.includes(query)))
+      .slice(0,7) : [];
+    list.replaceChildren();
+    status.textContent=query && !matches.length ? search.querySelector('.quick-search-panel')?.getAttribute('data-empty') ?? '' : '';
+    for(const item of matches){
+      const row=document.createElement('li');
+      const anchor=document.createElement('a');
+      anchor.href=item.href;
+      anchor.textContent=item.title;
+      anchor.addEventListener('click',()=>{search.open=false});
+      row.append(anchor);
+      if(item.description){
+        const summary=document.createElement('small');
+        summary.textContent=item.description;
+        row.append(summary);
+      }
+      list.append(row);
+    }
+  });
+  input.addEventListener('keydown', event=>{
+    const first=list.querySelector('a');
+    if(first && (event.key==='ArrowDown' || event.key==='Enter')){
+      event.preventDefault();
+      if(event.key==='Enter') first.click(); else first.focus();
+    }
+  });
+  search.addEventListener('toggle',()=>{if(search.open)input.focus()});
+  search.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && search.open){search.open=false;search.querySelector('summary')?.focus()}
+  });
+  document.addEventListener('pointerdown',event=>{
+    if(event.target instanceof Node && !search.contains(event.target)) search.open=false;
+  });
+}
+</script>

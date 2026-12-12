@@ -32,7 +32,7 @@ export function searchIndex(lang){
    ...(en?researchEn:research).map(r=>make('investigacion',r.title,r.intro,r.paragraphs.join(' '),'#'+r.slug)),
    ...publications.map(p=>make('publicaciones',p.title,[p.journal,p.year,en?areasEn[p.area]:p.area].join(' · '),[p.doi,...p.affiliatedAuthors,en?summariesEn[p.slug]:p.abstract].filter(Boolean).join(' '),'#'+p.slug)),
    ...formerMembers.map(m=>make('antiguos-integrantes',m.name,en?m.periodEn:m.period)),
-   ...collaborations.map(c=>make('colaboraciones',en?'Second International Joint Meeting on Cosmology and Gravitation':c.title,c.institutions.join(' · '))),
+   ...collaborations.map(c=>make('colaboraciones',c.title,c.institutions.join(' · '))),
    ...calls.map(c=>make('convocatorias',en?c.titleEn||c.title:c.title,en?c.summaryEn||'Academic opportunity':c.summary)),
  ];
 }

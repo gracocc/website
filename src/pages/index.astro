@@ -68,15 +68,3 @@ const featured = publications.filter(item=>item.featured).slice(0,2);
 </div></section>
 </div>
 </Base>
-<script>
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const observe = new IntersectionObserver(entries => {
-    for (const {target,isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      target.classList.add('entered');
-      observe.unobserve(target);
-    }
-  },{threshold:.08});
-  for (const element of document.querySelectorAll('.research-panel,.agenda-item,.publication-spread article')) observe.observe(element);
-}
-</script>
