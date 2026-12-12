@@ -1,8 +1,27 @@
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-const artwork = await sharp('public/favicon.png').resize(160,160).png().toBuffer();
-const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<rect width="1200" height="630" fill="#222633"/><path d="M0 0h1200v18H0z" fill="#497eff"/>
-<g fill="#fff" font-family="sans-serif"><text x="309" y="328" font-size="108" font-weight="700">GRACOCC</text>
-<text x="315" y="389" font-size="32">Universidad Nacional de Trujillo</text></g>
-</svg>`;
-await sharp(Buffer.from(svg)).composite([{input:artwork,left:107,top:235}]).png({compressionLevel:9,palette:true}).toFile('public/social-card.png');
+import { socialCover } from '../src/utils/social-cover.mjs';
+
+const root = new URL('../', import.meta.url);
+const fromRoot = path => fileURLToPath(new URL(path, root));
+const media = JSON.parse(await readFile(fromRoot('src/content/review-media.json'), 'utf8'));
+const { width, height, path } = socialCover;
+const logoPath = process.argv[2] ?? fromRoot('public/logotipo.png');
+
+// The central square spans 630 pixels. Keep the full logo inside it.
+const margin = 40;
+const logo = await sharp(logoPath)
+  .resize({ width: height - 2 * margin, height: height - 2 * margin, fit: 'inside', withoutEnlargement: true })
+  .png()
+  .toBuffer();
+
+const background = await sharp(fromRoot('migration/review/' + media.backdrop))
+  .resize(width, height, { fit: 'cover', position: 'centre' })
+  .modulate({ brightness: 0.65 })
+  .toBuffer();
+
+await sharp(background)
+  .composite([{ input: logo, gravity: 'centre' }])
+  .png({ compressionLevel: 9, palette: true, colours: 256 })
+  .toFile(fromRoot('public/' + path));

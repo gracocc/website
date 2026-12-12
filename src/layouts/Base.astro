@@ -17,6 +17,7 @@ import UiIcon from '../components/UiIcon.astro';
 import {reviewEnabled} from '../utils/review.mjs';
 import {name, university, faculty, address, email, url} from '../utils/site.mjs';
 import {pageSeo} from '../utils/seo.mjs';
+import {socialCover} from '../utils/social-cover.mjs';
 const {title, description = name, section = '', lang = 'es'} = Astro.props;
 const footerYear = new Date().toLocaleDateString('es-PE', {year:'numeric',timeZone:'America/Lima'});
 const canonical = !reviewEnabled && Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -28,7 +29,7 @@ const home=canonical && new URL(url(),Astro.site).href;
 const currentPath=en?relative.replace(/^en\/?/,''):relative;
 const {pageTitle,summary,graph}=pageSeo({title,description,lang,path:currentPath,canonical,home});
 const alternateUrl=canonical && switchLang ? new URL(url(other),Astro.site).href : undefined;
-const socialImage=canonical && new URL(url('social-card.png'),Astro.site).href;
+const socialImage=canonical && new URL(url(socialCover.path),Astro.site).href;
 const verification=import.meta.env.GRACOCC_GOOGLE_VERIFICATION;
 const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+'/':'']);
 ---
@@ -54,11 +55,16 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
 </>}
 {socialImage && <>
 <meta property="og:image" content={socialImage} />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="GRACOCC · Universidad Nacional de Trujillo" />
+<meta property="og:image:secure_url" content={socialImage} />
+<meta property="og:image:type" content={socialCover.mimeType} />
+<meta property="og:image:width" content={String(socialCover.width)} />
+<meta property="og:image:height" content={String(socialCover.height)} />
+<meta property="og:image:alt" content={socialCover.alt[lang]} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={summary} />
+<meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={socialCover.alt[lang]} />
 </>}
 {canonical && !relative && verification && <meta name="google-site-verification" content={verification} />}
 <link rel="icon" type="image/png" sizes="96x96" href={url("favicon.png")} />

@@ -76,3 +76,7 @@ La compilación pública usa los archivos de marca de `public/`. La galería de 
 ### Retratos de integrantes
 
 Guarda cada foto en `public/assets/members/` con el identificador `slug` de la ficha como nombre. Se admiten `.avif`, `.webp`, `.png`, `.jpg` y `.jpeg`. La siguiente compilación de Astro la mostrará en el directorio y el perfil. Mientras la foto esté pendiente, se mostrarán las iniciales o el retrato existente en el inventario.
+
+### Vista previa al compartir
+
+La imagen está en `public/og-cover.png`. Para sustituirla, conserva el nombre o actualiza la ruta y las dimensiones en `src/utils/social-cover.mjs`. El script `node scripts/make-social-card.mjs` reconstruye la tarjeta con la portada y el logotipo. Acepta opcionalmente la ruta a una versión de mayor resolución del logotipo. Astro utiliza `SITE_URL` y `SITE_BASE` para construir la URL absoluta de la imagen.

@@ -28,7 +28,7 @@ const link=path=>url(localizedPath(path,lang));
         </div>
         <div class="member-card-links">
           {member.orcid && <a class="icon-link member-orcid" href={member.orcid}><UiIcon name="orcid" size={18} />ORCID <span>{member.orcid.split('/').at(-1)}</span></a>}
-          {member.cti && <a class="member-cti" href={member.cti}>CTI Vitae</a>}
+          {member.cti && <a class="icon-link member-cti" href={member.cti}><UiIcon name="cti" size={18} />CTI Vitae</a>}
           {member.email && <a class="icon-link member-email" href={'mailto:'+member.email}><UiIcon name="mail" size={17} />{en?'Email':'Correo'}</a>}
         </div>
       </article>)}

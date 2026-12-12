@@ -1,6 +1,6 @@
 ---
 import ReviewImage from './ReviewImage.astro';
-import ResearchIllustration from './ResearchIllustration.astro';
+import LocalImage from './LocalImage.astro';
 import {reviewMedia} from '../utils/review.mjs';
 const {items,lang='es'}=Astro.props;
 const en=lang==='en';
@@ -10,7 +10,7 @@ const sections=en?['Projects','Working groups','Topics','Collaborations']:['Proy
   {items.map(item=><article class="card" id={item.slug}>
     <h2>{item.title}</h2>
     {item.slug==='matematicas'
-      ? <div class="research-math-art"><ResearchIllustration kind="matematicas" /></div>
+      ? <figure class="review-research"><LocalImage src="assets/research/matematicas.webp" width={1200} height={675} alt={en?'Mathematical formulas on a blue background':'Fórmulas matemáticas sobre un fondo azul'} /></figure>
       : <ReviewImage file={reviewMedia.research[item.slug]} variant="review-research" altOverride={en?item.title+' illustration':undefined} />}
     <div class="prose">
       {item.paragraphs.map(paragraph=><p>{paragraph}</p>)}

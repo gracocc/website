@@ -94,10 +94,8 @@
 
 .research-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2vw,1.5rem)}
 .research-card-grid .card{min-width:0}
-.research-card-grid .review-research,.research-math-art{width:100%;aspect-ratio:16/10}
-.research-card-grid .review-research img{width:100%;height:100%;object-fit:contain}
-.research-math-art{margin-block:1rem;background:var(--pale);color:var(--accent)}
-.research-math-art svg{position:static;display:block;width:100%;height:100%;color:inherit}
+.research-card-grid .review-research{width:100%;aspect-ratio:16/10;overflow:hidden}
+.research-card-grid .review-research img{width:100%;height:100%;object-fit:cover}
 /* Keep the three summaries on one row while their text fits comfortably. */
 @media(max-width:850px){.research-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.research-card-grid{grid-template-columns:1fr}}

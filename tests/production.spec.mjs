@@ -14,9 +14,9 @@ test('metadatos públicos, sitemap, idiomas y aislamiento de la revisión', asyn
       expect(sitemap).toContain('<loc>' + root + route + '</loc>');
     }
     expect(sitemap).not.toMatch(/revision-recursos|original-resources|\/buscar\/|\/search\/|localhost/);
-    const image = await request.get('social-card.png');
+    const image = await request.get('og-cover.png');
     expect(image.status()).toBe(200);
-    expect(Number(image.headers()['content-length'])).toBeLessThan(100000);
+    expect(Number(image.headers()['content-length'])).toBeLessThan(1000000);
   }
   const summaries = new Set();
   for (const [route, other, lang, type] of [
@@ -36,7 +36,10 @@ test('metadatos públicos, sitemap, idiomas y aislamiento de la revisión', asyn
     if (root) {
       await expect(head.locator('link[rel=canonical]')).toHaveAttribute('href',root + route);
       await expect(head.locator(`link[hreflang=${lang === 'es' ? 'en' : 'es'}]`)).toHaveAttribute('href',root + other);
-      await expect(head.locator('meta[property="og:image"]')).toHaveAttribute('content',root + 'social-card.png');
+      await expect(head.locator('meta[property="og:image"]')).toHaveAttribute('content',root + 'og-cover.png');
+      await expect(head.locator('meta[name="twitter:image"]')).toHaveAttribute('content',root + 'og-cover.png');
+      await expect(head.locator('meta[name="twitter:title"]')).toHaveAttribute('content',await page.title());
+      await expect(head.locator('meta[name="twitter:description"]')).toHaveAttribute('content',await head.locator('meta[name=description]').getAttribute('content'));
     } else {
       await expect(head.locator('link[rel=canonical]')).toHaveCount(0);
     }

@@ -18,7 +18,7 @@ const links=[['ORCID',member.orcid],['Google Scholar',member.scholar],['arXiv',m
 {member.source.startsWith('/') && <p><a href={url(member.source)}>Resolución N.º 115-2026-VIN/UNT (PDF)</a></p>}
 {member.areas && <section><h2>Áreas de investigación</h2><p>{member.areas}</p></section>}
 {member.email && <p><a href={'mailto:'+member.email}>{member.email}</a></p>}
-{links.length>0 && <ul class="profile-links">{links.map(([label,href])=><li><a class="icon-link" href={href}>{label==='ORCID' && <UiIcon name="orcid" size={20} />}{label}{label==='ORCID' && <span>{href.split('/').at(-1)}</span>}</a></li>)}</ul>}
+{links.length>0 && <ul class="profile-links">{links.map(([label,href])=><li><a class="icon-link" href={href}>{label==='ORCID' && <UiIcon name="orcid" size={20} />}{label==='CTI Vitae' && <UiIcon name="cti" size={20} />}{label}{label==='ORCID' && <span>{href.split('/').at(-1)}</span>}</a></li>)}</ul>}
 <MemberPapers {member} />
 <MemberBibliography {member} />
 </div></section>
