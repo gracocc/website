@@ -78,13 +78,13 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
 <div class="institution"><div class="wrap institution-inner"><a href="https://www.unitru.edu.pe/">{university}</a><span>{en?"Trujillo, Peru":"Trujillo, Perú"}</span></div></div>
 <header class="site-head"><div class="wrap head-inner">
 <a class="brand" href={url(localizedPath("",lang))} aria-label={en?"GRACOCC, home":"GRACOCC, inicio"}><span class="site-logo"><img src={url("favicon.png")} alt="" width="96" height="96" /></span><strong>GRACOCC</strong></a>
+<nav id="nav" aria-label={en?"Main navigation":"Navegación principal"}>{nav.map(([path,label,key]) => <a href={url(path)} aria-current={section === key ? "page" : undefined}>{label}</a>)}
+</nav>
 <div class="header-tools">
 <QuickSearch {lang} />
 {switchLang && <a class="header-tool" href={url(other)} hreflang={en?'es':'en'} lang={en?'es':'en'} aria-label={en?'Español':'English'}><span class="header-tool-label">{en?'Español':'English'}</span><svg class="language-flag" width="18" height="12" viewBox="0 0 30 20" aria-hidden="true">{en ? <><rect width="30" height="20" fill="#d52637"/><path d="M10 0h10v20H10z" fill="white"/></> : <><rect width="30" height="20" fill="#263a77"/><path d="M0 0l30 20m0-20L0 20" stroke="white" stroke-width="4"/><path d="M0 0l30 20m0-20L0 20" stroke="#d52637" stroke-width="1.4"/><path d="M0 10h30M15 0v20" stroke="white" stroke-width="7"/><path d="M0 10h30M15 0v20" stroke="#d52637" stroke-width="4"/></>}</svg></a>}
 <button class="menu header-tool" type="button" aria-expanded="false" aria-controls="nav" aria-label={en?"Menu":"Menú"} hidden><span class="header-tool-label">{en?"Menu":"Menú"}</span><span class="menu-symbol" aria-hidden="true">☰</span></button>
 </div>
-<nav id="nav" aria-label={en?"Main navigation":"Navegación principal"}>{nav.map(([path,label,key]) => <a href={url(path)} aria-current={section === key ? "page" : undefined}>{label}</a>)}
-</nav>
 </div></header>
 <main id="contenido" tabindex="-1" style={'--portrait-mark:url("'+url('favicon.png')+'")'}><ScientificBackdrop /><slot /></main>
 <footer class="footer">
@@ -118,20 +118,31 @@ for (const node of document.querySelectorAll<HTMLElement>('[data-start]')) {
 const button = document.querySelector<HTMLButtonElement>('.menu');
 const nav = document.querySelector<HTMLElement>('#nav');
 
-if (button && nav) {
-  function sync() {
-    if (!button || !nav) return;
-    button.hidden = false;
-    nav.hidden = true;
+const tools = button?.parentElement;
+
+if (button && nav && tools) {
+  const desktop = matchMedia('(min-width: 64rem)');
+  const sync = () => {
+    const wide = desktop.matches;
+    const hadFocus = document.activeElement === button || nav.contains(document.activeElement);
+    button.hidden = wide;
+    nav.hidden = !wide;
+    if (wide) tools.before(nav);
+    else tools.after(nav);
+    if (hadFocus) {
+      if (wide) nav.querySelector('a')?.focus();
+      else button.focus();
+    }
     button.setAttribute('aria-expanded','false');
-  }
+  };
   sync();
+  desktop.addEventListener('change', sync);
   button.addEventListener('click', () => {
     nav.hidden = !nav.hidden;
     button.setAttribute('aria-expanded', String(!nav.hidden));
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !nav.hidden) {
+    if (event.key === 'Escape' && !desktop.matches && !nav.hidden) {
       sync();
       button.focus();
     }
