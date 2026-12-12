@@ -9,6 +9,7 @@
 .orcid-inline{font-size:.82rem;margin-top:.8rem}
 :is(.profile-publications,.member-academic-works) li+li{margin-top:.75rem}
 :is(.profile-publications,.member-academic-works) a{font-weight:600}
+.member-academic-works .meta{display:block}
 .event-card h3 a{text-decoration:underline;text-underline-offset:.18em}
 .event-link{margin-top:auto;align-self:flex-start}
 .event-link svg,.agenda-item .row-arrow{flex:none}

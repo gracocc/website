@@ -1,5 +1,6 @@
 ---
 import MemberPortrait from './MemberPortrait.astro';
+import {memberPortrait} from '../utils/member-portrait.mjs';
 import UiIcon from './UiIcon.astro';
 import {localizedPath} from '../i18n/config.mjs';
 import {url} from '../utils/site.mjs';
@@ -12,14 +13,16 @@ const compoundSurnames = {
   'andre-tanus-cesario-de-souza':'Cesário De Souza',
 };
 const surname = member => compoundSurnames[member.slug] ?? member.name.split(' ').slice(-2).join(' ');
-const alphabetic = (a,b) => collator.compare(surname(a),surname(b)) || collator.compare(a.name,b.name);
+const withPortrait = new Set(members.filter(member=>memberPortrait(member.slug)).map(member=>member.slug));
+const portraitFirst = (a,b) => Number(withPortrait.has(b.slug)) - Number(withPortrait.has(a.slug));
+const byName = (a,b) => collator.compare(surname(a),surname(b)) || collator.compare(a.name,b.name);
 const link=path=>url(localizedPath(path,lang));
 ---
 <div class="wrap band flow">
   {groups.map((group,index)=><section class="member-category" id={'categoria-'+(index+1)}>
     <h2>{group}</h2>
     <div class="grid member-grid">
-      {members.filter(member=>member.category===group).sort(alphabetic).map(member=><article class="card member-card">
+      {members.filter(member=>member.category===group).sort((a,b)=>portraitFirst(a,b)||byName(a,b)).map(member=><article class="card member-card">
         <MemberPortrait {member} {lang} />
         <h3 class="member-card-name"><a href={link('miembros/'+member.slug)}>{member.name}</a></h3>
         <div class="member-card-education">

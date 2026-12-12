@@ -3,6 +3,11 @@ import works from '../content/member-works.json';
 const {member,lang='es'}=Astro.props;
 const en=lang==='en';
 const entries=works[member.slug]??[];
+const articles=entries.filter(work=>work.kind==='article');
+const otherWorks=entries.filter(work=>work.kind!=='article');
+const sections=en
+  ? [['Other published articles',articles],['Other academic works',otherWorks]]
+  : [['Otros artículos publicados',articles],['Otros trabajos académicos',otherWorks]];
 const sources=member.academicUrls??[];
 const sourceName=(href)=>{
   const domain=new URL(href).hostname.replace(/^www\./,'');
@@ -13,13 +18,15 @@ const sourceName=(href)=>{
   return domain;
 };
 ---
-{entries.length>0 && <section>
-  <h2>{en?'Other academic works':'Otros trabajos académicos'}</h2>
-  <p>{en?'Works listed in academic records and repositories.':'Trabajos que figuran en registros académicos y repositorios.'}</p>
+{sections.map(([heading,items])=>items.length>0 && <section>
+  <h2>{heading}</h2>
   <ul class="member-academic-works">
-    {entries.map(work=><li><a href={work.url}>{work.title}</a>{work.year && <> <span class="meta">· {work.year}</span></>}</li>)}
+    {items.map(work=><li>
+      <a href={work.url}>{work.title}</a>
+      <span class="meta">{[work.journal,work.year,work.kind==='preprint'?(en?'Preprint':'Prepublicación'):undefined].filter(Boolean).join(' · ')}</span>
+    </li>)}
   </ul>
-</section>}
+</section>)}
 {sources.length>0 && <section>
   <h2>{en?'Academic sources':'Fuentes académicas'}</h2>
   <ul class="profile-links">{sources.map(href=><li><a href={href}>{sourceName(href)}</a></li>)}</ul>

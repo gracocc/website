@@ -92,6 +92,7 @@ const heroDate=e=>period(e,'en');
 {record.areas&&<section><h2>Research areas</h2><p>{record.areas}</p></section>}
 {record.email&&<p><a href={'mailto:'+record.email}>{record.email}</a></p>}
 {profileLinks.length>0&&<ul class="profile-links">{profileLinks.map(([label,href])=><li><a class="icon-link" href={href}>{label==='ORCID' && <UiIcon name="orcid" size={20} />}{label==='CTI Vitae' && <UiIcon name="cti" size={20} />}{label}{label==='ORCID'&&<span>{href.split('/').at(-1)}</span>}</a></li>)}</ul>}
+{record.biographyEn && <section><h2>Academic activity</h2><p>{record.biographyEn}</p></section>}
 <MemberPapers member={record} lang="en" /><MemberBibliography member={record} lang="en" /></div></section>}
 {key==='antiguos-integrantes' && <FormerMembers lang="en" />}
 {key==='investigacion' && <><ResearchAreas items={researchEn} lang="en" /><SustainableDevelopmentGoals lang="en" /></>}

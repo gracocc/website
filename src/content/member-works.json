@@ -3,99 +3,310 @@
     {
       "title": "Scientific Realism in Cosmology: A Structurally Constrained Response to Underdetermination",
       "year": 2026,
-      "url": "https://doi.org/10.1590/0100-6045.2026.v49n3.cb"
+      "journal": "Manuscrito",
+      "url": "https://doi.org/10.1590/0100-6045.2026.v49n3.cb",
+      "kind": "article"
+    },
+    {
+      "title": "Degradation of ciprofloxacin using CoFe2O4@three-dimensional TiO2@graphene aerogels composite: kinetic, reusability, mineralization, degradation pathway, and toxicity assessment",
+      "year": 2025,
+      "journal": "Environmental Science and Pollution Research",
+      "url": "https://doi.org/10.1007/s11356-024-35787-1",
+      "kind": "article"
     },
     {
       "title": "Desarrollo de competencias matemáticas en estudiantes de educación secundaria de la región centro de Perú",
       "year": 2025,
-      "url": "https://doi.org/10.33996/revistahorizontes.v9i37.969"
+      "journal": "Horizontes Revista de Investigación en Ciencias de la Educación",
+      "url": "https://doi.org/10.33996/revistahorizontes.v9i37.969",
+      "kind": "article"
+    },
+    {
+      "title": "Machine Learning-Aided Examination of Energy Absorption and Mechanical Properties in Steel Lattice Structures",
+      "year": 2025,
+      "journal": "Transactions of the Indian Institute of Metals",
+      "url": "https://doi.org/10.1007/s12666-024-03507-5",
+      "kind": "article"
     },
     {
       "title": "Realismo y representación de las teorías científicas en Física",
       "year": 2025,
-      "url": "https://doi.org/10.71112/9djmkr22"
+      "journal": "Revista Multidisciplinar Epistemología de las Ciencias",
+      "url": "https://doi.org/10.71112/9djmkr22",
+      "kind": "article"
+    },
+    {
+      "title": "Size-dependent analysis of thermoelastic damping in small-scaled circular plates using the Moore–Gibson–Thompson thermoelasticity theory: frequency and energy approaches",
+      "year": 2025,
+      "journal": "Continuum Mechanics and Thermodynamics",
+      "url": "https://doi.org/10.1007/s00161-025-01378-9",
+      "kind": "article"
+    },
+    {
+      "title": "Study of Baclofen Solubility in Supercritical CO2 with and without Cosolvents: Experimental Analysis, Thermodynamic Evaluation, and Machine Learning Methods",
+      "year": 2025,
+      "journal": "Journal of Chemical & Engineering Data",
+      "url": "https://doi.org/10.1021/acs.jced.4c00407",
+      "kind": "article"
+    },
+    {
+      "title": "A FEM-guided data-driven machine learning model for residual stress characterization in ultrasonic surface rolling of lightweight alloys",
+      "year": 2024,
+      "journal": "Applied Physics A",
+      "url": "https://doi.org/10.1007/s00339-024-07577-6",
+      "kind": "article"
+    },
+    {
+      "title": "Association of residential exposure to air pollution and ANRIL expression in adults with and without ischemic stroke in Iran: A cross-sectional study",
+      "year": 2024,
+      "journal": "Atmospheric Environment",
+      "url": "https://doi.org/10.1016/j.atmosenv.2024.120576",
+      "kind": "article"
+    },
+    {
+      "title": "Complete wheeled mobile robot for a variable parameter linear system with a robust predictive control",
+      "year": 2024,
+      "journal": "Journal of the Brazilian Society of Mechanical Sciences and Engineering",
+      "url": "https://doi.org/10.1007/s40430-024-05107-2",
+      "kind": "article"
+    },
+    {
+      "title": "Control of light-induced torque in quantum well waveguides through electron spin coherence",
+      "year": 2024,
+      "journal": "Applied Optics",
+      "url": "https://doi.org/10.1364/ao.528697",
+      "kind": "article"
+    },
+    {
+      "title": "Controllable optical effects in Landau-quantized graphene",
+      "year": 2024,
+      "journal": "Physica B Condensed Matter",
+      "url": "https://doi.org/10.1016/j.physb.2024.416336",
+      "kind": "article"
     },
     {
       "title": "Dynamics of induced optical torque via optical vortex light",
       "year": 2024,
-      "url": "https://doi.org/10.1088/1612-202x/ad3cbf"
+      "journal": "Laser Physics Letters",
+      "url": "https://doi.org/10.1088/1612-202x/ad3cbf",
+      "kind": "article"
+    },
+    {
+      "title": "Enhanced ultraviolet photodetection with Ag nanoparticle-decorated ZnO nanowires and core-shell electrodes",
+      "year": 2024,
+      "journal": "Optical Materials",
+      "url": "https://doi.org/10.1016/j.optmat.2024.116060",
+      "kind": "article"
     },
     {
       "title": "EVOLUTION OF THE PRESS BONDING PROPERTIES OF Al/Cu BIMETAL BULK COMPOSITES (EXPERIMENTAL AND NUMERICAL INVESTIGATION)",
       "year": 2024,
-      "url": "https://doi.org/10.1142/s0218625x25500465"
+      "journal": "Surface Review and Letters",
+      "url": "https://doi.org/10.1142/s0218625x25500465",
+      "kind": "article"
+    },
+    {
+      "title": "Fabrication of innovative ZnCo2O4/Ti3C2Tx MXene nanocomposite counter electrode to replace Pt in dye-sensitized solar cells and improve solar cell performance",
+      "year": 2024,
+      "journal": "Materials Science in Semiconductor Processing",
+      "url": "https://doi.org/10.1016/j.mssp.2024.108663",
+      "kind": "article"
+    },
+    {
+      "title": "Investigating the Influence of Cosolvents on the Solubility of Febuxostat in Supercritical CO2: Experimental Analysis and Artificial Intelligence Study",
+      "year": 2024,
+      "journal": "Journal of Chemical & Engineering Data",
+      "url": "https://doi.org/10.1021/acs.jced.4c00208",
+      "kind": "article"
+    },
+    {
+      "title": "Investigation of the potential of pomegranate peel as a treatment option for heavy metal contaminated wastewater: Experimental and modeling approaches",
+      "year": 2024,
+      "journal": "Heliyon",
+      "url": "https://doi.org/10.1016/j.heliyon.2024.e34619",
+      "kind": "article"
+    },
+    {
+      "title": "Microwave assisted Fraunhofer diffraction pattern in a four-level light–matter coupling scheme",
+      "year": 2024,
+      "journal": "Laser Physics",
+      "url": "https://doi.org/10.1088/1555-6611/ad38b1",
+      "kind": "article"
+    },
+    {
+      "title": "Modeling and optimization of a photovoltaic cell system with battery storage for supply energy requirement",
+      "year": 2024,
+      "journal": "AIP Advances",
+      "url": "https://doi.org/10.1063/5.0224725",
+      "kind": "article"
+    },
+    {
+      "title": "Nano-SiO2@nPr@DPyE-Ni: a novel nanocatalyst for the rapid production of symmetric di-aryl sulfides and pyrazolones",
+      "year": 2024,
+      "journal": "Research on Chemical Intermediates",
+      "url": "https://doi.org/10.1007/s11164-024-05296-4",
+      "kind": "article"
+    },
+    {
+      "title": "Optimal Planning of the Microgrid Considering Optimal Sizing of the Energy Resources",
+      "year": 2024,
+      "journal": "International Journal of Applied and Computational Mathematics",
+      "url": "https://doi.org/10.1007/s40819-024-01750-4",
+      "kind": "article"
     },
     {
       "title": "Optimizing diesel engine performance and emissions with diesel-hydrogen mixtures: Impact of injector configuration, angle, and pressure",
       "year": 2024,
-      "url": "https://doi.org/10.1016/j.ecmx.2024.100678"
+      "journal": "Energy Conversion and Management X",
+      "url": "https://doi.org/10.1016/j.ecmx.2024.100678",
+      "kind": "article"
     },
     {
       "title": "Orbital angular momentum sensing of composite vortex light in a single-layer graphene system",
       "year": 2024,
-      "url": "https://doi.org/10.1088/1612-202x/ad2920"
+      "journal": "Laser Physics Letters",
+      "url": "https://doi.org/10.1088/1612-202x/ad2920",
+      "kind": "article"
     },
     {
       "title": "Palladium immobilized onto 1,4-bis(pyrid-4-yl)benzene grafted to n-propyl-functionalized Fe3O4@MCM-41 nanoparticles (PBPBPMF) as a novel, green, reusable, and versatile catalyst for preparing bis(pyrazolyl)methane and biphenyl derivatives",
       "year": 2024,
-      "url": "https://doi.org/10.1007/s11164-024-05320-7"
+      "journal": "Research on Chemical Intermediates",
+      "url": "https://doi.org/10.1007/s11164-024-05320-7",
+      "kind": "article"
+    },
+    {
+      "title": "Photocatalytic Activity of Metal- and Non-Metal-Anchored ZnO and TiO₂ Nanocatalysts for Advanced Photocatalysis: Comparative Study",
+      "year": 2024,
+      "journal": "Catalysts",
+      "url": "https://doi.org/10.3390/catal14070420",
+      "kind": "article"
+    },
+    {
+      "title": "Realizing light-induced torque in Landau-quantized graphene",
+      "year": 2024,
+      "journal": "Physica B Condensed Matter",
+      "url": "https://doi.org/10.1016/j.physb.2024.416200",
+      "kind": "article"
+    },
+    {
+      "title": "Synthesis of a novel nanomagnetic N 4 bis schiff base complex of copper(ii) as an efficient catalyst for click synthesis of tetrazoles",
+      "year": 2024,
+      "journal": "Nanoscale Advances",
+      "url": "https://doi.org/10.1039/d4na00642a",
+      "kind": "article"
     },
     {
       "title": "Decay Width of 3-3-1 Model Charged Higgs and Gauge Bosons",
       "year": 2022,
-      "url": "https://doi.org/10.15446/mo.n64.97711"
+      "journal": "MOMENTO",
+      "url": "https://doi.org/10.15446/mo.n64.97711",
+      "kind": "article"
     },
     {
       "title": "Bayesian comparison of interacting modified holographic Ricci dark energy scenarios",
       "year": 2021,
-      "url": "https://doi.org/10.1140/epjc/s10052-021-08841-2"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-021-08841-2",
+      "kind": "article"
+    },
+    {
+      "title": "Dosimetric evaluation of radiopharmaceuticals in kidneys and uterine wall of a woman with early pregnancy using Stabin/Segars representations",
+      "year": 2021,
+      "journal": "Applied Radiation and Isotopes",
+      "url": "https://doi.org/10.1016/j.apradiso.2021.109888",
+      "kind": "article"
+    },
+    {
+      "title": "Dosimetry of radiopharmaceuticals used in adult patients with suspected pulmonary embolism",
+      "year": 2021,
+      "journal": "MOMENTO",
+      "url": "https://doi.org/10.15446/mo.n63.95617",
+      "kind": "article"
+    },
+    {
+      "title": "Dosis Absorbida en la pared uterina y el feto por administración de 99mTc (DTPA, DMSA, y MAG3)",
+      "year": 2021,
+      "journal": "MOMENTO",
+      "url": "https://doi.org/10.15446/mo.n62.84271",
+      "kind": "article"
     },
     {
       "title": "La motivación como agente en la formación de Clúster gastronómico de pymes y su crecimiento empresarial",
       "year": 2021,
-      "url": "https://doi.org/10.46925//rdluz.33.11"
+      "journal": "Revista de la Universidad del Zulia",
+      "url": "https://doi.org/10.46925//rdluz.33.11",
+      "kind": "article"
     },
     {
-      "title": "Collaborative problem solving efficacy in cognitive linguistic skill development and in the academic performance in physics,Eficacia de resolución colaborativa de problemas en el desarrollo de habilidades cognitivo lingüísticas y en el rendimiento académico en física",
+      "title": "Eficacia de resolución colaborativa de problemas en el desarrollo de habilidades cognitivo lingüísticas y en el rendimiento académico en física",
       "year": 2020,
-      "url": "https://doi.org/10.4067/s0718-50062020000600191"
+      "journal": "Formación universitaria",
+      "url": "https://doi.org/10.4067/s0718-50062020000600191",
+      "kind": "article"
     },
     {
-      "title": "Universe with holographic dark energy,Universo con energía oscura holográfica",
+      "title": "UNIVERSE WITH HOLOGRAPHIC DARK ENERGY",
       "year": 2020,
-      "url": "https://doi.org/10.15446/mo.n61.83891"
+      "journal": "MOMENTO",
+      "url": "https://doi.org/10.15446/mo.n61.83891",
+      "kind": "article"
     }
   ],
   "alan-jhonatan-chavez-obregon": [
     {
       "title": "Almost periodic type functions of several variables and applications",
       "year": 2023,
-      "url": "https://doi.org/10.1016/j.jmaa.2023.127115"
+      "journal": "Journal of Mathematical Analysis and Applications",
+      "url": "https://doi.org/10.1016/j.jmaa.2023.127115",
+      "kind": "article"
+    },
+    {
+      "title": "Stepanov multi-dimensional almost periodic functions and applications",
+      "year": 2023,
+      "journal": "Filomat",
+      "url": "https://doi.org/10.2298/fil2312681c",
+      "kind": "article"
     },
     {
       "title": "Multi-dimensional Almost Automorphic Type Functions and Applications",
       "year": 2022,
-      "url": "https://doi.org/10.1007/s00574-022-00284-x"
+      "journal": "Bulletin of the Brazilian Mathematical Society New Series",
+      "url": "https://doi.org/10.1007/s00574-022-00284-x",
+      "kind": "article"
     },
     {
       "title": "The Borel transform and linear nonlocal equations: applications to zeta-nonlocal field models",
       "year": 2022,
-      "url": "https://doi.org/10.4310/atmp.2022.v26.n10.a3"
+      "journal": "Advances in Theoretical and Mathematical Physics",
+      "url": "https://doi.org/10.4310/atmp.2022.v26.n10.a3",
+      "kind": "article"
     },
     {
       "title": "On almost automorphic type solutions of abstract integral equations, a Bohr-Neugebauer type property and some applications",
       "year": 2020,
-      "url": "https://doi.org/10.1016/j.jmaa.2020.124395"
+      "journal": "Journal of Mathematical Analysis and Applications",
+      "url": "https://doi.org/10.1016/j.jmaa.2020.124395",
+      "kind": "article"
     },
     {
       "title": "A Laplace transform approach to linear equations with infinitely many derivatives and zeta-nonlocal field equations",
       "year": 2019,
-      "url": "https://doi.org/10.4310/atmp.2019.v23.n7.a2"
+      "journal": "Advances in Theoretical and Mathematical Physics",
+      "url": "https://doi.org/10.4310/atmp.2019.v23.n7.a2",
+      "kind": "article"
     },
     {
       "title": "The Laplace transform and nonlocal field equations",
       "year": 2019,
       "url": "https://doi.org/10.1063/1.5091241"
+    },
+    {
+      "title": "Discontinuous almost periodic type functions, almost automorphy of solutions of differential equations with discontinuous delay and applications",
+      "year": 2014,
+      "journal": "Electronic journal of qualitative theory of differential equations",
+      "url": "https://doi.org/10.14232/ejqtde.2014.1.75",
+      "kind": "article"
     }
   ],
   "katharine-ivette-cuba-quispe": [
@@ -103,18 +314,35 @@
       "title": "Extreme Precipitation Events in Peru: A Data-Driven Classification and Large-Scale Ocean Controls over the past four decades",
       "year": 2026,
       "url": "https://doi.org/10.5194/egusphere-egu26-14634"
+    },
+    {
+      "title": "Particle Motion Analysis in the Bronnikov black hole solution",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1903.03678",
+      "kind": "preprint"
     }
   ],
   "manuel-alberto-gonzalez-espinoza": [
     {
+      "title": "Cosmological Implications of Bumblebee Theory on an FLRW Background",
+      "year": 2026,
+      "journal": "Fortschritte der Physik",
+      "url": "https://doi.org/10.1002/prop.70110",
+      "kind": "article"
+    },
+    {
       "title": "Higgs-like inflation in scalar-torsion f(T, ϕ) gravity in light of ACT-SPT-DESI constraints",
       "year": 2026,
-      "url": "https://doi.org/10.1016/j.jheap.2026.100694"
+      "journal": "Journal of High Energy Astrophysics",
+      "url": "https://doi.org/10.1016/j.jheap.2026.100694",
+      "kind": "article"
     },
     {
       "title": "Kaniadakis Holographic Dark Energy: UV–IR Duality, Horizon Thermodynamics, and Cosmological Constraints",
       "year": 2026,
-      "url": "https://doi.org/10.1002/prop.70151"
+      "journal": "Fortschritte der Physik",
+      "url": "https://doi.org/10.1002/prop.70151",
+      "kind": "article"
     },
     {
       "title": "Non-Schwarzschild black holes sourced by scalar-vector fields",
@@ -122,450 +350,681 @@
       "url": "https://doi.org/10.1103/p1b9-5hyk"
     },
     {
-      "title": "Slow–fast evolution of scalar fields in higher-order cosmological gravity dynamics inspired by the Pais–Uhlenbeck oscillator",
-      "year": 2026,
-      "url": "https://doi.org/10.1016/j.jheap.2025.100517"
-    },
-    {
       "title": "Thermodynamic behavior of cosmological models with fractional entropy",
       "year": 2026,
-      "url": "https://doi.org/10.1016/j.nuclphysb.2026.117616"
+      "journal": "Nuclear Physics B",
+      "url": "https://doi.org/10.1016/j.nuclphysb.2026.117616",
+      "kind": "article"
     },
     {
       "title": "Classical and quantum cosmology of f(R) gravity’s rainbow in Schutz’s formalism",
       "year": 2025,
-      "url": "https://doi.org/10.1140/epjc/s10052-025-14454-w"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-025-14454-w",
+      "kind": "article"
     },
     {
       "title": "Interacting dilatonic ghost condensate as dark energy model",
       "year": 2025,
-      "url": "https://doi.org/10.1016/j.dark.2025.101976"
+      "journal": "Physics of the Dark Universe",
+      "url": "https://doi.org/10.1016/j.dark.2025.101976",
+      "kind": "article"
     },
     {
-      "title": "Late-time acceleration and structure formation in interacting α-attractor dark energy models",
+      "title": "Late-time acceleration and structure formation in interacting α -attractor dark energy models",
       "year": 2025,
-      "url": "https://doi.org/10.1088/1475-7516/2025/12/010"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2025/12/010",
+      "kind": "article"
+    },
+    {
+      "title": "Slow–fast evolution of scalar fields in higher-order cosmological gravity dynamics inspired by the Pais–Uhlenbeck oscillator",
+      "year": 2025,
+      "journal": "Journal of High Energy Astrophysics",
+      "url": "https://doi.org/10.1016/j.jheap.2025.100517",
+      "kind": "article"
     },
     {
       "title": "Inflation in a scalar-vector gravity theory",
       "year": 2024,
-      "url": "https://doi.org/10.1016/j.aop.2024.169876"
+      "journal": "Annals of Physics",
+      "url": "https://doi.org/10.1016/j.aop.2024.169876",
+      "kind": "article"
     },
     {
       "title": "Phase-space analysis of torsion-coupled dilatonic ghost condensate",
       "year": 2024,
-      "url": "https://doi.org/10.1140/epjc/s10052-024-12653-5"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-024-12653-5",
+      "kind": "article"
     },
     {
       "title": "Screening fifth forces in scalar-vector-tensor theories",
       "year": 2024,
-      "url": "https://doi.org/10.1103/physrevd.109.063542"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.109.063542",
+      "kind": "article"
     },
     {
       "title": "Dynamics of dark energy in a scalar-vector-torsion theory",
       "year": 2023,
-      "url": "https://doi.org/10.1140/epjp/s13360-023-04237-1"
+      "journal": "The European Physical Journal Plus",
+      "url": "https://doi.org/10.1140/epjp/s13360-023-04237-1",
+      "kind": "article"
     },
     {
       "title": "Odd-parity perturbations in the most general scalar–vector–tensor theory",
       "year": 2023,
-      "url": "https://doi.org/10.1088/1361-6382/acc50d"
+      "journal": "Classical and Quantum Gravity",
+      "url": "https://doi.org/10.1088/1361-6382/acc50d",
+      "kind": "article"
     },
     {
       "title": "Parametrized post-Newtonian formalism in higher-order Teleparallel Gravity",
       "year": 2022,
-      "url": "https://doi.org/10.1088/1475-7516/2022/05/010"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2022/05/010",
+      "kind": "article"
     },
     {
       "title": "Cosmological dynamics of dark energy in scalar-torsion $$f(T,\\phi )$$ gravity",
       "year": 2021,
-      "url": "https://doi.org/10.1140/epjc/s10052-021-09270-x"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-021-09270-x",
+      "kind": "article"
     },
     {
       "title": "Reconstructing inflation in scalar-torsion $$f(T,\\phi )$$ gravity",
       "year": 2021,
-      "url": "https://doi.org/10.1140/epjc/s10052-021-09542-6"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-021-09542-6",
+      "kind": "article"
     },
     {
-      "title": "Stability of scalar perturbations in scalar-torsion f(T,f) gravity theories in the presence of a matter fluid",
+      "title": "Stability of scalar perturbations in scalar-torsion f(T,ϕ) gravity theories in the presence of a matter fluid",
       "year": 2021,
-      "url": "https://doi.org/10.1088/1475-7516/2021/10/007"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2021/10/007",
+      "kind": "article"
     },
     {
       "title": "Generating primordial fluctuations from modified teleparallel gravity with local Lorentz-symmetry breaking",
       "year": 2020,
-      "url": "https://doi.org/10.1016/j.physletb.2020.135696"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2020.135696",
+      "kind": "article"
     },
     {
       "title": "Does the second law hold at cosmic scales?",
       "year": 2019,
-      "url": "https://doi.org/10.1093/mnras/stz188"
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "url": "https://doi.org/10.1093/mnras/stz188",
+      "kind": "article"
     },
     {
       "title": "Slow-roll inflation in generalized scalar-torsion gravity",
       "year": 2019,
-      "url": "https://doi.org/10.1088/1475-7516/2019/08/029"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2019/08/029",
+      "kind": "article"
     },
     {
       "title": "Black hole stability under odd-parity perturbations in Horndeski gravity",
       "year": 2018,
-      "url": "https://doi.org/10.1088/1361-6382/aac8a0"
+      "journal": "Classical and Quantum Gravity",
+      "url": "https://doi.org/10.1088/1361-6382/aac8a0",
+      "kind": "article"
     },
     {
       "title": "Growth of matter overdensities in non-minimal torsion-matter coupling theories",
       "year": 2018,
-      "url": "https://doi.org/10.1140/epjc/s10052-018-6286-y"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-018-6286-y",
+      "kind": "article"
     },
     {
       "title": "Scalar perturbations of two-dimensional Horava–Lifshitz black holes",
       "year": 2016,
-      "url": "https://doi.org/10.1140/epjc/s10052-016-3927-x"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-016-3927-x",
+      "kind": "article"
     }
   ],
   "juan-manuel-zarate-pretel": [
     {
-      "title": "Dark energy stars from the modified Chaplygin gas: C−I−Λ−Eg−f universal relations",
+      "title": "Dark energy stars from the modified Chaplygin gas: C − I − Λ − E g − f universal relations",
       "year": 2026,
-      "url": "https://doi.org/10.1103/tnbt-yl2z"
-    },
-    {
-      "title": "Dark matter in White Dwarfs: Implications for their structure",
-      "year": 2026,
-      "url": "https://doi.org/10.1016/j.jheap.2025.100505"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/tnbt-yl2z",
+      "kind": "article"
     },
     {
       "title": "Examining the influence of anisotropy on the fundamental mode of nonradial oscillation in neutron stars on a complete general relativistic scheme",
       "year": 2026,
-      "url": "https://doi.org/10.1088/1475-7516/2026/07/059"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2026/07/059",
+      "kind": "article"
     },
     {
       "title": "Magnetic pressure anisotropy in ultra-dense white dwarfs: Landau quantization and neutronization effects",
       "year": 2026,
-      "url": "https://doi.org/10.1140/epjc/s10052-026-16568-1"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-026-16568-1",
+      "kind": "article"
     },
     {
       "title": "Self-bound hybrid stars with strong phase transitions can relieve major compact star observation tensions",
       "year": 2026,
-      "url": "https://doi.org/10.1103/q9pg-9ch5"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/q9pg-9ch5",
+      "kind": "article"
     },
     {
       "title": "Vector mesons from a holographic QCD model in f(R)-dilaton gravity",
       "year": 2026,
-      "url": "https://doi.org/10.1016/j.nuclphysa.2026.123439"
+      "journal": "Nuclear Physics A",
+      "url": "https://doi.org/10.1016/j.nuclphysa.2026.123439",
+      "kind": "article"
     },
     {
       "title": "White dwarf structure in f(R, T, Lm) gravity: Beyond the Chandrasekhar mass limit",
       "year": 2026,
-      "url": "https://doi.org/10.1016/j.physletb.2026.140323"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2026.140323",
+      "kind": "article"
+    },
+    {
+      "title": "Dark matter in White Dwarfs: Implications for their structure",
+      "year": 2025,
+      "journal": "Journal of High Energy Astrophysics",
+      "url": "https://doi.org/10.1016/j.jheap.2025.100505",
+      "kind": "article"
     },
     {
       "title": "White dwarfs in regularized 4D Einstein-Gauss-Bonnet gravity",
       "year": 2025,
-      "url": "https://doi.org/10.1016/j.physletb.2025.139581"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2025.139581",
+      "kind": "article"
     },
     {
       "title": "Compact stars in Rastall gravity: hydrostatic equilibrium and radial pulsations",
       "year": 2024,
-      "url": "https://doi.org/10.1007/s10714-024-03225-9"
+      "journal": "General Relativity and Gravitation",
+      "url": "https://doi.org/10.1007/s10714-024-03225-9",
+      "kind": "article"
     },
     {
       "title": "Dark energy effects on realistic neutron stars",
       "year": 2024,
-      "url": "https://doi.org/10.1103/physrevd.110.124019"
-    },
-    {
-      "title": "Effects of anisotropic pressure on interacting quark star structure",
-      "year": 2024,
-      "url": "https://doi.org/10.1016/j.physletb.2023.138375"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.110.124019",
+      "kind": "article"
     },
     {
       "title": "Five-dimensional compact stars in Einstein-Gauss-Bonnet gravity",
       "year": 2024,
-      "url": "https://doi.org/10.1016/j.nuclphysb.2024.116702"
+      "journal": "Nuclear Physics B",
+      "url": "https://doi.org/10.1016/j.nuclphysb.2024.116702",
+      "kind": "article"
     },
     {
       "title": "Gravitational wave asteroseismology of charged strange stars in the Cowling approximation: the fluid pulsation modes",
       "year": 2024,
-      "url": "https://doi.org/10.1140/epjc/s10052-024-13385-2"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-024-13385-2",
+      "kind": "article"
     },
     {
-      "title": "Moment of inertia and compactness of quark stars within the context of $f(R,T,L_m)$ gravity",
+      "title": "Moment of inertia and compactness of quark stars within the context of f(R, T, L m) gravity",
       "year": 2024,
-      "url": "https://doi.org/10.1088/1402-4896/ad5ac4"
+      "journal": "Physica Scripta",
+      "url": "https://doi.org/10.1088/1402-4896/ad5ac4",
+      "kind": "article"
     },
     {
-      "title": "Neutron stars in $f(R,L_m,T)$ gravity",
+      "title": "Neutron stars in $$f(R,L_m,T)$$ gravity",
       "year": 2024,
-      "url": "https://doi.org/10.1140/epjc/s10052-024-13042-8"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-024-13042-8",
+      "kind": "article"
     },
     {
       "title": "Normal oscillation modes and radial stability of neutron stars with a dark-energy core from the Chaplygin gas",
       "year": 2024,
-      "url": "https://doi.org/10.1103/physrevd.109.023524"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.109.023524",
+      "kind": "article"
     },
     {
       "title": "Universal relations for anisotropic interacting quark stars",
       "year": 2024,
-      "url": "https://doi.org/10.1088/1475-7516/2024/10/032"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2024/10/032",
+      "kind": "article"
     },
     {
-      "title": "Compact stars in scalar-tensor theories with a single-well potential and the corresponding $f(R)$ theory",
+      "title": "Compact stars in scalar–tensor theories with a single-well potential and the corresponding f (R) theory",
       "year": 2023,
-      "url": "https://doi.org/10.1016/j.dark.2023.101394"
+      "journal": "Physics of the Dark Universe",
+      "url": "https://doi.org/10.1016/j.dark.2023.101394",
+      "kind": "article"
     },
     {
-      "title": "Dark energy stars and quark stars within the context of $f(Q)$ gravity",
+      "title": "Dark energy stars and quark stars within the context of f (Q) gravity",
       "year": 2023,
-      "url": "https://doi.org/10.1016/j.dark.2023.101322"
+      "journal": "Physics of the Dark Universe",
+      "url": "https://doi.org/10.1016/j.dark.2023.101322",
+      "kind": "article"
+    },
+    {
+      "title": "Effects of anisotropic pressure on interacting quark star structure",
+      "year": 2023,
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2023.138375",
+      "kind": "article"
     },
     {
       "title": "Fluid pulsation modes and tidal deformability of anisotropic strange stars in light of the GW170817 event",
       "year": 2023,
-      "url": "https://doi.org/10.1103/physrevd.107.124016"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.107.124016",
+      "kind": "article"
     },
     {
       "title": "Radial pulsations, moment of inertia and tidal deformability of dark energy stars",
       "year": 2023,
-      "url": "https://doi.org/10.1140/epjc/s10052-023-11198-3"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-023-11198-3",
+      "kind": "article"
     },
     {
       "title": "Relativistic structure of charged quark stars in energy–momentum squared gravity",
       "year": 2023,
-      "url": "https://doi.org/10.1016/j.aop.2023.169440"
+      "journal": "Annals of Physics",
+      "url": "https://doi.org/10.1016/j.aop.2023.169440",
+      "kind": "article"
     },
     {
-      "title": "$R^2$-gravity quark stars from perturbative QCD",
+      "title": "Anisotropic quark stars in f(R) = R 1+ϵ gravity",
       "year": 2022,
-      "url": "https://doi.org/10.1088/1475-7516/2022/07/017"
+      "journal": "Classical and Quantum Gravity",
+      "url": "https://doi.org/10.1088/1361-6382/ac7a88",
+      "kind": "article"
     },
     {
-      "title": "Anisotropic quark stars in $f(R)= R^{1+\\epsilon}$ gravity",
+      "title": "Charged quark stars in f(R,T) gravity*",
       "year": 2022,
-      "url": "https://doi.org/10.1088/1361-6382/ac7a88"
-    },
-    {
-      "title": "Charged quark stars in $f(R,T)$ gravity",
-      "year": 2022,
-      "url": "https://doi.org/10.1088/1674-1137/ac84cb"
+      "journal": "Chinese Physics C",
+      "url": "https://doi.org/10.1088/1674-1137/ac84cb",
+      "kind": "article"
     },
     {
       "title": "Charged quark stars in metric f(R) gravity",
       "year": 2022,
-      "url": "https://doi.org/10.1088/1475-7516/2022/09/058"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2022/09/058",
+      "kind": "article"
     },
     {
       "title": "Electrically charged quark stars in 4D Einstein–Gauss–Bonnet gravity",
       "year": 2022,
-      "url": "https://doi.org/10.1140/epjc/s10052-022-10123-4"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-022-10123-4",
+      "kind": "article"
     },
     {
-      "title": "Moment of inertia of slowly rotating anisotropic neutron stars in $f(R,T)$ gravity",
+      "title": "Moment of inertia of slowly rotating anisotropic neutron stars in f(R,T) gravity",
       "year": 2022,
-      "url": "https://doi.org/10.1142/s0217732322501887"
+      "journal": "Modern Physics Letters A",
+      "url": "https://doi.org/10.1142/s0217732322501887",
+      "kind": "article"
     },
     {
-      "title": "Neutron stars in $f(R,T)$ gravity with conserved energy-momentum tensor: Hydrostatic equilibrium and asteroseismology",
+      "title": "R2-gravity quark stars from perturbative QCD",
+      "year": 2022,
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2022/07/017",
+      "kind": "article"
+    },
+    {
+      "title": "Neutron stars in f(R,T) gravity with conserved energy-momentum tensor: Hydrostatic equilibrium and asteroseismology",
       "year": 2021,
-      "url": "https://doi.org/10.1088/1475-7516/2021/08/055"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2021/08/055",
+      "kind": "article"
+    },
+    {
+      "title": "Radial oscillations and stability of compact stars in f(R, T) = R+ 2β T gravity",
+      "year": 2021,
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2021/04/064",
+      "kind": "article"
     },
     {
       "title": "Equilibrium, radial stability and non-adiabatic gravitational collapse of anisotropic neutron stars",
       "year": 2020,
-      "url": "https://doi.org/10.1140/epjc/s10052-020-8301-3"
-    },
-    {
-      "title": "Radial oscillations and stability of compact stars in $f(R, T) = R+ 2βT$ gravity",
-      "year": 2020,
-      "url": "https://doi.org/10.1088/1475-7516/2021/04/064"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-020-8301-3",
+      "kind": "article"
     },
     {
       "title": "Stability and gravitational collapse of neutron stars with realistic equations of state",
       "year": 2020,
-      "url": "https://doi.org/10.1093/mnras/staa1493"
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "url": "https://doi.org/10.1093/mnras/staa1493",
+      "kind": "article"
     },
     {
-      "title": "Strongest constraint in $f(R) = R+ αR^2$ gravity: stellar stability",
+      "title": "Strongest constraint in f(R) = R+ α R2 gravity: stellar stability",
       "year": 2020,
-      "url": "https://doi.org/10.1088/1475-7516/2020/11/048"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2020/11/048",
+      "kind": "article"
     },
     {
       "title": "Causal thermodynamics of a gravitational collapse model for an anisotropic fluid with dissipative flows",
-      "year": 2019,
-      "url": "https://doi.org/10.1007/s10714-018-2485-y"
+      "year": 2018,
+      "journal": "General Relativity and Gravitation",
+      "url": "https://doi.org/10.1007/s10714-018-2485-y",
+      "kind": "article"
     }
   ],
   "gustavo-alonso-tapia-mantilla": [
     {
       "title": "Harrison transport of boundary counterterms: renormalized action and quasilocal energy of Schwarzschild-Melvin",
       "year": 2026,
-      "url": "https://doi.org/10.48550/arxiv.2611.35013"
+      "url": "https://arxiv.org/abs/2611.35013",
+      "kind": "preprint"
     }
   ],
   "mauricio-cataldo-monsalves": [
     {
       "title": "Can Wormhole Spacetimes in Unimodular Gravity Be Supported by Ordinary Matter? A General Proof of the Exotic Matter Requirement",
       "year": 2026,
-      "url": "https://doi.org/10.3390/axioms15040244"
+      "journal": "Axioms",
+      "url": "https://doi.org/10.3390/axioms15040244",
+      "kind": "article"
+    },
+    {
+      "title": "Casimir–like wormholes",
+      "year": 2026,
+      "journal": "Classical and Quantum Gravity",
+      "url": "https://doi.org/10.1088/1361-6382/aebade",
+      "kind": "article"
+    },
+    {
+      "title": "On the geometrical and dynamical distinction between unimodular and general relativistic wormholes",
+      "year": 2026,
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-026-16472-8",
+      "kind": "article"
+    },
+    {
+      "title": "Static electric and magnetic traversable wormholes in $$(2+1)$$-dimensional nonlinear electrodynamics",
+      "year": 2026,
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-026-16538-7",
+      "kind": "article"
+    },
+    {
+      "title": "Two-throat asymptotically flat wormholes",
+      "year": 2026,
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-026-15704-1",
+      "kind": "article"
+    },
+    {
+      "title": "Could a thin-shell configuration lie hidden within the universe?",
+      "year": 2025,
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-025-15192-9",
+      "kind": "article"
+    },
+    {
+      "title": "On non-equatorial embeddings into $$\\mathbb {R}^3$$ of spherically symmetric wormholes with topological defects",
+      "year": 2025,
+      "journal": "The European Physical Journal Plus",
+      "url": "https://doi.org/10.1140/epjp/s13360-025-07220-0",
+      "kind": "article"
+    },
+    {
+      "title": "Revisiting wormhole solutions in Unimodular Gravity: energy conditions and exotic matter requirements",
+      "year": 2025,
+      "journal": "The European Physical Journal Plus",
+      "url": "https://doi.org/10.1140/epjp/s13360-025-06960-3",
+      "kind": "article"
     },
     {
       "title": "Stability of the thin shell from traversable Schwarzschild-like wormholes",
       "year": 2024,
-      "url": "https://doi.org/10.1140/epjc/s10052-024-13676-8"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-024-13676-8",
+      "kind": "article"
     },
     {
       "title": "Bayesian comparison of interacting modified holographic Ricci dark energy scenarios",
       "year": 2021,
-      "url": "https://doi.org/10.1140/epjc/s10052-021-08841-2"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-021-08841-2",
+      "kind": "article"
     },
     {
       "title": "Thermodynamics of (2+1)-dimensional Coulomb-like black holes from nonlinear electrodynamics with a traceless energy momentum tensor",
       "year": 2021,
-      "url": "https://doi.org/10.1103/physrevd.103.024047"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.103.024047",
+      "kind": "article"
+    },
+    {
+      "title": "UNIVERSE WITH HOLOGRAPHIC DARK ENERGY",
+      "year": 2020,
+      "journal": "MOMENTO",
+      "url": "https://doi.org/10.15446/mo.n61.83891",
+      "kind": "article"
     },
     {
       "title": "The Hubble IR cutoff in holographic ellipsoidal cosmologies",
       "year": 2018,
-      "url": "https://doi.org/10.1140/epjc/s10052-017-5508-z"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-017-5508-z",
+      "kind": "article"
     },
     {
       "title": "Finite time future singularities in the interacting dark sector",
       "year": 2017,
-      "url": "https://doi.org/10.1103/physrevd.95.063510"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.95.063510",
+      "kind": "article"
     },
     {
       "title": "Static phantom wormholes of finite size",
       "year": 2017,
-      "url": "https://doi.org/10.1103/physrevd.96.064022"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.96.064022",
+      "kind": "article"
     },
     {
       "title": "Traversable Schwarzschild-like wormholes",
       "year": 2017,
-      "url": "https://doi.org/10.1140/epjc/s10052-017-5332-5"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-017-5332-5",
+      "kind": "article"
     },
     {
       "title": "Cosmic anisotropic doomsday in Bianchi type I universes",
       "year": 2016,
-      "url": "https://doi.org/10.1063/1.4967954"
+      "journal": "Journal of Mathematical Physics",
+      "url": "https://doi.org/10.1063/1.4967954",
+      "kind": "article"
     },
     {
       "title": "Static spherically symmetric wormholes with isotropic pressure",
       "year": 2016,
-      "url": "https://doi.org/10.1016/j.physletb.2016.03.057"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2016.03.057",
+      "kind": "article"
     },
     {
       "title": "Morris-Thorne wormholes in static pseudospherically symmetric spacetimes",
       "year": 2015,
-      "url": "https://doi.org/10.1103/physrevd.91.124039"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.91.124039",
+      "kind": "article"
     },
     {
       "title": "Accelerated FRW solutions in Chern–Simons gravity",
       "year": 2014,
-      "url": "https://doi.org/10.1140/epjc/s10052-014-3087-9"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-014-3087-9",
+      "kind": "article"
     },
     {
-      "title": "Radiation in  (2+1)-dimensions",
+      "title": "Radiation in (2+1) -dimensions",
       "year": 2014,
-      "url": "https://doi.org/10.1016/j.physletb.2014.05.019"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2014.05.019",
+      "kind": "article"
     },
     {
       "title": "(N+1)-dimensional Lorentzian evolving wormholes supported by polytropic matter",
       "year": 2013,
-      "url": "https://doi.org/10.1140/epjc/s10052-013-2517-4"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-013-2517-4",
+      "kind": "article"
     },
     {
       "title": "Canonical and phantom scalar fields as an interaction of two perfect fluids",
       "year": 2013,
-      "url": "https://doi.org/10.1007/s10509-012-1346-5"
+      "journal": "Astrophysics and Space Science",
+      "url": "https://doi.org/10.1007/s10509-012-1346-5",
+      "kind": "article"
     },
     {
       "title": "Friedmann-Robertson-Walker-like cosmologies with spherical symmetry",
       "year": 2013,
-      "url": "https://doi.org/10.1103/physrevd.88.047502"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.88.047502",
+      "kind": "article"
     },
     {
       "title": "Phantom evolving wormholes with big rip singularities",
       "year": 2013,
-      "url": "https://doi.org/10.1103/physrevd.87.064012"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.87.064012",
+      "kind": "article"
     },
     {
       "title": "Two-fluid evolving Lorentzian wormholes",
       "year": 2012,
-      "url": "https://doi.org/10.1103/physrevd.85.104010"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.85.104010",
+      "kind": "article"
     },
     {
       "title": "Crossing the phantom divide with a classical Dirac field",
       "year": 2011,
-      "url": "https://doi.org/10.1007/s10509-010-0592-7"
+      "journal": "Astrophysics and Space Science",
+      "url": "https://doi.org/10.1007/s10509-010-0592-7",
+      "kind": "article"
     },
     {
       "title": "Interacting Kasner-type cosmologies",
       "year": 2011,
-      "url": "https://doi.org/10.1007/s10509-011-0596-y"
+      "journal": "Astrophysics and Space Science",
+      "url": "https://doi.org/10.1007/s10509-011-0596-y",
+      "kind": "article"
     },
     {
-      "title": "𝑁-dimensional static and evolving Lorentzian wormholes with a cosmological constant",
+      "title": "N -dimensional static and evolving Lorentzian wormholes with a cosmological constant",
       "year": 2011,
-      "url": "https://doi.org/10.1103/physrevd.83.044050"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.83.044050",
+      "kind": "article"
     },
     {
       "title": "On a class of scaling FRW cosmological models",
       "year": 2010,
-      "url": "https://doi.org/10.1088/1475-7516/2010/02/024"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2010/02/024",
+      "kind": "article"
     },
     {
       "title": "Evolving Lorentzian wormholes supported by phantom matter and cosmological constant",
       "year": 2009,
-      "url": "https://doi.org/10.1103/physrevd.79.024005"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.79.024005",
+      "kind": "article"
     },
     {
       "title": "Evolving Lorentzian wormholes supported by phantom matter with constant state parameters",
       "year": 2008,
-      "url": "https://doi.org/10.1103/physrevd.78.104006"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.78.104006",
+      "kind": "article"
     },
     {
       "title": "FORM INVARIANT TRANSFORMATIONS BETWEEN n- AND m-DIMENSIONAL FLAT FRIEDMANN–ROBERTSON–WALKER COSMOLOGIES",
       "year": 2008,
-      "url": "https://doi.org/10.1142/s0218271808013790"
+      "journal": "International Journal of Modern Physics D",
+      "url": "https://doi.org/10.1142/s0218271808013790",
+      "kind": "article"
     },
     {
       "title": "Interacting cosmic fluids in power-law Friedmann–Robertson–Walker cosmological models",
       "year": 2008,
-      "url": "https://doi.org/10.1016/j.physletb.2008.03.022"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2008.03.022",
+      "kind": "article"
     },
     {
       "title": "Relic gravitons and viscous cosmologies",
       "year": 2006,
-      "url": "https://doi.org/10.1016/j.physletb.2006.08.074"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2006.08.074",
+      "kind": "article"
     },
     {
-      "title": "Static charged distributions in 2 +1 gravity",
+      "title": "Static charged distributions in 2+1 gravity",
       "year": 2006,
-      "url": "https://doi.org/10.1103/physrevd.73.104026"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.73.104026",
+      "kind": "article"
     },
     {
       "title": "An accelerated closed universe",
       "year": 2005,
-      "url": "https://doi.org/10.1007/s10714-005-0055-6"
+      "journal": "General Relativity and Gravitation",
+      "url": "https://doi.org/10.1007/s10714-005-0055-6",
+      "kind": "article"
     },
     {
       "title": "Curvature in causal BD-type inflationary cosmology",
       "year": 2005,
-      "url": "https://doi.org/10.1007/s10714-005-0064-5"
+      "journal": "General Relativity and Gravitation",
+      "url": "https://doi.org/10.1007/s10714-005-0064-5",
+      "kind": "article"
     },
     {
       "title": "Relationship between (2 + 1) and (3 + 1)-Friedmann–Robertson–Walker cosmologies; linear, non-linear, and polytropic state equations",
       "year": 2005,
-      "url": "https://doi.org/10.1007/s10714-005-0056-5"
+      "journal": "General Relativity and Gravitation",
+      "url": "https://doi.org/10.1007/s10714-005-0056-5",
+      "kind": "article"
     },
     {
       "title": "Viscous dark energy and phantom evolution",
       "year": 2005,
-      "url": "https://doi.org/10.1016/j.physletb.2005.05.029"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2005.05.029",
+      "kind": "article"
     },
     {
       "title": "A CAUSAL MODEL FOR A CLOSED UNIVERSE",
       "year": 2004,
-      "url": "https://doi.org/10.1142/s0218271804004943"
+      "journal": "International Journal of Modern Physics D",
+      "url": "https://doi.org/10.1142/s0218271804004943",
+      "kind": "article"
     },
     {
       "title": "Correspondence between n- and m-dimensional inflationary cosmologies",
@@ -575,263 +1034,456 @@
     {
       "title": "On magnetic solution to 2+1 Einstein–Maxwell gravity",
       "year": 2004,
-      "url": "https://doi.org/10.1016/j.physletb.2004.01.062"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2004.01.062",
+      "kind": "article"
     },
     {
       "title": "Rotating perfect fluids in (2+1)-dimensional Einstein gravity",
       "year": 2004,
-      "url": "https://doi.org/10.1103/physrevd.69.064015"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.69.064015",
+      "kind": "article"
     },
     {
       "title": "N=1 supergravity with a cosmological constant and the AdS group",
       "year": 2003,
-      "url": "https://doi.org/10.1103/physrevd.68.024021"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.68.024021",
+      "kind": "article"
     },
     {
-      "title": "Relationship between 2 +1 and 3 +1 Friedmann-Robertson-Walker cosmologies",
+      "title": "Relationship between 2+1 and 3+1 Friedmann-Robertson-Walker cosmologies",
       "year": 2003,
-      "url": "https://doi.org/10.1103/physrevd.68.124022"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.68.124022",
+      "kind": "article"
     },
     {
       "title": "Azimuthal electric field in a static rotationally symmetric (2+1)-dimensional spacetime",
       "year": 2002,
-      "url": "https://doi.org/10.1016/s0370-2693(02)01188-7"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/s0370-2693(02)01188-7",
+      "kind": "article"
     },
     {
       "title": "Duality mappings within three-dimensional nonlinear electrodynamics",
       "year": 2002,
-      "url": "https://doi.org/10.1016/s0370-2693(02)02703-x"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/s0370-2693(02)02703-x",
+      "kind": "article"
     },
     {
       "title": "Higher dimensional gravity invariant under the Poincaré group",
       "year": 2002,
-      "url": "https://doi.org/10.1103/physrevd.66.024013"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.66.024013",
+      "kind": "article"
     },
     {
-      "title": "Self-dual Lorentzian wormholes in n-dimensional Einstein gravity",
+      "title": "Self-dual Lorentzian wormholes in n -dimensional Einstein gravity",
       "year": 2002,
-      "url": "https://doi.org/10.1103/physrevd.66.124008"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.66.124008",
+      "kind": "article"
     },
     {
       "title": "Supergravity and the Poincaré group",
       "year": 2002,
-      "url": "https://doi.org/10.1103/physrevd.65.084032"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.65.084032",
+      "kind": "article"
     },
     {
       "title": "Holographic principle and the dominant energy condition for Kasner type metrics",
       "year": 2001,
-      "url": "https://doi.org/10.1016/s0370-2693(01)00490-7"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/s0370-2693(01)00490-7",
+      "kind": "article"
     },
     {
       "title": "LETTER: BTZ Black Hole from (3+1) Gravity",
       "year": 2001,
-      "url": "https://doi.org/10.1023/a:1012041519422"
+      "journal": "General Relativity and Gravitation",
+      "url": "https://doi.org/10.1023/a:1012041519422",
+      "kind": "article"
     },
     {
       "title": "Viscous cosmologies in scalar-tensor theories for Kasner type metrics",
       "year": 2001,
-      "url": "https://doi.org/10.1103/physrevd.63.063503"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.63.063503",
+      "kind": "article"
     },
     {
       "title": "(2+1)-dimensional black hole with Coulomb-like field",
       "year": 2000,
-      "url": "https://doi.org/10.1016/s0370-2693(00)00609-2"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/s0370-2693(00)00609-2",
+      "kind": "article"
     },
     {
       "title": "Comment on “Viscous cosmology in the Kasner metric”",
       "year": 2000,
-      "url": "https://doi.org/10.1103/physrevd.61.128301"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.61.128301",
+      "kind": "article"
     },
     {
       "title": "Regular (2+1)-dimensional black holes within nonlinear electrodynamics",
       "year": 2000,
-      "url": "https://doi.org/10.1103/physrevd.61.084003"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.61.084003",
+      "kind": "article"
     },
     {
       "title": "Scalar fields in an anisotropic closed universe",
       "year": 2000,
-      "url": "https://doi.org/10.1103/physrevd.62.023501"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.62.023501",
+      "kind": "article"
     },
     {
       "title": "Three dimensional black hole coupled to the Born-Infeld electrodynamics",
       "year": 1999,
-      "url": "https://doi.org/10.1016/s0370-2693(99)00441-4"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/s0370-2693(99)00441-4",
+      "kind": "article"
     },
     {
       "title": "Three dimensional extreme black hole with self (anti-self) dual Maxwell field",
       "year": 1999,
-      "url": "https://doi.org/10.1016/s0370-2693(99)00035-0"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/s0370-2693(99)00035-0",
+      "kind": "article"
     },
     {
       "title": "Renormalizable conformally invariant model for the gravitational field",
       "year": 1996,
-      "url": "https://doi.org/10.1088/0264-9381/13/12/017"
+      "journal": "Classical and Quantum Gravity",
+      "url": "https://doi.org/10.1088/0264-9381/13/12/017",
+      "kind": "article"
     },
     {
       "title": "Static Einstein-Maxwell solutions in 2+1 dimensions",
       "year": 1996,
-      "url": "https://doi.org/10.1103/physrevd.54.2971"
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.54.2971",
+      "kind": "article"
     },
     {
       "title": "Superposition of a static perfect fluid and a radial electric field",
       "year": 1995,
-      "url": "https://doi.org/10.1063/1.531195"
+      "journal": "Journal of Mathematical Physics",
+      "url": "https://doi.org/10.1063/1.531195",
+      "kind": "article"
     },
     {
       "title": "A pencil of light in the Bonnor-Melvin universe",
       "year": 1994,
-      "url": "https://doi.org/10.1007/bf02107143"
+      "journal": "General Relativity and Gravitation",
+      "url": "https://doi.org/10.1007/bf02107143",
+      "kind": "article"
     },
     {
       "title": "Static charged fluid surrounded by a black antihole: an enlarged Klein solution",
       "year": 1992,
-      "url": "https://doi.org/10.1088/0264-9381/9/2/017"
+      "journal": "Classical and Quantum Gravity",
+      "url": "https://doi.org/10.1088/0264-9381/9/2/017",
+      "kind": "article"
     },
     {
       "title": "Anisotropic homogeneous cosmologies with perfect fluid and electric field",
       "year": 1990,
-      "url": "https://doi.org/10.1063/1.528847"
+      "journal": "Journal of Mathematical Physics",
+      "url": "https://doi.org/10.1063/1.528847",
+      "kind": "article"
     }
   ],
   "segundo-aristides-tavara-aponte": [
     {
-      "title": "Photocatalytic Activity of Metal- and Non-Metal-Anchored ZnO and TiO<sub>2</sub> Nanocatalysts for Advanced Photocatalysis: Comparative Study",
+      "title": "Fracture toughness analysis of ASTM A36 steel welded joints: The critical role of stress concentrators",
+      "year": 2026,
+      "journal": "International Seven Journal of Multidisciplinary",
+      "url": "https://doi.org/10.56238/isevmjv5n2-009",
+      "kind": "article"
+    },
+    {
+      "title": "Photocatalytic Activity of Metal- and Non-Metal-Anchored ZnO and TiO₂ Nanocatalysts for Advanced Photocatalysis: Comparative Study",
       "year": 2024,
-      "url": "https://doi.org/10.3390/catal14070420"
+      "journal": "Catalysts",
+      "url": "https://doi.org/10.3390/catal14070420",
+      "kind": "article"
+    },
+    {
+      "title": "Modeling the subcritical spread of cracks grown by fatigue",
+      "year": 2021,
+      "journal": "Brazilian Journal of Development",
+      "url": "https://doi.org/10.34117/bjdv7n11-315",
+      "kind": "article"
     }
   ],
   "giovanni-otalora-patino": [
     {
       "title": "Higgs-like inflation in scalar-torsion f(T, ϕ) gravity in light of ACT-SPT-DESI constraints",
       "year": 2026,
-      "url": "https://doi.org/10.1016/j.jheap.2026.100694"
+      "journal": "Journal of High Energy Astrophysics",
+      "url": "https://doi.org/10.1016/j.jheap.2026.100694",
+      "kind": "article"
     },
     {
       "title": "Non-minimally coupled loop quantum inflation with inverse-volume corrections",
       "year": 2026,
-      "url": "https://doi.org/10.1016/j.nuclphysb.2026.117530"
-    },
-    {
-      "title": "Slow–fast evolution of scalar fields in higher-order cosmological gravity dynamics inspired by the Pais–Uhlenbeck oscillator",
-      "year": 2026,
-      "url": "https://doi.org/10.1016/j.jheap.2025.100517"
+      "journal": "Nuclear Physics B",
+      "url": "https://doi.org/10.1016/j.nuclphysb.2026.117530",
+      "kind": "article"
     },
     {
       "title": "Classical and quantum cosmology of f(R) gravity’s rainbow in Schutz’s formalism",
       "year": 2025,
-      "url": "https://doi.org/10.1140/epjc/s10052-025-14454-w"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-025-14454-w",
+      "kind": "article"
     },
     {
-      "title": "Late-time acceleration and structure formation in interacting α-attractor dark energy models",
+      "title": "Late-time acceleration and structure formation in interacting α -attractor dark energy models",
       "year": 2025,
-      "url": "https://doi.org/10.1088/1475-7516/2025/12/010"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2025/12/010",
+      "kind": "article"
+    },
+    {
+      "title": "Slow–fast evolution of scalar fields in higher-order cosmological gravity dynamics inspired by the Pais–Uhlenbeck oscillator",
+      "year": 2025,
+      "journal": "Journal of High Energy Astrophysics",
+      "url": "https://doi.org/10.1016/j.jheap.2025.100517",
+      "kind": "article"
     },
     {
       "title": "Insights into gravitinos abundance, cosmic strings and stochastic gravitational wave background",
       "year": 2024,
-      "url": "https://doi.org/10.1140/epjc/s10052-024-13550-7"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-024-13550-7",
+      "kind": "article"
     },
     {
       "title": "Phase-space analysis of torsion-coupled dilatonic ghost condensate",
       "year": 2024,
-      "url": "https://doi.org/10.1140/epjc/s10052-024-12653-5"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-024-12653-5",
+      "kind": "article"
     },
     {
       "title": "Screening fifth forces in scalar-vector-tensor theories",
       "year": 2024,
-      "url": "https://doi.org/10.1103/physrevd.109.063542"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.109.063542",
+      "kind": "article"
+    },
+    {
+      "title": "Constant-roll and primordial black holes in f (Q, T) gravity",
+      "year": 2023,
+      "journal": "Physics of the Dark Universe",
+      "url": "https://doi.org/10.1016/j.dark.2023.101246",
+      "kind": "article"
+    },
+    {
+      "title": "Dynamics of dark energy in a scalar-vector-torsion theory",
+      "year": 2023,
+      "journal": "The European Physical Journal Plus",
+      "url": "https://doi.org/10.1140/epjp/s13360-023-04237-1",
+      "kind": "article"
     },
     {
       "title": "Effective dark energy through spin-gravity coupling",
       "year": 2023,
-      "url": "https://doi.org/10.1016/j.physletb.2023.137970"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2023.137970",
+      "kind": "article"
     },
     {
-      "title": "Inflation and primordial fluctuations in \nF(T)\n gravity’s rainbow",
+      "title": "Revisiting f(R) gravity's rainbow: Inflation and primordial fluctuations",
+      "year": 2023,
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2023/04/030",
+      "kind": "article"
+    },
+    {
+      "title": "Inflation and primordial fluctuations in F(T) gravity’s rainbow",
       "year": 2022,
-      "url": "https://doi.org/10.1103/physrevd.105.043523"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.105.043523",
+      "kind": "article"
+    },
+    {
+      "title": "Parametrized post-Newtonian formalism in higher-order Teleparallel Gravity",
+      "year": 2022,
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2022/05/010",
+      "kind": "article"
     },
     {
       "title": "Chaotic inflation and reheating in generalized scalar-tensor gravity",
       "year": 2021,
-      "url": "https://doi.org/10.1088/1475-7516/2021/10/021"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2021/10/021",
+      "kind": "article"
     },
     {
       "title": "Cosmological dynamics of dark energy in scalar-torsion $$f(T,\\phi )$$ gravity",
       "year": 2021,
-      "url": "https://doi.org/10.1140/epjc/s10052-021-09270-x"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-021-09270-x",
+      "kind": "article"
     },
     {
       "title": "Reconstructing inflation in scalar-torsion $$f(T,\\phi )$$ gravity",
       "year": 2021,
-      "url": "https://doi.org/10.1140/epjc/s10052-021-09542-6"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-021-09542-6",
+      "kind": "article"
     },
     {
       "title": "Stability of scalar perturbations in scalar-torsion f(T,ϕ) gravity theories in the presence of a matter fluid",
       "year": 2021,
-      "url": "https://doi.org/10.1088/1475-7516/2021/10/007"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2021/10/007",
+      "kind": "article"
     },
     {
       "title": "Dynamical systems methods and statender diagnostic of interacting vacuum energy models",
       "year": 2020,
-      "url": "https://doi.org/10.1140/epjc/s10052-020-7828-7"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-020-7828-7",
+      "kind": "article"
     },
     {
       "title": "Generating primordial fluctuations from modified teleparallel gravity with local Lorentz-symmetry breaking",
       "year": 2020,
-      "url": "https://doi.org/10.1016/j.physletb.2020.135696"
+      "journal": "Physics Letters B",
+      "url": "https://doi.org/10.1016/j.physletb.2020.135696",
+      "kind": "article"
     },
     {
       "title": "Slow-roll inflation in generalized scalar-torsion gravity",
       "year": 2019,
-      "url": "https://doi.org/10.1088/1475-7516/2019/08/029"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2019/08/029",
+      "kind": "article"
     },
     {
       "title": "Gauss–Bonnet dark energy on Hořava–Lifshitz cosmology",
       "year": 2018,
-      "url": "https://doi.org/10.1140/epjc/s10052-018-5822-0"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-018-5822-0",
+      "kind": "article"
     },
     {
       "title": "Growth of matter overdensities in non-minimal torsion-matter coupling theories",
       "year": 2018,
-      "url": "https://doi.org/10.1140/epjc/s10052-018-6286-y"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-018-6286-y",
+      "kind": "article"
     },
     {
       "title": "Inflation from a nonlinear magnetic monopole field nonminimally coupled to curvature",
       "year": 2018,
-      "url": "https://doi.org/10.1088/1475-7516/2018/06/003"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2018/06/003",
+      "kind": "article"
     },
     {
       "title": "Dynamics of viscous cosmologies in the full Israel-Stewart formalism",
       "year": 2017,
-      "url": "https://doi.org/10.1103/physrevd.96.023536"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.96.023536",
+      "kind": "article"
     },
     {
       "title": "Violation of causality in f(T) gravity",
       "year": 2017,
-      "url": "https://doi.org/10.1140/epjc/s10052-017-5367-7"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-017-5367-7",
+      "kind": "article"
     },
     {
       "title": "A novel teleparallel dark energy model",
       "year": 2016,
-      "url": "https://doi.org/10.1142/s0218271816500255"
+      "journal": "International Journal of Modern Physics D",
+      "url": "https://doi.org/10.1142/s0218271816500255",
+      "kind": "article"
     },
     {
       "title": "Dynamical system analysis for a nonminimal torsion-matter coupled gravity",
       "year": 2016,
-      "url": "https://doi.org/10.1103/physrevd.93.024034"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.93.024034",
+      "kind": "article"
     },
     {
       "title": "Modified teleparallel gravity with higher-derivative torsion terms",
       "year": 2016,
-      "url": "https://doi.org/10.1103/physrevd.94.084021"
+      "journal": "Physical review. D/Physical review. D.",
+      "url": "https://doi.org/10.1103/physrevd.94.084021",
+      "kind": "article"
+    },
+    {
+      "title": "f(T,𝒯) gravity and cosmology",
+      "year": 2014,
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2014/12/021",
+      "kind": "article"
+    },
+    {
+      "title": "Nonminimal torsion-matter coupling extension of f(T) gravity",
+      "year": 2014,
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.89.124036",
+      "kind": "article"
+    },
+    {
+      "title": "Conformally and gauge invariant spin-2 field equations",
+      "year": 2013,
+      "journal": "Gravitation and Cosmology",
+      "url": "https://doi.org/10.1134/s0202289313030079",
+      "kind": "article"
+    },
+    {
+      "title": "Cosmological dynamics of tachyonic teleparallel dark energy",
+      "year": 2013,
+      "journal": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+      "url": "https://doi.org/10.1103/physrevd.88.063505",
+      "kind": "article"
+    },
+    {
+      "title": "Scaling attractors in interacting teleparallel dark energy",
+      "year": 2013,
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2013/07/044",
+      "kind": "article"
+    },
+    {
+      "title": "Spin-2 Fields and Helicity",
+      "year": 2012,
+      "journal": "Foundations of Physics",
+      "url": "https://doi.org/10.1007/s10701-012-9670-8",
+      "kind": "article"
     }
   ],
   "martin-dionisio-arteaga-tupia": [
     {
       "title": "Gravitational waves and black holes from the phase transition in models of dynamical symmetry breaking",
       "year": 2025,
-      "url": "https://doi.org/10.1088/1475-7516/2025/05/029"
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2025/05/029",
+      "kind": "article"
+    },
+    {
+      "title": "Primordial magnetogenesis from a supercooled dynamical electroweak phase transition",
+      "year": 2025,
+      "journal": "Journal of High Energy Physics",
+      "url": "https://doi.org/10.1007/jhep10(2025)135",
+      "kind": "article"
     },
     {
       "title": "Gravitational tests of electroweak relaxation",
@@ -853,54 +1505,74 @@
     {
       "title": "Classical and quantum cosmology of f(R) gravity’s rainbow in Schutz’s formalism",
       "year": 2025,
-      "url": "https://doi.org/10.1140/epjc/s10052-025-14454-w"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-025-14454-w",
+      "kind": "article"
     },
     {
       "title": "Insights into gravitinos abundance, cosmic strings and stochastic gravitational wave background",
       "year": 2024,
-      "url": "https://arxiv.org/abs/2406.18828"
+      "journal": "The European Physical Journal C",
+      "url": "https://doi.org/10.1140/epjc/s10052-024-13550-7",
+      "kind": "article"
     }
   ],
   "andre-tanus-cesario-de-souza": [
     {
       "title": "Capacitância em capacitores de placas paralelas com limites dielétricos complexos: o Método da Partição Geométrica",
       "year": 2026,
-      "url": "https://doi.org/10.1590/1806-9126-rbef-2025-0560"
+      "journal": "Revista Brasileira de Ensino de Física",
+      "url": "https://doi.org/10.1590/1806-9126-rbef-2025-0560",
+      "kind": "article"
     },
     {
       "title": "Movimento harmônico subamortecido e a lei de Faraday-Lenz",
       "year": 2026,
-      "url": "https://doi.org/10.1590/1806-9126-rbef-2025-0559"
+      "journal": "Revista Brasileira de Ensino de Física",
+      "url": "https://doi.org/10.1590/1806-9126-rbef-2025-0559",
+      "kind": "article"
     },
     {
       "title": "A Complexity-Based Approach to Quantum Observable Equilibration",
       "year": 2025,
-      "url": "https://doi.org/10.3390/e27080824"
+      "journal": "Entropy",
+      "url": "https://doi.org/10.3390/e27080824",
+      "kind": "article"
     },
     {
       "title": "Thermodynamic constraints on information transmission in quantum ensembles",
       "year": 2025,
-      "url": "https://doi.org/10.1103/vjvj-sz12"
+      "journal": "Physical Review A",
+      "url": "https://doi.org/10.1103/vjvj-sz12",
+      "kind": "article"
     },
     {
       "title": "Quantum Statistical Complexity Measure as a Signaling of Correlation Transitions",
       "year": 2022,
-      "url": "https://doi.org/10.3390/e24081161"
+      "journal": "Entropy",
+      "url": "https://doi.org/10.3390/e24081161",
+      "kind": "article"
     },
     {
       "title": "Dynamical matrix for arbitrary quadratic fermionic bath Hamiltonians and non-Markovian dynamics of one and two qubits in an Ising model environment",
       "year": 2017,
-      "url": "https://doi.org/10.1140/epjd/e2017-70671-3"
+      "journal": "The European Physical Journal D",
+      "url": "https://doi.org/10.1140/epjd/e2017-70671-3",
+      "kind": "article"
     },
     {
       "title": "Quantum state tomography with incomplete data: Maximum entropy and variational quantum tomography",
       "year": 2013,
-      "url": "https://doi.org/10.1103/physreva.87.052140"
+      "journal": "Physical Review A",
+      "url": "https://doi.org/10.1103/physreva.87.052140",
+      "kind": "article"
     },
     {
       "title": "VARIATIONAL QUANTUM TOMOGRAPHY WITH INCOMPLETE INFORMATION BY MEANS OF SEMIDEFINITE PROGRAMS",
       "year": 2011,
-      "url": "https://doi.org/10.1142/s0129183111016981"
+      "journal": "International Journal of Modern Physics C",
+      "url": "https://doi.org/10.1142/s0129183111016981",
+      "kind": "article"
     }
   ],
   "kenyi-raul-llauce-baldera": [
@@ -915,6 +1587,23 @@
       "title": "Materia y energía oscura: Una revisión en la frontera del conocimiento",
       "year": 2025,
       "url": "https://repositorio.unprg.edu.pe/handle/20.500.12893/14992"
+    }
+  ],
+  "carlos-kristofer-mairon-rios-morales": [
+    {
+      "title": "Reconstructing inflation in Einstein-Gauss-Bonnet gravity in light of ACT data",
+      "year": 2026,
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "url": "https://doi.org/10.1088/1475-7516/2026/06/083",
+      "kind": "article"
+    }
+  ],
+  "axel-jamil-leon-arteaga": [
+    {
+      "title": "Photon spheres and bulk probes in AdS₃/CFT₂: the quantum BTZ black hole",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2603.09169",
+      "kind": "preprint"
     }
   ]
 }

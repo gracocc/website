@@ -1,17 +1,12 @@
 ---
-import {existsSync} from 'node:fs';
-import {join} from 'node:path';
 import ReviewImage from './ReviewImage.astro';
 import {url} from '../utils/site.mjs';
-import {reviewImage,reviewMedia} from '../utils/review.mjs';
+import {memberPortrait} from '../utils/member-portrait.mjs';
 const {member,lang='es'}=Astro.props;
-const portrait = ['avif','webp','png','jpg','jpeg']
-  .map(extension=>'assets/members/'+member.slug+'.'+extension)
-  .find(path=>existsSync(join(process.cwd(),'public',path)));
+const portrait = memberPortrait(member.slug);
 const alt = (lang==='en'?'Portrait of ':'Retrato de ')+member.name;
-const archived = reviewMedia.members[member.slug];
 const initials = member.name.split(/\s+/).slice(0,2).map(word=>word[0]).join('');
 ---
-{portrait ? <figure class="review-portrait member-portrait"><img src={url(portrait)} {alt} loading="lazy" decoding="async" /></figure>
-  : reviewImage(archived) ? <ReviewImage file={archived} variant="review-portrait" altOverride={alt} />
+{portrait?.local ? <figure class="review-portrait member-portrait"><img src={url(portrait.local)} {alt} loading="lazy" decoding="async" /></figure>
+  : portrait?.archived ? <ReviewImage file={portrait.archived} variant="review-portrait" altOverride={alt} />
   : <div class="review-portrait member-portrait member-portrait-placeholder" aria-hidden="true">{initials}</div>}

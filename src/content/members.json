@@ -288,8 +288,11 @@
     "institution": "Universidad Nacional de Trujillo",
     "orcid": "https://orcid.org/0009-0009-0537-2851",
     "academicUrls": [
-      "https://indico.uni.edu.pe/event/130/registrations/participants"
-    ]
+      "https://indico.uni.edu.pe/event/130/registrations/participants",
+      "https://sites.google.com/unitru.edu.pe/graccoc/acerca-de"
+    ],
+    "biography": "Colaboró en el I Congreso Trujillano de Gravitación y Cosmología. También figura como participante de la Universidad Nacional de Trujillo en el XXIII Meeting of Physics (2023), organizado por la Universidad Nacional de Ingeniería.",
+    "biographyEn": "She contributed to the First Trujillo Meeting on Gravitation and Cosmology. She is also listed as a Universidad Nacional de Trujillo participant at the XXIII Meeting of Physics (2023), organized by Universidad Nacional de Ingeniería."
   },
   {
     "slug": "gabriel-alberto-martinez-aliaga",
