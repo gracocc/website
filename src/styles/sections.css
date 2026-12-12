@@ -78,8 +78,6 @@
 
 .member-grid:not([data-member-reference]) .card{min-block-size:var(--member-card-height,auto)}
 
-.member-directory-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.75rem}
-.member-directory-nav a{padding:.45rem .7rem;border:1px solid var(--border);background:var(--alt)}
 .member-category{padding-block:1.1rem;border-top:1px solid var(--border)}
 .member-portrait{margin:0 0 1rem;aspect-ratio:4/5;overflow:hidden;width:100%;max-width:26rem}
 .member-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}

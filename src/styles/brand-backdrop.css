@@ -17,7 +17,7 @@
 .page-head.has-brand-backdrop .wrap{border:0;padding:0}
 .page-head.has-brand-backdrop .page-heading-copy{max-width:min(100%,55rem)}
 .page-head.has-brand-backdrop :is(h1,.intro){color:white}
-.site-logo{display:grid;place-items:center;width:3.25rem;height:2.75rem}
+.site-logo{display:grid;place-items:center;width:1.85rem;height:1.85rem}
 .site-logo img{width:100%;height:100%;object-fit:contain;filter:brightness(0)}
 @media(max-width:650px){
   .front-cover.has-brand-backdrop .front-hero{padding-block:1.15rem 2.5rem}

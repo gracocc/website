@@ -6,17 +6,20 @@ import {url} from '../utils/site.mjs';
 const {members,lang='es'}=Astro.props;
 const groups=[...new Set(members.map(member=>member.category))];
 const en=lang==='en';
+const collator = new Intl.Collator('es', {sensitivity:'base'});
+const compoundSurnames = {
+  'aldo-oliver-arce-santa-cruz':'Arce Santa Cruz',
+  'andre-tanus-cesario-de-souza':'Cesário De Souza',
+};
+const surname = member => compoundSurnames[member.slug] ?? member.name.split(' ').slice(-2).join(' ');
+const alphabetic = (a,b) => collator.compare(surname(a),surname(b)) || collator.compare(a.name,b.name);
 const link=path=>url(localizedPath(path,lang));
 ---
 <div class="wrap band flow" data-member-directory>
-  <nav class="member-directory-nav" aria-label={en?'Membership categories':'Categorías de integrantes'}>
-    {groups.map((group,index)=><a href={'#categoria-'+(index+1)}>{group}</a>)}
-    <a href={link('antiguos-integrantes')}>{en?'Former members':'Antiguos integrantes'} <span aria-hidden="true">↗</span></a>
-  </nav>
   {groups.map((group,index)=><section class="member-category" id={'categoria-'+(index+1)}>
     <h2>{group}</h2>
     <div class="grid member-grid" data-member-reference={index===0?'':undefined}>
-      {members.filter(member=>member.category===group).map(member=><article class="card">
+      {members.filter(member=>member.category===group).sort(alphabetic).map(member=><article class="card">
         <MemberPortrait {member} {lang} />
         <h3><a href={link('miembros/'+member.slug)}>{member.name}</a></h3>
         {member.degree && <p>{member.degree}</p>}
@@ -25,4 +28,5 @@ const link=path=>url(localizedPath(path,lang));
       </article>)}
     </div>
   </section>)}
+  <a class="text-link" href={link('antiguos-integrantes')}>{en?'Former members':'Antiguos integrantes'} <span aria-hidden="true">↗</span></a>
 </div>

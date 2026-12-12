@@ -106,7 +106,7 @@
   {
     "slug": "manuel-alva-morales",
     "name": "Manuel Alva Morales",
-    "degree": "Licenciado en Física",
+    "degree": "Bachiller en Ciencias Físicas",
     "category": "Estudiantes de pregrado",
     "institution": "Universidad Nacional de Trujillo",
     "source": "https://sites.google.com/unitru.edu.pe/gracocc/estudiantes-de-pregrado/miembros-manuel-alva-morales",
@@ -118,7 +118,7 @@
   {
     "slug": "axel-jamil-leon-arteaga",
     "name": "Axel Jamil León Arteaga",
-    "degree": "Licenciado en Física",
+    "degree": "Bachiller en Ciencias Físicas",
     "category": "Estudiantes de pregrado",
     "institution": "Universidad Nacional de Trujillo",
     "source": "https://sites.google.com/unitru.edu.pe/gracocc/estudiantes-de-pregrado/miembros-axel-j-le%C3%B3n-arteaga",
@@ -130,7 +130,7 @@
   {
     "slug": "katherine-emilia-santos-cortijo",
     "name": "Katherine Emilia Santos Cortijo",
-    "degree": "Bachiller en Física",
+    "degree": "Bachiller en Ciencias Físicas",
     "category": "Estudiantes de pregrado",
     "institution": "Universidad Nacional de Trujillo",
     "source": "https://sites.google.com/unitru.edu.pe/gracocc/estudiantes-de-pregrado/miembros-katherine-e-santos-cortijo",
@@ -147,176 +147,220 @@
   {
     "slug": "segundo-aristides-tavara-aponte",
     "name": "Segundo Arístides Távara Aponte",
-    "category": "Colaboradores internos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Colaborador interno"
+    "category": "Investigadores",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
   },
   {
     "slug": "giovanni-otalora-patino",
     "name": "Giovanni Otalora Patiño",
-    "category": "Colaboradores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Colaborador externo"
+    "category": "Investigadores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
   },
   {
     "slug": "carlos-kristofer-mairon-rios-morales",
     "name": "Carlos Kristofer Mairon Ríos Morales",
-    "category": "Colaboradores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Colaborador externo"
+    "category": "Investigadores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
   },
   {
     "slug": "martin-dionisio-arteaga-tupia",
     "name": "Martín Dionisio Arteaga Tupia",
-    "category": "Colaboradores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Colaborador externo"
+    "category": "Investigadores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
   },
   {
     "slug": "andres-burton-villalobos",
     "name": "Andrés Burton Villalobos",
-    "category": "Colaboradores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Colaborador externo"
+    "category": "Investigadores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
   },
   {
     "slug": "anthony-esteban-figueroa-quinones",
     "name": "Anthony Esteban Figueroa Quiñones",
-    "category": "Colaboradores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Colaborador externo"
+    "category": "Investigadores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
   },
   {
     "slug": "andre-tanus-cesario-de-souza",
     "name": "André Tanus Cesário De Souza",
-    "category": "Colaboradores externos",
-    "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Colaborador externo"
+    "category": "Investigadores externos",
+    "source": "/documentos/resolucion-115-2026-vin-unt.pdf"
   },
   {
     "slug": "sandro-aldhair-bautista-sena",
     "name": "Sandro Aldhair Bautista Sena",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0008-4978-8229"
   },
   {
     "slug": "matias-alexei-cuba-jimenez",
     "name": "Matías Alexei Cuba Jiménez",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0007-5342-9846"
   },
   {
     "slug": "kevin-paul-paredes-gonzalez",
     "name": "Kevin Paul Paredes González",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0003-9545-934X"
   },
   {
     "slug": "aldo-oliver-arce-santa-cruz",
     "name": "Aldo Oliver Arce Santa Cruz",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0008-9601-4269"
   },
   {
     "slug": "ana-belen-de-los-angeles-ordonez-rengifo",
     "name": "Ana Belén de los Ángeles Ordóñez Rengifo",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0009-0537-2851"
   },
   {
     "slug": "gabriel-alberto-martinez-aliaga",
     "name": "Gabriel Alberto Martínez Aliaga",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0002-0845-0818"
   },
   {
     "slug": "jherson-miguel-herrera-monteza",
     "name": "Jherson Miguel Herrera Monteza",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0001-5921-7648"
   },
   {
     "slug": "cristian-adolfo-ortiz-villavicencio",
     "name": "Cristian Adolfo Ortiz Villavicencio",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0009-5075-2175"
   },
   {
     "slug": "julius-jharen-zuniga-chavez",
     "name": "Julius Jharen Zuñiga Chávez",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo"
   },
   {
     "slug": "jackson-smith-campana-vergara",
     "name": "Jackson Smith Campaña Vergara",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo"
   },
   {
     "slug": "frank-josue-pastor-salazar",
     "name": "Frank Josue Pastor Salazar",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo"
   },
   {
     "slug": "cristhian-alexander-nunura-cotrina",
     "name": "Cristhian Alexander Nunura Cotrina",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0007-6181-3725"
   },
   {
     "slug": "arnhol-kevin-campos-bocanegra",
     "name": "Arnhol Kevin Campos Bocanegra",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0004-2816-9868"
   },
   {
     "slug": "kenyi-raul-llauce-baldera",
     "name": "Kenyi Raúl Llauce Baldera",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0007-4831-1405"
   },
   {
     "slug": "moises-barrios-cespedes",
     "name": "Moisés Barrios Céspedes",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0008-6984-3563"
   },
   {
     "slug": "segundo-manuel-gonzalez-hernandez",
     "name": "Segundo Manuel González Hernández",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0002-5380-5817"
   },
   {
     "slug": "vaukelyn-vikelvin-viloria-leon",
     "name": "Vaukelyn Vikelvin Viloria León",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0002-4698-9208"
   },
   {
     "slug": "nelson-ruben-mechan-zurita",
     "name": "Nelson Rubén Mechán Zurita",
     "category": "Estudiantes de pregrado",
     "source": "/documentos/resolucion-115-2026-vin-unt.pdf",
-    "role": "Investigador en formación"
+    "role": "Investigador en formación",
+    "degree": "Bachiller en Ciencias Físicas",
+    "institution": "Universidad Nacional de Trujillo",
+    "orcid": "https://orcid.org/0009-0005-6157-2023"
   }
 ]
