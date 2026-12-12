@@ -55,16 +55,17 @@
 
 .member-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,max(17rem,(100% - 2.2rem) / 3)),1fr))}
 
-.contact-social{grid-column:1/-1;text-align:center}
+.contact-social{grid-column:1/-1}
 .channel-list{
   display:flex;
   justify-content:center;
   align-items:center;
   flex-wrap:wrap;
-  gap:1.5rem clamp(2rem,6vw,5rem);
+  gap:2rem clamp(2.75rem,8vw,7rem);
   list-style:none;
   padding:0;
 }
+.channel-list{margin-block-start:clamp(1.5rem,3vw,2.5rem)}
 .channel-list a{text-align:start}
 
 @media(max-width:650px){
