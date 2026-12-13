@@ -37,5 +37,10 @@ const link=path=>url(localizedPath(path,lang));
       </article>)}
     </div>
   </section>)}
+  <section class="card">
+    <h2>{en ? 'Academic connections' : 'Conexiones académicas'}</h2>
+    <p>{en ? 'Explore our members’ academic locations and collaborations on the interactive globe.' : 'Explora las sedes y colaboraciones de los integrantes en el globo interactivo.'}</p>
+    <a class="text-link" href={link('conexiones')}>{en ? 'Open the connections map' : 'Explorar el mapa de conexiones'} <span aria-hidden="true">↗</span></a>
+  </section>
   <a class="text-link" href={link('antiguos-integrantes')}>{en?'Former members':'Antiguos integrantes'} <span aria-hidden="true">↗</span></a>
 </div>

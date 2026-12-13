@@ -64,7 +64,7 @@ const heroDate=e=>period(e,'en');
 {key!=='' && <PageHead {title} intro={record?.name?record.degree:record?.title?heroDate(record):intro[key]} eyebrow={record?.category}
   parent={record?{path:localizedPath(key,'en'),label:labels(key,'en')}:key==='antiguos-integrantes'?{path:localizedPath('miembros','en'),label:'Members'}:undefined} />}
 {key==='' && <div class="front">
-<section class:list={['front-cover',{'has-brand-backdrop':mediaEnabled}]}><BrandBackdrop /><div class="wrap front-hero"><div class="front-copy">
+<section class:list={['front-cover',{'has-brand-backdrop':mediaEnabled}]}><BrandBackdrop parallax lang="en" /><div class="wrap front-hero"><div class="front-copy">
   <p class="kicker"><span></span> Theoretical physics · Universidad Nacional de Trujillo</p>
   {mediaEnabled ? <h1 class="hero-brand"><LocalImage src="logotipo.png" width={1280} height={815} alt={nameEn+' (GRACOCC)'} priority /></h1> : <><h1>GRACOCC</h1><p class="front-subtitle">Gravitation, Cosmology, Fields and Strings.</p></>}
   <p class="front-deck">We study gravity, spacetime and the evolution of the universe from Trujillo, Peru.</p>

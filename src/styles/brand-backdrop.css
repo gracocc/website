@@ -25,3 +25,113 @@
   .page-head.has-brand-backdrop{padding-bottom:3rem}
   .brand-backdrop{object-position:47% center}
 }
+.hero-nebula { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .front-cover:has(.hero-nebula) { overflow: clip; }
+  .front-cover:has(.hero-nebula) > .brand-backdrop {
+    filter: brightness(.5);
+    transform: perspective(1200px)
+      translate3d(calc(var(--nebula-x, 0px) * .37), calc(var(--nebula-y, 0px) * .37), 0)
+      rotateX(var(--sky-tilt-x, 0deg)) rotateY(var(--sky-tilt-y, 0deg)) scale(1.08);
+    transition: transform 1.2s cubic-bezier(.2, .65, .3, 1);
+  }
+  .hero-nebula {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: .65;
+  }
+  .hero-nebula img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 57% 53%;
+    filter: blur(13px) contrast(1.2) brightness(.7);
+    transform: translate3d(var(--nebula-x, 0px), var(--nebula-y, 0px), 0) scale(1.14);
+    transition: transform .95s cubic-bezier(.2, .65, .3, 1);
+  }
+}
+
+.hero-orbital-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-black-hole {
+  position: absolute;
+  top: 35%;
+  right: 6%;
+  width: clamp(6rem, 18vw, 16rem);
+  height: auto;
+  opacity: .63;
+  filter: brightness(.76);
+  transform: rotate(-8deg);
+  animation: hero-accretion 14s ease-in-out infinite;
+}
+.hero-black-hole img { width: 100%; height: auto; }
+.hero-accretion-knot {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 9%;
+  height: 5%;
+  border-radius: 50%;
+  background: #a8d2ff;
+  filter: blur(2px);
+  offset-path: ellipse(37% 5% at 50% 55%);
+  offset-rotate: auto;
+  opacity: .42;
+  animation: hero-disk-flow 4.6s linear infinite;
+}
+.hero-accretion-knot + .hero-accretion-knot { animation-delay: -2.3s; width: 5%; }
+.hero-spacecraft {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: clamp(2rem, 4vw, 3.6rem);
+  height: auto;
+  offset-path: ellipse(43% 33% at 50% 50%);
+  offset-rotate: auto;
+  offset-distance: 0%;
+  animation: hero-spaceflight 28s linear infinite;
+}
+.hero-animation-control {
+  position: absolute;
+  z-index: 1;
+  right: .8rem;
+  bottom: .8rem;
+  display: grid;
+  place-items: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  border: 1px solid #8aaff0;
+  border-radius: 50%;
+  color: white;
+  background: #141f3d;
+  cursor: pointer;
+}
+.hero-animation-control span { width: .55rem; height: .68rem; border-inline: 2px solid currentColor; }
+.hero-animation-control[aria-pressed="true"] span { width: .6rem; border: 0; background: currentColor; clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
+.hero-animation-paused :is(.hero-black-hole, .hero-accretion-knot, .hero-spacecraft) { animation-play-state: paused; }
+@keyframes hero-accretion {
+  50% { transform: rotate(-4deg) scale(1.035); filter: brightness(.83); }
+}
+@media (max-width: 650px) {
+  .hero-black-hole { right: 2%; top: 30%; opacity: .48; }
+}
+@keyframes hero-disk-flow {
+  0%, 100% { opacity: .42; }
+  58%, 92% { opacity: .12; }
+  to { offset-distance: 100%; }
+}
+@keyframes hero-spaceflight { to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-black-hole, .hero-accretion-knot, .hero-spacecraft { animation: none; }
+  .hero-accretion-knot { display: none; }
+  .hero-animation-control { display: none; }
+}

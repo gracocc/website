@@ -76,7 +76,7 @@ const nav=navigation.map(key=>[localizedPath(key,lang),labels(key,lang),key?key+
 <body>
 <a class="skip" href="#contenido">{en?"Skip to content":"Saltar al contenido"}</a>
 <div class="institution"><div class="wrap institution-inner"><a href="https://www.unitru.edu.pe/">{university}</a><span>{en?"Trujillo, Peru":"Trujillo, Perú"}</span></div></div>
-<header class="site-head"><div class="wrap head-inner">
+<header class:list={['site-head', { 'site-head-home': currentPath === '' }]}><div class="wrap head-inner">
 <a class="brand" href={url(localizedPath("",lang))} aria-label={en?"GRACOCC, home":"GRACOCC, inicio"}><span class="site-logo"><img src={url("favicon.png")} alt="" width="96" height="96" /></span><strong>GRACOCC</strong></a>
 <nav id="nav" aria-label={en?"Main navigation":"Navegación principal"}>{nav.map(([path,label,key]) => <a href={url(path)} aria-current={section === key ? "page" : undefined}>{label}</a>)}
 </nav>

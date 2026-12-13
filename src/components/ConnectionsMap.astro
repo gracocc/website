@@ -23,7 +23,7 @@ const meetingLinks = {
 };
 const ana = 'ana-belen-de-los-angeles-ordonez-rengifo';
 const eventLinks = (en ? eventsEn : events).map(event => ({ title: event.title, slug: event.slug, href: link('eventos/'+event.slug) }));
-const anaEvents = [...eventLinks, ...meetings.filter(meeting => !eventLinks.some(event => event.slug === meeting.slug)).map(meeting => ({ title: meeting.title, href: meeting.website ?? meeting.source }))];
+const anaEvents = [...eventLinks, ...meetings.filter(meeting => meeting.slug !== '3rd-international-joint-meeting' && !eventLinks.some(event => event.slug === meeting.slug)).map(meeting => ({ title: meeting.title, href: meeting.website ?? meeting.source }))];
 const people = (en ? membersEn : members).map(member => {
   const place = locations.find(site => site.members.includes(member.slug) || (site.match && member.institution === site.match));
   const portrait = memberPortrait(member.slug);
