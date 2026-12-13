@@ -79,3 +79,8 @@ figcaption{margin-top:.5rem;color:var(--muted);font-size:.9rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}.hero a:focus-visible,.institution a:focus-visible,.footer a:focus-visible{outline-color:var(--hero-ink)}
 .hero .button.secondary:hover{background:var(--secondary)}
+
+@media (min-width:64rem) and (max-width:70rem){
+  .head-inner #nav{gap:.2rem}
+  .head-inner #nav a{padding-inline:.35rem}
+}

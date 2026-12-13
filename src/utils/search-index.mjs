@@ -16,6 +16,7 @@ const descriptions={
   investigacion:['Líneas de investigación en gravitación y cosmología.','Research in gravitation and cosmology.'],
   publicaciones:['Producción científica y exportación de citas.','Research publications and citation exports.'],
   eventos:['Congresos, conferencias, cursos y coloquios.','Meetings, conferences, courses and colloquia.'],
+  conexiones:['Mapa interactivo de las sedes y los vínculos académicos de GRACOCC.','Interactive map of GRACOCC academic locations and connections.'],
   contacto:[faculty+' · '+address+' · '+email,'Faculty of Physical and Mathematical Sciences · '+address+' · '+email],
   colaboraciones:['Cooperación académica documentada.','Documented academic cooperation.'],
   convocatorias:['Oportunidades académicas.','Academic opportunities.'],

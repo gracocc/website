@@ -5,6 +5,7 @@ import MemberPortrait from '../../components/MemberPortrait.astro';
 import ResearchAreas from '../../components/ResearchAreas.astro';
 import ResearchProjects from '../../components/ResearchProjects.astro';
 import SustainableDevelopmentGoals from '../../components/SustainableDevelopmentGoals.astro';
+import ConnectionsMap from '../../components/ConnectionsMap.astro';
 import PageHead from '../../components/PageHead.astro';
 import BrandBackdrop from '../../components/BrandBackdrop.astro';
 import ResearchIllustration from '../../components/ResearchIllustration.astro';
@@ -25,7 +26,7 @@ import {eventsEn,membersEn,researchEn,nameEn} from '../../i18n/english.mjs';
 import {url,period,status,dateLabel,limaDay,university,email,address} from '../../utils/site.mjs';
 import {reviewEnabled,mediaEnabled,reviewMedia,reviewHref} from '../../utils/review.mjs';
 export function getStaticPaths(){
- const keys=['','nosotros','miembros','antiguos-integrantes','investigacion','publicaciones','eventos','contacto','colaboraciones','convocatorias','buscar','404',...(reviewEnabled?['revision-recursos']:[])];
+ const keys=['','nosotros','miembros','antiguos-integrantes','investigacion','publicaciones','eventos','contacto','colaboraciones','conexiones','convocatorias','buscar','404',...(reviewEnabled?['revision-recursos']:[])];
  const make=(key,record)=>{
    const route=localizedPath(key+(record?'/'+record.slug:''),'en').replace(/^en\/?|\/$/g,'');
    return {params:{path:route||undefined},props:{key,record}};
@@ -41,6 +42,7 @@ const intro={
  investigacion:'Research areas documented by GRACOCC.',
  publicaciones:'A catalogue of GRACOCC research publications.',
  eventos:'GRACOCC meetings, conferences, courses and colloquia.',
+ conexiones:'Explore the academic locations and connections of GRACOCC members.',
  contacto:'Institutional contact details for GRACOCC.',
  colaboraciones:'Documented academic cooperation in scientific activities.',
  convocatorias:'Academic opportunities at GRACOCC.',
@@ -115,6 +117,7 @@ const heroDate=e=>period(e,'en');
 <section><h2>Coordinator</h2><p>Dr. Carlos Rodriguez Benites</p><a class="icon-link" href={'mailto:'+email}><UiIcon name="mail" />{email}</a></section><div><h2>Location</h2><p>Faculty of Physical and Mathematical Sciences<br />{university}</p><address>{address.replace('Perú','Peru')}</address></div><ContactMap lang="en" />
 <section class="contact-social"><h2>Social media</h2><ul class="channel-list"><li><a class="icon-link" href="https://www.facebook.com/gracocc"><UiIcon name="facebook" /><span><strong>Facebook</strong><br />GRACOCC-UNT</span></a></li><li><a class="icon-link" href="https://www.youtube.com/@GRACOCC_FISICA_UNT"><UiIcon name="youtube" /><span><strong>YouTube</strong><br />GRACOCC Física UNT</span></a></li></ul></section>
 </section>}
+{key==='conexiones' && <ConnectionsMap lang="en" />}
 {key==='colaboraciones' && <CollaborationMeetings en eventLink={link} />}
 {key==='convocatorias' && <section class="wrap band">{active.length ? <div class="grid">{active.map(call=><article class="card"><p class="meta">Open until {dateLabel(call.end,'en')}</p><h2><a href={call.link}>{call.titleEn||call.title}</a></h2>{call.summaryEn&&<p>{call.summaryEn}</p>}</article>)}</div> : <p>There are no open calls at the moment.</p>}</section>}
 {key==='buscar' && <GlobalSearch lang="en" />}

@@ -1,0 +1,157 @@
+---
+import crops from '../content/connection-portraits.json';
+import events from '../content/events.json';
+import { eventsEn, membersEn } from '../i18n/english.mjs';
+import members from '../content/members.json';
+import publications from '../content/publications.json';
+import works from '../content/member-works.json';
+import meetings from '../content/collaborations.json';
+import locations from '../content/connection-locations.json';
+import { localizedPath } from '../i18n/config.mjs';
+import { memberPortrait } from '../utils/member-portrait.mjs';
+import { reviewHref } from '../utils/review.mjs';
+import { url } from '../utils/site.mjs';
+
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const link = (path) => url(localizedPath(path, lang));
+const placeName = (place) => place.city + ', ' + (en && place.countryEn || place.country);
+const meetingLinks = {
+  'carlos-edgardo-rodriguez-benites': meetings,
+  'giovanni-otalora-patino': meetings,
+  'andres-burton-villalobos': meetings.filter(meeting => meeting.slug.startsWith('3rd')),
+};
+const ana = 'ana-belen-de-los-angeles-ordonez-rengifo';
+const eventLinks = (en ? eventsEn : events).map(event => ({ title: event.title, slug: event.slug, href: link('eventos/'+event.slug) }));
+const anaEvents = [...eventLinks, ...meetings.filter(meeting => !eventLinks.some(event => event.slug === meeting.slug)).map(meeting => ({ title: meeting.title, href: meeting.website ?? meeting.source }))];
+const people = (en ? membersEn : members).map(member => {
+  const place = locations.find(site => site.members.includes(member.slug) || (site.match && member.institution === site.match));
+  const portrait = memberPortrait(member.slug);
+  const photo = portrait?.local ? url(portrait.local) : portrait?.archived ? reviewHref(portrait.archived) : undefined;
+  const papers = publications.filter(paper => paper.members?.includes(member.slug));
+  // Crop coordinates use the reference frame of a 112 × 140 portrait.
+  const [x, y, size] = crops[member.slug] ?? [56,48,78];
+  const face = { '--face-width': (112/size*100)+'%', '--face-height': (140/size*100)+'%', '--face-left': (50-x/size*100)+'%', '--face-top': (50-y/size*100)+'%' };
+  return { member, place, photo, papers, face };
+}).sort((a,b) => Number(!!b.photo) - Number(!!a.photo) || a.member.name.localeCompare(b.member.name, lang));
+const groups = locations.map(place => ({ place, people: people.filter(person => person.place?.id === place.id) }));
+const noPlace = people.filter(person => !person.place);
+const first = groups[0].people.find(person => person.member.slug === 'carlos-edgardo-rodriguez-benites') ?? people[0];
+---
+<section class="wrap band connection-map" data-connections data-texture={url('assets/conexiones/tierra.webp')} data-initial={first.member.slug}>
+  <div class="connection-layout">
+    <div class="globe-panel">
+      <div class="globe-instructions">
+        <h2>{en ? 'Academic locations' : 'Sedes académicas'}</h2>
+        <p>{en ? 'Drag the globe or select a city. Pins mark academic affiliations.' : 'Arrastra el globo o elige una ciudad. Los puntos marcan afiliaciones académicas.'}</p>
+      </div>
+      <div class="globe-canvas" data-globe>
+        <canvas width="340" height="340" aria-hidden="true"></canvas>
+        <div class="globe-pins" aria-label={en ? 'Location markers' : 'Marcadores de sedes'}>
+          {groups.map(({place, people: group}) => <button type="button" class="globe-pin" data-pin={place.id} data-lat={place.lat} data-lon={place.lon} data-person={group[0]?.member.slug} aria-label={placeName(place)} title={placeName(place)} hidden></button>)}
+        </div>
+      </div>
+      <div class="globe-toolbar">
+        <button type="button" data-turn="-30" aria-label={en ? 'Rotate west' : 'Girar al oeste'}>←</button>
+        <label><span class="globe-label">{en ? 'Go to a city' : 'Ir a una ciudad'}</span><select data-places>
+          {groups.map(({place, people: group}) => <option value={place.id} data-person={group[0]?.member.slug}>{placeName(place)}</option>)}
+        </select></label>
+        <button type="button" data-turn="30" aria-label={en ? 'Rotate east' : 'Girar al este'}>→</button>
+        <button type="button" data-animation aria-pressed="false" aria-label={en ? 'Pause ocean animation' : 'Pausar animación del océano'}>⏸</button>
+      </div>
+      <small class="globe-credits"><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Blue Marble</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a></small>
+    </div>
+    <div class="connection-information">
+      <div class="connection-location" data-location-label>{first.place && placeName(first.place)}</div>
+      <div class="connection-portraits" aria-label={en ? 'People at this location' : 'Personas en esta sede'}>
+        {people.map(({member, photo, place, face}) => <button type="button" class="connection-person" data-person={member.slug} data-place={place?.id ?? ''} aria-pressed={member === first.member ? 'true' : 'false'} hidden={place?.id !== first.place?.id}>
+          <span class="connection-avatar" aria-hidden="true" style={face}>
+            <span class="connection-face">{photo ? <img src={photo} alt="" loading="lazy" decoding="async" width="80" height="80" /> : member.name.split(' ').slice(0,2).map(word=>word[0]).join('')}</span>
+            <span class="connection-coat"><span class="connection-flask"></span></span><span class="connection-boots"></span>
+          </span>
+          <span>{member.name}</span>
+        </button>)}
+      </div>
+      <label class="connection-directory">{en ? 'Find a person' : 'Buscar integrante'} <select data-directory>
+        <optgroup label={en ? 'Academic location on the globe' : 'Con sede en el globo'}>
+          {people.filter(person => person.place).map(({member}) => <option value={member.slug} selected={member === first.member}>{member.name}</option>)}
+        </optgroup>
+        {noPlace.length > 0 && <optgroup label={en ? 'Academic location unconfirmed' : 'Sede académica por confirmar'}>{noPlace.map(({member}) => <option value={member.slug}>{member.name}</option>)}</optgroup>}
+      </select></label>
+      {people.map(({member, place, papers}) => {
+        const topics = (en ? member.areasEn ?? member.areas : member.areas) ?? [...new Set(papers.map(paper => en ? ({Cosmología:'Cosmology',Gravitación:'Gravitation',Matemáticas:'Mathematics'}[paper.area] ?? paper.area) : paper.area))].join(' · ');
+        const academic = (works[member.slug] ?? []).filter(item => !papers.some(paper => paper.doi && item.url.endsWith(paper.doi)));
+        const linkedMeetings = member.slug === ana ? anaEvents : (meetingLinks[member.slug] ?? []).map(meeting => ({ title: meeting.title, href: meeting.website ?? meeting.source }));
+        const coauthors = people.filter(person => person.member !== member && papers.some(paper => paper.members?.includes(person.member.slug)));
+        return <article class="connection-card" data-profile={member.slug} hidden={member !== first.member}>
+          <header>
+            <h2><a href={link('miembros/'+member.slug)}>{member.name}</a></h2>
+            {place ? <p>{place.institution} · <a href={place.source}>{en ? 'Affiliation source' : 'Fuente de la afiliación'}</a></p> : <p>{en ? 'Academic location unconfirmed' : 'Sede académica por confirmar'}</p>}
+          </header>
+          <div class="connection-topic"><h3>{en ? 'Research topics' : 'Temas de investigación'}</h3><p>{topics || (en ? 'Theoretical physics' : 'Física teórica')}</p></div>
+          {papers.length + academic.length > 0 && <div class="connection-topic"><h3>{en ? 'Publications and academic work' : 'Publicaciones y trabajos académicos'}</h3>
+            <ul>
+              {papers.slice(0,4).map(paper => <li><a href={paper.link ?? paper.source}>{paper.title}</a> <small>{paper.year}</small></li>)}
+              {academic.slice(0, Math.max(0,4-papers.length)).map(item => <li><a href={item.url}>{item.title}</a> <small>{item.year}</small></li>)}
+            </ul>
+          </div>}
+          {(linkedMeetings.length > 0 || coauthors.length > 0) && <div class="connection-topic"><h3>{en ? 'Collaborations' : 'Colaboraciones'}</h3>
+            {coauthors.length > 0 && <p>{en ? 'GRACOCC co-authors' : 'Coautorías en GRACOCC'} · {coauthors.map(({member: coauthor}, i) => <>{i > 0 && ', '}<a href={link('miembros/'+coauthor.slug)}>{coauthor.name}</a></>)}</p>}
+            {linkedMeetings.length > 0 && <ul>{linkedMeetings.map(meeting => <li><a href={meeting.href}>{meeting.title}</a></li>)}</ul>}
+          </div>}
+        </article>;
+      })}
+      <div class="globe-label" aria-live="polite" data-announcement></div>
+    </div>
+  </div>
+</section>
+
+<script>
+import '../scripts/connections-globe';
+</script>
+
+<style>
+.connection-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(1rem,3vw,2.4rem); align-items:start; }
+.globe-panel { background:#101d38; color:#f4f7ff; padding:clamp(.85rem,2vw,1.5rem); border-radius:1rem; }
+.globe-instructions h2 { font-size:clamp(1.25rem,2.3vw,1.7rem); }
+.globe-instructions p { font-size:.85rem; }
+.globe-canvas { position:relative; width:min(100%,31rem); aspect-ratio:1; margin:.8rem auto; touch-action:none; cursor:grab; }
+.globe-canvas:active { cursor:grabbing; }
+.globe-canvas canvas { position:absolute; inset:0; width:100%; height:100%; }
+.globe-pin { position:absolute; transform:translate(-50%,-50%); width:1.05rem; aspect-ratio:1; padding:0; border:2px solid #fff; border-radius:50%; background:#f2ba57; box-shadow:0 0 0 3px #0d224d; cursor:pointer; }
+.globe-pin[data-active] { background:#e0f8ff; box-shadow:0 0 0 4px #3177dd; z-index:2; }
+.globe-pin:hover,.globe-pin:focus-visible { z-index:3; }
+.globe-toolbar { display:flex; justify-content:center; align-items:center; gap:.4rem; flex-wrap:wrap; }
+.globe-toolbar button,.globe-toolbar select,.connection-directory select { min-height:2.35rem; color:#142653; background:#f6f8fe; border:1px solid #c7d3e7; border-radius:.4rem; padding:.2rem .55rem; }
+.globe-toolbar button { min-width:2.35rem; cursor:pointer; }
+.globe-toolbar button[aria-pressed=true] { background:#d5e7ff; }
+.globe-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.globe-credits { display:block; text-align:center; margin-top:.6rem; color:#d2e1ff; }
+.connection-information { min-width:0; }
+.connection-location { font-weight:700; color:#1b3c81; }
+.connection-portraits { display:flex; gap:.5rem; overflow:auto; padding:.45rem .25rem .7rem; }
+.connection-person { flex:0 0 7.4rem; display:grid; align-content:start; justify-items:center; gap:.3rem; min-height:8.5rem; padding:.5rem; border:1px solid #c8d5e7; border-radius:.6rem; text-align:center; font:inherit; font-size:.72rem; line-height:1.3; color:#172b53; background:#f4f7fc; cursor:pointer; }
+.connection-person[aria-pressed=true] { border-color:#254b94; background:#e2edff; box-shadow:0 2px 8px #172b5328; }
+.connection-avatar { display:grid; justify-items:center; position:relative; width:4.65rem; height:6rem; color:#192e51; }
+.connection-face { position:relative; z-index:2; display:grid; place-items:center; width:3.2rem; height:3.2rem; overflow:hidden; background:#d9e6fb; border:2px solid #fff; border-radius:47% 47% 49% 49%; box-shadow:0 1px 3px #12284f64; font-weight:700; }
+.connection-face img { position:absolute; left:var(--face-left); top:var(--face-top); width:var(--face-width); height:var(--face-height); max-width:none; object-fit:fill; }
+.connection-coat { position:absolute; z-index:1; top:2.85rem; width:3.85rem; height:2.45rem; border-radius:44% 44% 19% 19%; background:#fdfefe; border:1px solid #a1b6d3; box-shadow:inset .32rem -.14rem #d9e6f7; }
+.connection-coat::before { content:''; position:absolute; inset:0 20% 13%; background:#204582; clip-path:polygon(0 0,100% 0,62% 70%,53% 100%,47% 100%,38% 70%); }
+.connection-coat::after { content:''; position:absolute; left:18%; bottom:18%; width:.64rem; height:.4rem; border:1px solid #acc2db; border-radius:0 0 .2rem .2rem; background:#edf5ff; }
+.connection-flask { position:absolute; right:-.2rem; top:.65rem; width:.94rem; height:1.15rem; background:#26ada9; border:2px solid #e1f9ff; border-radius:42% 42% 30% 30%; clip-path:polygon(38% 0,62% 0,62% 31%,100% 79%,88% 100%,12% 100%,0 79%,38% 31%); transform:rotate(14deg); }
+.connection-boots { position:absolute; width:2.6rem; height:1rem; bottom:0; border-inline:.9rem solid #243a65; border-radius:.3rem .3rem .45rem .45rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .connection-avatar { transition:transform .38s cubic-bezier(.2,.65,.3,1); }
+  .connection-person:is(:hover,:focus-visible) .connection-avatar { transform:translateY(-.18rem) rotate(-4deg); }
+}
+.connection-directory { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; font-size:.85rem; margin:.3rem 0 .75rem; }
+.connection-directory select { max-width:100%; }
+.connection-card { padding:1rem; border:1px solid #c8d5e7; border-radius:.75rem; background:#f7f9fe; }
+.connection-card h2 { font-size:clamp(1.25rem,2vw,1.65rem); }
+.connection-card header p { font-size:.8rem; margin-bottom:.65rem; }
+.connection-topic { border-inline-start:3px solid #315fba; border-radius:.3rem; background:#eaf1fd; padding:.55rem .65rem; margin-top:.65rem; font-size:.83rem; }
+.connection-topic h3 { font-size:.95rem; margin-bottom:.35rem; }
+.connection-topic ul { margin:.3rem 0 0; }
+.connection-topic li + li { margin-top:.25rem; }
+@media(max-width:800px) { .connection-layout { grid-template-columns:1fr; } }
+</style>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ConnectionsMap from '../components/ConnectionsMap.astro';
+const title = 'Mapa de conexiones';
+const description = 'Explora las sedes y los vínculos académicos de los integrantes de GRACOCC.';
+---
+<Base {title} {description} section="conexiones/">
+  <PageHead {title} intro={description} />
+  <ConnectionsMap />
+</Base>

@@ -8,6 +8,7 @@ const sections={
   'investigacion':['Investigación','Research','research'],
   'publicaciones':['Publicaciones','Publications','publications'],
   'eventos':['Eventos','Events','events'],
+  'conexiones':['Conexiones','Connections','connections'],
   'contacto':['Contacto','Contact','contact'],
   'colaboraciones':['Colaboraciones','Collaborations','collaborations'],
   'convocatorias':['Convocatorias','Opportunities','opportunities'],
@@ -16,7 +17,7 @@ const sections={
   '404':['Página no encontrada','Page not found','404'],
 };
 export const labels=(section,lang)=>sections[section]?.[lang==='en'?1:0]||section;
-export const navigation=['','nosotros','miembros','investigacion','publicaciones','eventos','contacto'];
+export const navigation=['','nosotros','miembros','investigacion','publicaciones','eventos','conexiones','contacto'];
 export function localizedPath(path,lang){
   const [section='',...rest]=path.replace(/^\/|\/$/g,'').split('/');
   const translated=lang==='en'?sections[section]?.[2]??section:section;

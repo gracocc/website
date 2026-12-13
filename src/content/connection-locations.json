@@ -1,0 +1,10 @@
+[
+  {"id":"trujillo","city":"Trujillo","country":"Perú","countryEn":"Peru","lat":-8.11,"lon":-79.04,"institution":"Universidad Nacional de Trujillo","source":"https://insin.unitru.edu.pe/?p=4745","match":"Universidad Nacional de Trujillo","members":[]},
+  {"id":"lima","city":"Lima","country":"Perú","countryEn":"Peru","lat":-12.07,"lon":-77.08,"institution":"Pontificia Universidad Católica del Perú","source":"https://www.pucp.edu.pe/profesor/martin-arteaga-tupia","members":["martin-dionisio-arteaga-tupia"]},
+  {"id":"arica","city":"Arica","country":"Chile","lat":-18.48,"lon":-70.31,"institution":"Universidad de Tarapacá","source":"https://www.uta.cl/index.php/2025/10/29/estudiantes-de-postgrado-participaron-de-encuentro-en-cosmologia-y-gravitacion-organizado-en-lima/","members":["giovanni-otalora-patino","andres-burton-villalobos"]},
+  {"id":"coquimbo","city":"Coquimbo","country":"Chile","lat":-29.97,"lon":-71.35,"institution":"Universidad Católica del Norte","source":"https://arxiv.org/html/2511.14089","members":["carlos-kristofer-mairon-rios-morales"]},
+  {"id":"valparaiso","city":"Valparaíso","country":"Chile","lat":-33.03,"lon":-71.64,"institution":"Universidad de Playa Ancha","source":"https://upla.cl/facultad/cienciasnaturalesyexactas/academicas-y-academicos/","members":["manuel-alberto-gonzalez-espinoza"]},
+  {"id":"concepcion","city":"Concepción","country":"Chile","lat":-36.82,"lon":-73.01,"institution":"Universidad del Bío-Bío","source":"https://investigadores.anid.cl/es/public_search/researcher?id=3187","members":["mauricio-cataldo-monsalves"]},
+  {"id":"belo-horizonte","city":"Belo Horizonte","country":"Brasil","countryEn":"Brazil","lat":-19.87,"lon":-43.97,"institution":"Universidade Federal de Minas Gerais","source":"https://lilith.fisica.ufmg.br/posgrad/Teses_Doutorado/decada2020/andre-souza/","members":["andre-tanus-cesario-de-souza"]},
+  {"id":"rio","city":"Rio de Janeiro","country":"Brasil","countryEn":"Brazil","lat":-22.95,"lon":-43.17,"institution":"Centro Brasileiro de Pesquisas Físicas","source":"https://arxiv.org/html/2609.21891","members":["juan-manuel-zarate-pretel"]}
+]
