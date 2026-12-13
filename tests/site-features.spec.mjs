@@ -18,8 +18,16 @@ test('profiles and catalogue export complete BibTeX and RIS citations',async ({p
   await expect(page.locator('.publication-profiles').first().getByRole('link',{name:'Carlos Edgardo Rodriguez Benites'})).toBeVisible();
 });
 
+async function revealHomeHeader(page) {
+  const header = page.locator('.site-head-home');
+  const bounds = await header.boundingBox();
+  await page.mouse.move(bounds.x + 8, bounds.y + 4);
+  await expect(header).toHaveCSS('opacity', '1');
+}
+
 test('the header searches in place in Spanish and English',async ({page})=>{
   await page.goto('./');
+  await revealHomeHeader(page);
   const search=page.locator('.quick-search');
   await search.locator('summary').click();
   const input=search.getByRole('searchbox');
@@ -30,6 +38,7 @@ test('the header searches in place in Spanish and English',async ({page})=>{
   await expect(search).not.toHaveAttribute('open','');
   await page.locator('.header-tools').getByRole('link',{name:'English',exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');
+  await revealHomeHeader(page);
   await search.locator('summary').click();
   await input.fill('Quantum Information');
   await expect(search.getByRole('link',{name:'Introduction to Quantum Information',exact:true})).toBeVisible();
@@ -52,6 +61,7 @@ test('the light palette stays active and the English switch keeps the current pr
   await expect(page).toHaveURL(/\/miembros\/fredy-medina-gamboa\/$/);
   await expect(page.locator('html')).toHaveCSS('color-scheme','light only');
   await page.goto('en/');
+  await revealHomeHeader(page);
   await expect(page.locator('.header-tools').getByRole('link',{name:'Español',exact:true})).toBeVisible();
   await page.locator('.header-tools').getByRole('link',{name:'Español',exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','es');
