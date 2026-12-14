@@ -65,9 +65,9 @@
 }
 .hero-black-hole {
   position: absolute;
-  top: 35%;
-  right: 6%;
-  width: clamp(6rem, 18vw, 16rem);
+  top: 51%;
+  right: 4%;
+  width: clamp(8rem, 26vw, 23rem);
   height: auto;
   opacity: .63;
   filter: brightness(.76);
@@ -94,10 +94,7 @@
   inset: 0 auto auto 0;
   width: clamp(2rem, 4vw, 3.6rem);
   height: auto;
-  offset-path: ellipse(43% 33% at 50% 50%);
-  offset-rotate: auto;
-  offset-distance: 0%;
-  animation: hero-spaceflight 28s linear infinite;
+  transform: translate(4rem, 8rem) rotate(12deg);
 }
 .hero-animation-control {
   position: absolute;
@@ -122,14 +119,13 @@
   50% { transform: rotate(-4deg) scale(1.035); filter: brightness(.83); }
 }
 @media (max-width: 650px) {
-  .hero-black-hole { right: 2%; top: 30%; opacity: .48; }
+  .hero-black-hole { right: 1%; top: 54%; opacity: .48; }
 }
 @keyframes hero-disk-flow {
   0%, 100% { opacity: .42; }
   58%, 92% { opacity: .12; }
   to { offset-distance: 100%; }
 }
-@keyframes hero-spaceflight { to { offset-distance: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-black-hole, .hero-accretion-knot, .hero-spacecraft { animation: none; }
   .hero-accretion-knot { display: none; }

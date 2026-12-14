@@ -21,6 +21,7 @@ const source = mediaEnabled ? reviewHref(reviewMedia.backdrop) : undefined;
 </button>}
 
 <script>
+import { animateSpaceflight } from '../scripts/spaceflight';
 const nebula = document.querySelector<HTMLElement>('.hero-nebula');
 const cover = nebula?.closest<HTMLElement>('.front-cover');
 const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -39,6 +40,7 @@ if (cover && control) {
 }
 
 if (cover) {
+  animateSpaceflight(cover, reducedMotion);
   const reset = () => {
     cover.style.removeProperty('--nebula-x');
     cover.style.removeProperty('--nebula-y');
