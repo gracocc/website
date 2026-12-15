@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import BrandBackdrop from '../components/BrandBackdrop.astro';
-import ResearchIllustration from '../components/ResearchIllustration.astro';
-import LocalImage from '../components/LocalImage.astro';
+import CinematicHero from '../components/CinematicHero.astro';
+import InquiryAtlas from '../components/InquiryAtlas.astro';
+import ResearchProjects from '../components/ResearchProjects.astro';
 import ReviewImage from '../components/ReviewImage.astro';
 import {mediaEnabled,reviewMedia} from '../utils/review.mjs';
 import {name, university, url, period, status} from '../utils/site.mjs';
@@ -15,37 +15,14 @@ const featured = publications.filter(item=>item.featured).slice(0,2);
 ---
 <Base title="Inicio" section="" schema={{'@type':'Organization',name,alternateName:'GRACOCC', parentOrganization:{'@type':'CollegeOrUniversity',name:university}}}>
 <div class="front">
-<section class:list={['front-cover',{'has-brand-backdrop':mediaEnabled}]}>
-  <BrandBackdrop parallax />
-  <div class="wrap front-hero">
-  <div class="front-copy">
-    <p class="kicker"><span></span> Física teórica · Universidad Nacional de Trujillo</p>
-    {mediaEnabled ? <h1 class="hero-brand"><LocalImage src="logotipo.png" width={1280} height={815} alt={name+' (GRACOCC)'} priority /></h1> : <>
-      <h1>GRACOCC</h1>
-      <p class="front-subtitle">Gravitación, Cosmología,<br class="desktop-break" /> Campos y Cuerdas.</p>
-    </>}
-    <p class="front-deck">Estudiamos la gravedad, el espacio-tiempo y la evolución del universo desde Trujillo, Perú.</p>
-    <div class="actions">
-      <a class="button" href={url('investigacion/')}>Explorar la investigación <span aria-hidden="true">↗</span></a>
-      <a class="text-link" href={url('miembros/')}>Conoce al equipo <span aria-hidden="true">↗</span></a>
-    </div>
-  </div>
-  </div>
-</section>
+<CinematicHero />
+<InquiryAtlas items={research} />
+<div class="observatory-editorial">
 <div class="front-index"><nav class="wrap" aria-label="En esta página">
   <a href="#lineas">Líneas de investigación <span aria-hidden="true">↓</span></a>
   <a href="#agenda">Agenda académica <span aria-hidden="true">↓</span></a>
   <a href="#equipo">El grupo <span aria-hidden="true">↓</span></a>
 </nav></div>
-<section class="wrap editorial-band" id="lineas">
-  <div class="editorial-heading"><div><p class="kicker"><span></span> Investigación</p><h2>Tres líneas de trabajo</h2></div><a class="text-link" href={url('investigacion/')}>Ver líneas completas <span aria-hidden="true">↗</span></a></div>
-  <div class="research-spread">
-    {research.map(item => <a class:list={['research-panel',item.slug]} href={url('investigacion/#'+item.slug)}>
-      <ResearchIllustration kind={item.slug} />
-      <div><h3>{item.title}</h3><p>{item.intro}</p></div><span class="panel-arrow" aria-hidden="true">↗</span>
-    </a>)}
-  </div>
-</section>
 <section class="agenda-band" id="agenda"><div class="wrap editorial-band agenda-layout">
   <div><p class="kicker"><span></span> Eventos</p><h2>Agenda académica</h2><a class="text-link" href={url('eventos/')}>Todos los eventos <span aria-hidden="true">↗</span></a></div>
   <div class="editorial-list">
@@ -66,5 +43,7 @@ const featured = publications.filter(item=>item.featured).slice(0,2);
     {featured.map(item=><article><p class="kicker">{item.journal} · {item.year}</p><h3><a href={item.link || url('publicaciones/')}>{item.title}</a></h3></article>)}
   </div>
 </div></section>
+<ResearchProjects />
+</div>
 </div>
 </Base>

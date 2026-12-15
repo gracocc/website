@@ -11,8 +11,8 @@ const stops = [
 ];
 ---
 <section class="contact-map">
+  <h2>{en ? 'Campus map' : 'Croquis de la Ciudad Universitaria'}</h2>
   <div>
-    <h2>{en ? 'Campus map' : 'Croquis de la Ciudad Universitaria'}</h2>
     <ol>{stops.map(stop => <li>
       <strong>{stop.name}</strong>
       <div class="map-links">
@@ -27,8 +27,9 @@ const stops = [
   </figure>
 </section>
 <style>
-.contact-map { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: center; gap: 1.5rem; }
-.contact-map ol { display: grid; gap: 1em; }
+.contact-map { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; gap: .8rem 1.5rem; }
+.contact-map h2 { grid-column: 1 / -1; margin: 0; }
+.contact-map ol { display: grid; gap: 1em; margin-block-start: 0; }
 .contact-map li::marker { font-weight: 700; color: #23478c; }
 .contact-map li:nth-child(2)::marker { color: #9c5905; }
 .map-links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }

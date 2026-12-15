@@ -19,9 +19,12 @@ const byName = (a,b) => collator.compare(surname(a),surname(b)) || collator.comp
 const link=path=>url(localizedPath(path,lang));
 ---
 <div class="wrap band flow">
+  <a class="text-link" href="#conexiones-academicas">{en ? 'Jump to academic connections' : 'Ir a Conexiones académicas'} <span aria-hidden="true">↓</span></a>
   {groups.map((group,index)=><section class="member-category" id={'categoria-'+(index+1)}>
-    <h2>{group}</h2>
-    <div class="grid member-grid">
+    <div class="member-carousel-heading">
+      <h2>{group}</h2>
+    </div>
+    <div class="grid member-grid member-carousel" id={'miembros-fila-'+index} aria-label={group} tabindex="0">
       {members.filter(member=>member.category===group).sort((a,b)=>portraitFirst(a,b)||byName(a,b)).map(member=><article class="card member-card">
         <MemberPortrait {member} {lang} />
         <h3 class="member-card-name"><a href={link('miembros/'+member.slug)}>{member.name}</a></h3>
@@ -37,10 +40,155 @@ const link=path=>url(localizedPath(path,lang));
       </article>)}
     </div>
   </section>)}
-  <section class="card">
+  <section class="card" id="conexiones-academicas">
     <h2>{en ? 'Academic connections' : 'Conexiones académicas'}</h2>
     <p>{en ? 'Explore our members’ academic locations and collaborations on the interactive globe.' : 'Explora las sedes y colaboraciones de los integrantes en el globo interactivo.'}</p>
     <a class="text-link" href={link('conexiones')}>{en ? 'Open the connections map' : 'Explorar el mapa de conexiones'} <span aria-hidden="true">↗</span></a>
   </section>
   <a class="text-link" href={link('antiguos-integrantes')}>{en?'Former members':'Antiguos integrantes'} <span aria-hidden="true">↗</span></a>
 </div>
+
+<script>
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const section of document.querySelectorAll<HTMLElement>('.member-category')) {
+  const row = section.querySelector<HTMLElement>('.member-carousel');
+  if (!row) continue;
+  const cards = [...row.querySelectorAll<HTMLElement>('.member-card')];
+  let active = 0;
+  let updateFrame = 0;
+  let travelFrame = 0;
+  let targetIndex: number | undefined;
+  let drag: { id: number; start: number; scroll: number; moved: boolean } | undefined;
+  let suppressClick = false;
+  function sync() {
+    updateFrame = 0;
+    const middle = row!.scrollLeft + row!.clientWidth / 2;
+    const spacing = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+    let closest = Infinity;
+    cards.forEach((card, index) => {
+      const distance = (card.offsetLeft + card.offsetWidth / 2 - middle) / spacing;
+      const depth = Math.min(2, Math.abs(distance));
+      card.style.setProperty('--distance', String(Math.max(-2, Math.min(2, distance))));
+      card.style.setProperty('--depth', String(depth));
+      if (depth < closest) { closest = depth; active = index; }
+    });
+    cards.forEach((card, index) => card.toggleAttribute('data-active-slide', index === active));
+  }
+  function cancelTravel(restoreSnap = false) {
+    cancelAnimationFrame(travelFrame);
+    travelFrame = 0;
+    targetIndex = undefined;
+    if (restoreSnap) row!.classList.remove('is-centering');
+  }
+  function center(index: number) {
+    const card = cards[index];
+    if (!row || !card) return;
+    cancelTravel();
+    const destination = Math.max(0, Math.min(row.scrollWidth - row.clientWidth,
+      card.offsetLeft + card.offsetWidth / 2 - row.clientWidth / 2));
+    const start = row.scrollLeft;
+    row.classList.add('is-centering');
+    if (reducedMotion.matches || Math.abs(destination - start) < 1) {
+      row.scrollLeft = destination;
+      sync();
+      return;
+    }
+    targetIndex = index;
+    const time = performance.now();
+    const duration = Math.min(550, 290 + Math.abs(destination - start) * .35);
+    const animate = (now: number) => {
+      const t = Math.min(1, (now - time) / duration);
+      const eased = t*t*(3-2*t);
+      row.scrollLeft = start + (destination-start)*eased;
+      sync();
+      if (t < 1) travelFrame = requestAnimationFrame(animate);
+      else cancelTravel();
+    };
+    travelFrame = requestAnimationFrame(animate);
+  }
+  function step(direction: number) { center((targetIndex ?? active) + direction); }
+  row.addEventListener('click', event => {
+    if (suppressClick) { event.preventDefault(); suppressClick = false; return; }
+    const card = event.target instanceof Element ? event.target.closest<HTMLElement>('.member-card') : null;
+    if (!card || card.hasAttribute('data-active-slide') || event.detail === 0) return;
+    event.preventDefault();
+    center(cards.indexOf(card));
+  });
+  row.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    cancelTravel(event.pointerType === 'touch');
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = { id: event.pointerId, start: event.clientX, scroll: row.scrollLeft, moved: false };
+  });
+  row.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const delta = event.clientX - drag.start;
+    if (!drag.moved && Math.abs(delta) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      row.setPointerCapture(event.pointerId);
+      row.classList.add('is-dragging');
+    }
+    row.scrollLeft = drag.scroll - delta;
+  });
+  row.addEventListener('pointerleave', () => { if (!drag?.moved) drag = undefined; });
+  const release = (event: PointerEvent) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    suppressClick = drag.moved;
+    if (drag.moved) {
+      sync();
+      center(active);
+      row.classList.remove('is-dragging');
+    }
+    drag = undefined;
+  };
+  row.addEventListener('pointerup', release);
+  row.addEventListener('pointercancel', release);
+  row.addEventListener('dragstart', event => event.preventDefault());
+  row.addEventListener('wheel', () => cancelTravel(true), { passive:true });
+
+  row.addEventListener('keydown', event => {
+    if (event.target !== row || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  row.addEventListener('scroll', () => { if (!updateFrame) updateFrame = requestAnimationFrame(sync); }, { passive: true });
+  new ResizeObserver(sync).observe(row);
+  sync();
+}
+</script>
+<style>
+.member-carousel-heading { display:flex; align-items:center; justify-content:space-between; gap:.7rem; margin-bottom:.65rem; }
+.member-carousel-heading h2 { margin:0; }
+.member-category { container-type:inline-size; }
+.member-grid.member-carousel {
+  --slide: min(72cqw, 23rem);
+  position:relative;
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:var(--slide);
+  gap:.4rem;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  padding: .85rem calc((100cqw - var(--slide)) / 2) 1.1rem;
+}
+.member-carousel::-webkit-scrollbar { display:none; }
+.member-carousel:is(.is-dragging,.is-centering) { scroll-snap-type:none; }
+.member-carousel.is-dragging { cursor:grabbing; user-select:none; }
+.member-carousel > article {
+  position:relative;
+  scroll-snap-align:center;
+  min-width:0;
+  transform:perspective(950px) translateX(calc(var(--distance, 0) * -12%))
+    rotateY(calc(var(--distance, 0) * -15deg)) scale(calc(1 - var(--depth, 0) * .12));
+
+}
+
+.member-carousel .member-card-links { grid-template-rows:repeat(2,minmax(2.35rem,auto)); }
+.member-grid.member-carousel .member-card { grid-template-rows:auto 4.8rem 7.5rem minmax(4.9rem,auto); }
+.member-carousel .member-card-links .icon-link { display:flex; align-items:center; min-height:2.35rem; }
+@media(prefers-reduced-motion:reduce) {
+  .member-carousel > article { transform:none; }
+}
+</style>

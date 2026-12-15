@@ -1,0 +1,41 @@
+---
+import { localizedPath } from '../i18n/config.mjs';
+import { name, url } from '../utils/site.mjs';
+const {lang='es'}=Astro.props;
+const en=lang==='en';
+const path=(section:string)=>url(localizedPath(section,lang));
+const image=(asset:string)=>url('assets/observatory/'+asset);
+---
+<div class="observatory-stage" data-cinematic-stage>
+  <section class="observatory-cover cinematic-cover" data-observatory data-material={image('acrecion.webp')}>
+    <div class="observatory-sky" aria-hidden="true">
+      <picture class="observatory-mist">
+        <source media="(max-width: 700px)" srcset={url('assets/brand/cielo-800.webp')} />
+        <img src={url('assets/brand/cielo-1600.webp')} alt="" width="1600" height="900" fetchpriority="high" />
+      </picture>
+      <canvas class="observatory-stars"></canvas>
+    </div>
+    <picture class="observatory-poster" aria-hidden="true">
+      <source media="(max-width: 700px)" srcset={image('singularidad-movil.webp')} />
+      <img src={image('singularidad-desktop.webp')} alt="" width="760" height="475" fetchpriority="high" />
+    </picture>
+    <canvas class="observatory-canvas cinematic-depth" width="560" height="360" aria-hidden="true"></canvas>
+    <div class="wrap observatory-copy">
+      <p class="observatory-institution">{en ? 'Theoretical physics' : 'Física teórica'} · Universidad Nacional de Trujillo</p>
+      <h1 aria-label={name + ' (GRACOCC)'}>GRACOCC</h1>
+      <p class="observatory-deck">{en ? 'We study gravity, spacetime and the evolution of the universe from Trujillo, Peru.' : 'Estudiamos la gravedad, el espacio-tiempo y la evolución del universo desde Trujillo, Perú.'}</p>
+      <div class="observatory-actions">
+        <a href={path('investigacion')}>{en ? 'Explore our research' : 'Explorar la investigación'} <span aria-hidden="true">↗</span></a>
+        <a href={path('miembros')}>{en ? 'Meet the team' : 'Conoce al equipo'} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="wrap observatory-caption">
+      <a href={en?'#research-areas':'#lineas'}>{en?'Explore':'Explorar'} <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+</div>
+<script>
+import '../scripts/cinematic-singularity';
+import '../scripts/observatory-light';
+import '../scripts/observatory-sky';
+</script>

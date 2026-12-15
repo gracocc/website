@@ -13,8 +13,11 @@ test('las imágenes coinciden con sus hashes y el PDF se limita a la revisión',
   if(!review){
     const imagesEnabled=process.env.GRACOCC_PUBLIC_IMAGES!=='0';
     if(imagesEnabled){
-      await expect(page.locator('.hero-brand img')).toHaveAttribute('src', /\/logotipo\.png$/);
+      await expect(page.locator('.observatory-poster img')).toHaveAttribute('src', /\/assets\/observatory\/horizonte-1600\.webp$/);
       expect((await request.get('logotipo.png')).ok()).toBe(true);
+      for(const asset of ['horizonte-800.webp','horizonte-1600.webp','acrecion.webp']){
+        expect((await request.get('assets/observatory/'+asset)).ok(),asset).toBe(true);
+      }
       await Promise.all(media.images.map(async ({file})=>{
         const response=await request.get('assets/revision/'+file);
         expect(response.status(),file).toBe(200);

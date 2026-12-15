@@ -1,22 +1,113 @@
 ---
-import ReviewImage from './ReviewImage.astro';
-import LocalImage from './LocalImage.astro';
-import {reviewMedia} from '../utils/review.mjs';
 const {items,lang='es'}=Astro.props;
 const en=lang==='en';
 const sections=en?['Projects','Working groups','Topics','Collaborations']:['Proyectos','Grupos de trabajo','Temas','Colaboraciones'];
 ---
-<section class="wrap band research-card-grid">
-  {items.map(item=><article class="card" id={item.slug}>
-    <h2>{item.title}</h2>
-    {item.slug==='matematicas'
-      ? <figure class="review-research"><LocalImage src="assets/research/matematicas.webp" width={1200} height={675} alt={en?'Mathematical formulas on a blue background':'Fórmulas matemáticas sobre un fondo azul'} /></figure>
-      : <ReviewImage file={reviewMedia.research[item.slug]} variant="review-research" altOverride={en?item.title+' illustration':undefined} />}
-    <div class="prose">
-      {item.paragraphs.map(paragraph=><p>{paragraph}</p>)}
-      {[item.projects,item.workingGroups,item.topics,item.collaborations].map((entries,index)=>entries?.length>0 && <section>
-        <h3>{sections[index]}</h3><ul>{entries.map(entry=><li><a href={entry.source}>{entry.title}</a><p>{entry.description}</p></li>)}</ul>
-      </section>)}
-    </div>
-  </article>)}
-</section>
+<div class="research-journey" data-research-journey>
+  <div class="research-world" aria-hidden="true">
+    <canvas class="research-atlas" width="800" height="500"></canvas>
+    <canvas class="research-singularity" width="560" height="360"></canvas>
+    <div class="research-equations"><span>e<sup>iπ</sup> + 1 = 0</span><span>x(t) = A sin(3t)</span><span>z(t) = B sin(2t)</span></div>
+  </div>
+  <div class="research-stories">
+    {items.map(item=><article class="research-chapter" id={item.slug} data-research-chapter={item.slug}>
+      <div class="wrap research-chapter-inner">
+        <div class="research-chapter-copy">
+          <h2>{item.title}</h2>
+          <div class="prose">
+            {item.paragraphs.map(paragraph=><p>{paragraph}</p>)}
+            {[item.projects,item.workingGroups,item.topics,item.collaborations].map((entries,index)=>entries?.length>0 && <section>
+              <h3>{sections[index]}</h3><ul>{entries.map(entry=><li><a href={entry.source}>{entry.title}</a><p>{entry.description}</p></li>)}</ul>
+            </section>)}
+          </div>
+        </div>
+      </div>
+    </article>)}
+  </div>
+</div>
+<script>
+import '../scripts/research-journey';
+</script>
+<style>
+.research-journey {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  color:#f1f6ff;
+  background:#09182f;
+  --research-color:#08162e;
+}
+.research-world,.research-stories { grid-area:1/1; }
+.research-world {
+  position:sticky;
+  top:0;
+  align-self:start;
+  height:100svh;
+  overflow:hidden;
+  background:var(--research-color);
+  pointer-events:none;
+}
+.research-world::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#08152ddd 0%,#08152d92 38%,transparent 75%);
+  pointer-events:none;
+}
+.research-atlas { position:absolute; width:100%; height:100%; inset:0; }
+.research-singularity { display:none; position:absolute; inset:0; width:100%; height:100%; }
+.research-world.has-live-singularity .research-singularity { display:block; opacity:var(--gravity-alpha,1); }
+.research-stories { position:relative; }
+.research-chapter { scroll-margin-top:1rem; }
+.research-chapter-inner { display:grid; align-items:center; min-height:98svh; padding-block:clamp(5rem,14vh,11rem); }
+.research-chapter-copy { max-width:40rem; color:#f4f7ff; }
+.research-chapter-copy h2 { font-size:clamp(2.8rem,7.5vw,6.4rem); letter-spacing:-.07em; overflow-wrap:break-word; }
+.research-chapter-copy .prose { color:inherit; font-size:clamp(.94rem,1.25vw,1.12rem); text-shadow:0 1px 4px #07162c; }
+.research-chapter-copy :is(h2,h3,a) { color:inherit; }
+.research-chapter-copy a:focus-visible { outline-color:white; }
+.research-equations {
+  position:absolute;
+  inset:7% 6% 10% 50%;
+  display:grid;
+  place-content:center;
+  gap:clamp(.5rem,2vw,1.5rem);
+  color:#cfdeff;
+  font:500 clamp(1.2rem,4vw,4.2rem) Georgia,serif;
+  transform:translate3d(var(--formula-pointer-x,0px),var(--formula-pointer-y,0px),0);
+}
+.research-equations span {
+  grid-area:1/1;
+  justify-self:center;
+  white-space:nowrap;
+  opacity:var(--formula-alpha,0);
+  transform:translate3d(var(--formula-x,0px),var(--formula-y,0px),0) scale(var(--formula-scale,1));
+  text-shadow:0 2px 12px #07142d;
+}
+.research-equations span:nth-child(2) { color:#e3f0ff; }
+.research-equations span:nth-child(3) { color:#b8d6ff; }
+
+.research-journey::after {
+  content:"";
+  grid-area:2/1;
+  height:clamp(10rem,32vh,21rem);
+  background:linear-gradient(180deg,#152b55,#253d67 25%,#667fa9 54%,#bacce8 79%,var(--bg));
+  pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .research-chapter-copy h2 { animation:research-title linear both; animation-timeline:view(); animation-range:entry 0% cover 24%; }
+    @keyframes research-title { from { clip-path:inset(0 100% -.14em 0); } to { clip-path:inset(0 -.18em -.14em 0); } }
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .research-world { position:absolute; inset:0; height:100%; }
+}
+@media(max-width:750px) {
+  .research-chapter-inner { min-height:92svh; align-content:end; padding-block:clamp(10rem,35vh,18rem) 3.5rem; }
+  .research-chapter-copy { margin-inline-start:1.2rem; }
+  .research-chapter-copy h2 { font-size:clamp(2.15rem, 10.4vw, 4.3rem); }
+  .research-world::after { background:linear-gradient(180deg,transparent,#08172d8c 39%,#08172df5 82%); }
+
+  .research-equations { inset:4% 10% 37%; }
+}
+</style>

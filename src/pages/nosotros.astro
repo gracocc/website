@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import UiIcon from '../components/UiIcon.astro';
-import ReviewImage from '../components/ReviewImage.astro';
-import {reviewMedia,reviewEnabled,reviewHref} from '../utils/review.mjs';
+import AboutGallery from '../components/AboutGallery.astro';
 import {url} from '../utils/site.mjs';
 
 ---
@@ -11,8 +10,5 @@ import {url} from '../utils/site.mjs';
 <PageHead title="Nosotros" intro="Un grupo consolidado de investigación en física teórica en la Universidad Nacional de Trujillo." />
 <section class="wrap band about-group"><h2>El grupo</h2>
 <p class="about-group-copy">GRACOCC está adscrito al Departamento Académico de Física de la Facultad de Ciencias Físicas y Matemáticas de la Universidad Nacional de Trujillo. El equipo venía colaborando en física teórica antes de su reconocimiento en 2023. El <a href="https://insin.unitru.edu.pe/?p=4745">Instituto de Investigación de la UNT</a> documenta proyectos Fondecyt y PIC, encuentros internacionales y formación en los programas de licenciatura y maestría en Ciencias Físicas. El ambiente adscrito al grupo es el Laboratorio de Astronomía de la Universidad Nacional de Trujillo. El grupo cuenta actualmente con la <a href={url('documentos/resolucion-115-2026-vin-unt.pdf')}>Resolución Vicerrectoral de Investigación N.º 115-2026-VIN/UNT</a>.</p>
-<div class="about-group-photos">
-  <ReviewImage file={reviewMedia.about[0]} variant="review-photo" />
-  <div class="about-group-side">{reviewMedia.about.slice(1).map(file=><ReviewImage {file} variant="review-photo" />)}</div>
-</div>
+<AboutGallery />
 </section><section class="purpose-band"><div class="wrap band"><h2>Misión y visión</h2><div class="purpose-grid"><article class="purpose-card"><UiIcon name="mission" size={38} /><h3>Misión</h3><p>Formar investigadores con valores humanistas y una perspectiva científica y tecnológica. El grupo busca preparar líderes que contribuyan al desarrollo sostenible y a la sociedad. Entre sus objetivos institucionales figuran impulsar la investigación y la formación, difundir sus temas de trabajo en cursos y congresos, y establecer vínculos académicos con otros grupos.</p></article><article class="purpose-card"><UiIcon name="vision" size={38} /><h3>Visión</h3><p>La visión publicada fijó 2025 como horizonte para que GRACOCC se consolidara como referente en sus áreas de investigación mediante la excelencia, la innovación y la contribución al conocimiento. El horizonte requiere actualización institucional.</p></article></div></div></section></Base>

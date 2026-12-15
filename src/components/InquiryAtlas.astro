@@ -1,0 +1,58 @@
+---
+import { localizedPath } from '../i18n/config.mjs';
+import { url } from '../utils/site.mjs';
+const {items,lang='es'}=Astro.props;
+const en=lang==='en';
+const research=url(localizedPath('investigacion',lang));
+const bySlug=Object.fromEntries(items.map(item=>[item.slug,item]));
+const chapters=[
+  {id:'cosmologia',title:bySlug.cosmologia.title,summary:bySlug.cosmologia.intro,anchor:'cosmologia'},
+  {id:'gravitacion',title:bySlug.gravitacion.title,summary:bySlug.gravitacion.intro,anchor:'gravitacion'},
+  {id:'energia',title:en?'Dark energy':'Energía oscura',summary:en?'GRACOCC compares models of cosmic acceleration with astronomical measurements.':'GRACOCC contrasta modelos de expansión acelerada con mediciones astronómicas.',anchor:'cosmologia'},
+  {id:'relatividad',title:en?'General relativity':'Relatividad general',summary:en?'The geometry of spacetime changes the paths of light and matter near massive objects.':'La geometría del espacio-tiempo modifica las trayectorias de la luz y la materia cerca de objetos masivos.',anchor:'gravitacion'},
+  {id:'teorica',title:en?'Theoretical physics':'Física teórica',summary:en?'The group uses mathematical models to investigate fields, spacetime and the evolution of the universe.':'El grupo usa modelos matemáticos para estudiar los campos, el espacio-tiempo y la evolución del universo.',anchor:''},
+  {id:'matematicas',title:bySlug.matematicas.title,summary:bySlug.matematicas.intro,anchor:'matematicas'},
+];
+---
+<section class="inquiry-atlas" id={en?'research-areas':'lineas'} data-inquiry aria-label={en?'Research areas':'Líneas de investigación'}>
+  <div class="inquiry-viewport" aria-hidden="true">
+    <canvas width="720" height="480"></canvas>
+  </div>
+  <div class="inquiry-chapters">
+    {chapters.map((chapter,index)=><article class="wrap inquiry-chapter" data-inquiry-chapter>
+      <div>
+        {index===0 && <p class="inquiry-kicker">{en?'Research areas':'Líneas de investigación'}</p>}
+        <h2>{chapter.title}</h2>
+        <p>{chapter.summary}</p>
+        <a href={research+(chapter.anchor?'#'+chapter.anchor:'')}>{en?'Explore the research':'Ver la línea de investigación'} <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>)}
+  </div>
+</section>
+<script>
+import '../scripts/inquiry-atlas';
+</script>
+<style>
+.inquiry-atlas { position:relative; isolation:isolate; display:grid; background:transparent; color:var(--front-ink,#fff); }
+.inquiry-viewport,.inquiry-chapters { grid-area:1/1; }
+.inquiry-viewport { position:sticky; top:0; align-self:start; height:100svh; overflow:hidden; pointer-events:none; }
+.inquiry-viewport canvas { position:absolute; width:76%; height:100%; right:0; inset-block:0; }
+.inquiry-chapters { position:relative; }
+.inquiry-chapter { min-height:76svh; display:grid; align-items:center; padding-block:4rem; }
+.inquiry-chapter > div { max-width:26rem; }
+.inquiry-kicker { text-transform:uppercase; letter-spacing:.11em; font-size:.73rem; color:var(--front-ink,#fff); }
+.inquiry-chapter h2 { font-size:clamp(2.25rem,5.4vw,5.2rem); font-weight:580; letter-spacing:-.066em; }
+.inquiry-chapter p:not(.inquiry-kicker) { color:var(--front-ink,#fff); }
+.inquiry-chapter :is(h2,a) { color:var(--front-ink,#fff); }
+.inquiry-chapter a { display:inline-flex; gap:.6rem; align-items:center; min-height:2.75rem; font-size:.83rem; }
+.inquiry-chapter a:focus-visible { outline-color:currentColor; }
+@media(max-width:750px) {
+  .inquiry-viewport canvas { width:100%; height:66%; top:0; }
+  .inquiry-chapter { min-height:82svh; align-items:end; padding-block:40svh 2.5rem; }
+  .inquiry-chapter > div { text-shadow:0 1px 6px #050b16; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .inquiry-viewport { display:none; }
+  .inquiry-chapter { min-height:0; padding-block:2.5rem; }
+}
+</style>

@@ -7,10 +7,10 @@ import ResearchProjects from '../../components/ResearchProjects.astro';
 import SustainableDevelopmentGoals from '../../components/SustainableDevelopmentGoals.astro';
 import ConnectionsMap from '../../components/ConnectionsMap.astro';
 import PageHead from '../../components/PageHead.astro';
-import BrandBackdrop from '../../components/BrandBackdrop.astro';
-import ResearchIllustration from '../../components/ResearchIllustration.astro';
+import CinematicHero from '../../components/CinematicHero.astro';
+import InquiryAtlas from '../../components/InquiryAtlas.astro';
+import AboutGallery from '../../components/AboutGallery.astro';
 import ReviewImage from '../../components/ReviewImage.astro';
-import LocalImage from '../../components/LocalImage.astro';
 import ContactMap from '../../components/ContactMap.astro';
 import UiIcon from '../../components/UiIcon.astro';
 import PublicationCatalog from '../../components/PublicationCatalog.astro';
@@ -64,28 +64,20 @@ const heroDate=e=>period(e,'en');
 {key!=='' && <PageHead {title} intro={record?.name?record.degree:record?.title?heroDate(record):intro[key]} eyebrow={record?.category}
   parent={record?{path:localizedPath(key,'en'),label:labels(key,'en')}:key==='antiguos-integrantes'?{path:localizedPath('miembros','en'),label:'Members'}:undefined} />}
 {key==='' && <div class="front">
-<section class:list={['front-cover',{'has-brand-backdrop':mediaEnabled}]}><BrandBackdrop parallax lang="en" /><div class="wrap front-hero"><div class="front-copy">
-  <p class="kicker"><span></span> Theoretical physics · Universidad Nacional de Trujillo</p>
-  {mediaEnabled ? <h1 class="hero-brand"><LocalImage src="logotipo.png" width={1280} height={815} alt={nameEn+' (GRACOCC)'} priority /></h1> : <><h1>GRACOCC</h1><p class="front-subtitle">Gravitation, Cosmology, Fields and Strings.</p></>}
-  <p class="front-deck">We study gravity, spacetime and the evolution of the universe from Trujillo, Peru.</p>
-  <div class="actions"><a class="button" href={link('investigacion')}>Explore our research <span aria-hidden="true">↗</span></a><a class="text-link" href={link('miembros')}>Meet the team <span aria-hidden="true">↗</span></a></div>
-</div></div></section>
+<CinematicHero lang="en" />
+<InquiryAtlas items={researchEn} lang="en" />
+<div class="observatory-editorial">
 <div class="front-index"><nav class="wrap" aria-label="On this page"><a href="#research-areas">Research areas <span aria-hidden="true">↓</span></a><a href="#agenda">Academic events <span aria-hidden="true">↓</span></a><a href="#team">The group <span aria-hidden="true">↓</span></a></nav></div>
-<section class="wrap editorial-band" id="research-areas"><div class="editorial-heading"><div><p class="kicker"><span></span> Research</p><h2>Three research areas</h2></div><a class="text-link" href={link('investigacion')}>View research areas <span aria-hidden="true">↗</span></a></div><div class="research-spread">
-{researchEn.map(item=><a class:list={['research-panel',item.slug]} href={link('investigacion')+'#'+item.slug}><ResearchIllustration kind={item.slug} /><div><h3>{item.title}</h3><p>{item.intro}</p></div><span class="panel-arrow" aria-hidden="true">↗</span></a>)}
-</div></section>
+
 <section class="agenda-band" id="agenda"><div class="wrap editorial-band agenda-layout"><div><p class="kicker"><span></span> Events</p><h2>Academic events</h2><a class="text-link" href={link('eventos')}>All events <span aria-hidden="true">↗</span></a></div><div class="editorial-list">
 {recent.map(event=><article class="agenda-item"><p class="agenda-date">{heroDate(event)}<br /><span class="event-status" data-status={status(event)} data-start={event.start} data-end={event.end} data-end-month={event.endMonth}>{statusEn[status(event)]}</span></p><h3><a href={link('eventos/'+event.slug)}>{event.title}</a></h3><span class="row-arrow" aria-hidden="true">↗</span></article>)}
 </div></div></section>
 <section class:list={['wrap','editorial-band','team-spread',{'has-photo':mediaEnabled}]} id="team"><div><p class="kicker"><span></span> The group</p><h2>Theoretical physics at UNT</h2><p>GRACOCC brings together researchers and students. Its assigned workspace is the Astronomy Laboratory at Universidad Nacional de Trujillo.</p><a class="text-link" href={link('nosotros')}>History and mission <span aria-hidden="true">↗</span></a></div><ReviewImage file={reviewMedia.about[0]} variant="team-photo" altOverride="Group photograph of GRACOCC members" /></section>
-<section class="publications-band"><div class="wrap editorial-band"><div class="editorial-heading"><div><p class="kicker"><span></span> Research output</p><h2>Publications</h2></div><a class="text-link" href={link('publicaciones')}>Browse catalogue <span aria-hidden="true">↗</span></a></div><div class="publication-spread">{featured.map(item=><article><p class="kicker">{item.journal} · {item.year}</p><h3><a href={item.link||link('publicaciones')}>{item.title}</a></h3></article>)}</div></div></section></div>}
+<section class="publications-band"><div class="wrap editorial-band"><div class="editorial-heading"><div><p class="kicker"><span></span> Research output</p><h2>Publications</h2></div><a class="text-link" href={link('publicaciones')}>Browse catalogue <span aria-hidden="true">↗</span></a></div><div class="publication-spread">{featured.map(item=><article><p class="kicker">{item.journal} · {item.year}</p><h3><a href={item.link||link('publicaciones')}>{item.title}</a></h3></article>)}</div></div></section><ResearchProjects lang="en" /></div></div>}
 {key==='nosotros' && <>
 <section class="wrap band about-group"><h2>The group</h2>
 <p class="about-group-copy">GRACOCC is a consolidated theoretical physics research group affiliated with the Academic Department of Physics in the Faculty of Physical and Mathematical Sciences at Universidad Nacional de Trujillo. The team had already been collaborating in theoretical physics before its formal recognition in 2023. The <a href="https://insin.unitru.edu.pe/?p=4745">UNT Research Institute</a> documents its involvement in Fondecyt and PIC projects, international meetings, and undergraduate and graduate training in the physical sciences. The group conducts its research at its assigned workspace, the UNT Astronomy Laboratory. Its current institutional resolution is <a href={url('documentos/resolucion-115-2026-vin-unt.pdf')}>Research Vice-Rectorate Resolution No. 115-2026-VIN/UNT</a>.</p>
-<div class="about-group-photos">
-  <ReviewImage file={reviewMedia.about[0]} variant="review-photo" altOverride="Group photograph of GRACOCC members" />
-  <div class="about-group-side">{reviewMedia.about.slice(1).map(file=><ReviewImage {file} variant="review-photo" altOverride="Archival photograph of the research group" />)}</div>
-</div>
+<AboutGallery lang="en" />
 </section>
 <section class="purpose-band"><div class="wrap band"><h2>Mission and vision</h2><div class="purpose-grid"><article class="purpose-card"><UiIcon name="mission" size={38} /><h3>Mission</h3><p>Train researchers with humanistic values and a scientific and technological perspective. The group promotes sustainable development, shares its research through courses and conferences, and builds links with other research groups.</p></article><article class="purpose-card"><UiIcon name="vision" size={38} /><h3>Vision</h3><p>The published vision set 2025 as the target for establishing GRACOCC as a reference in its research areas through excellence, innovation and contributions to knowledge. An institutional update is pending.</p></article></div></div></section>
 </>}

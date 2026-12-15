@@ -1,0 +1,83 @@
+---
+import { reviewHref, reviewImage, reviewMedia } from '../utils/review.mjs';
+
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const photos = reviewMedia.about.map((file, index) => {
+  const item = reviewImage(file);
+  const alt = en ? ['Group photograph of GRACOCC members', 'A presentation at UNT', 'Research poster presentation'][index] : item?.alt;
+  return item && { ...item, alt, href: reviewHref(file) };
+}).filter(Boolean);
+---
+{photos.length > 0 && <div class="about-gallery">
+  <div class="about-gallery-grid">
+    {photos.map((photo, index) => photo && <button type="button" data-photo={index} aria-label={(en ? 'Enlarge photo: ' : 'Ampliar foto: ') + photo.alt}>
+      <img src={photo.href} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+    </button>)}
+  </div>
+  <dialog class="about-lightbox" aria-label={en ? 'GRACOCC photos' : 'Fotografías de GRACOCC'}>
+    <button type="button" data-close aria-label={en ? 'Close photo' : 'Cerrar foto'}>×</button>
+    <figure><img src={photos[0]?.href} alt="" loading="lazy" /><figcaption></figcaption></figure>
+    <div class="about-lightbox-controls">
+      <button type="button" data-photo-step="-1" aria-label={en ? 'Previous photo' : 'Foto anterior'}>←</button>
+      <button type="button" data-photo-step="1" aria-label={en ? 'Next photo' : 'Siguiente foto'}>→</button>
+    </div>
+  </dialog>
+</div>}
+<script>
+for (const gallery of document.querySelectorAll<HTMLElement>('.about-gallery')) {
+  const thumbs = [...gallery.querySelectorAll<HTMLButtonElement>('[data-photo]')];
+  const dialog = gallery.querySelector<HTMLDialogElement>('dialog')!;
+  const image = dialog.querySelector('img')!;
+  const caption = dialog.querySelector('figcaption')!;
+  let active = 0;
+  function change(index: number) {
+    active = (index + thumbs.length) % thumbs.length;
+    const thumb = thumbs[active].querySelector('img')!;
+    image.src = thumb.currentSrc || thumb.src;
+    image.alt = thumb.alt;
+    caption.textContent = thumb.alt;
+    image.getAnimations().forEach(animation => animation.cancel());
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      image.animate([{ clipPath: 'inset(13% 0)', opacity: .35 }, { clipPath: 'inset(0)', opacity: 1 }], { duration: 450, easing: 'ease-out' });
+    }
+  }
+  for (const thumb of thumbs) thumb.addEventListener('click', () => {
+    dialog.showModal();
+    change(Number(thumb.dataset.photo));
+  });
+  dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-photo-step]')) {
+    button.addEventListener('click', () => change(active + Number(button.dataset.photoStep)));
+  }
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') change(active - 1);
+    if (event.key === 'ArrowRight') change(active + 1);
+  });
+}
+</script>
+<style>
+.about-gallery-grid { display:grid; grid-template-columns:2fr 1fr; gap:clamp(.7rem,2vw,1.5rem); align-items:start; }
+.about-gallery-grid button:first-child { grid-row:span 2; }
+.about-gallery-grid button { display:block; position:relative; border:0; padding:0; background:#14254a; overflow:hidden; border-radius:.55rem; cursor:zoom-in; }
+.about-gallery-grid button img { display:block; width:100%; height:auto; }
+.about-lightbox { max-width:min(55rem,95vw); max-height:95dvh; background:#101b36; color:#fff; border:1px solid #6e8ac4; border-radius:.65rem; padding:.7rem; }
+.about-lightbox::backdrop { background:#050a16dd; }
+.about-lightbox figure { margin:0; }
+.about-lightbox img { width:auto; max-height:72dvh; object-fit:contain; margin-inline:auto; }
+.about-lightbox figcaption { margin-top:.35rem; }
+.about-lightbox button { color:white; background:#1e3868; border:1px solid #91a9d7; border-radius:.35rem; min-width:2.35rem; min-height:2.35rem; cursor:pointer; }
+.about-lightbox > button { position:absolute; right:1rem; top:1rem; z-index:1; }
+.about-lightbox-controls { display:flex; justify-content:center; gap:.5rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .about-gallery.motion-entered .about-gallery-grid button { animation: photo-open .65s ease-out backwards; }
+  .about-gallery.motion-entered .about-gallery-grid button:nth-child(2) { animation-delay:.12s; }
+  .about-gallery.motion-entered .about-gallery-grid button:nth-child(3) { animation-delay:.23s; }
+  @keyframes photo-open { from { clip-path:inset(46% 0); opacity:.25; } }
+}
+@media (max-width:650px) {
+  .about-gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .about-gallery-grid button:first-child { grid-column:1/-1; grid-row:auto; }
+}
+</style>

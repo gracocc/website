@@ -35,18 +35,23 @@ const people = (en ? membersEn : members).map(member => {
   return { member, place, photo, papers, face };
 }).sort((a,b) => Number(!!b.photo) - Number(!!a.photo) || a.member.name.localeCompare(b.member.name, lang));
 const groups = locations.map(place => ({ place, people: people.filter(person => person.place?.id === place.id) }));
+const routes = new Map<string, [string, string]>();
+for (const paper of publications) {
+  const sites = [...new Set(people.filter(({member, place}) => place && paper.members?.includes(member.slug)).map(({place}) => place!.id))].sort();
+  sites.forEach((site, index) => sites.slice(index + 1).forEach(other => routes.set(`${site}:${other}`, [site, other])));
+}
 const noPlace = people.filter(person => !person.place);
 const first = groups[0].people.find(person => person.member.slug === 'carlos-edgardo-rodriguez-benites') ?? people[0];
 ---
-<section class="wrap band connection-map" data-connections data-texture={url('assets/conexiones/tierra.webp')} data-initial={first.member.slug}>
+<section class="wrap band connection-map" data-connections data-texture={url('assets/conexiones/tierra.webp')} data-initial={first.member.slug} data-routes={JSON.stringify([...routes.values()])}>
   <div class="connection-layout">
-    <div class="globe-panel">
+    <div class="globe-panel" style={'--globe-sky:url("'+url('assets/conexiones/firmamento.webp')+'")'}>
       <div class="globe-instructions">
         <h2>{en ? 'Academic locations' : 'Sedes académicas'}</h2>
         <p>{en ? 'Drag the globe or select a city. Pins mark academic affiliations.' : 'Arrastra el globo o elige una ciudad. Los puntos marcan afiliaciones académicas.'}</p>
       </div>
       <div class="globe-canvas" data-globe>
-        <canvas width="340" height="340" aria-hidden="true"></canvas>
+        <canvas width="400" height="400" aria-hidden="true"></canvas>
         <div class="globe-pins" aria-label={en ? 'Location markers' : 'Marcadores de sedes'}>
           {groups.map(({place, people: group}) => <button type="button" class="globe-pin" data-pin={place.id} data-lat={place.lat} data-lon={place.lon} data-person={group[0]?.member.slug} aria-label={placeName(place)} title={placeName(place)} hidden></button>)}
         </div>
@@ -59,6 +64,7 @@ const first = groups[0].people.find(person => person.member.slug === 'carlos-edg
         <button type="button" data-turn="30" aria-label={en ? 'Rotate east' : 'Girar al este'}>→</button>
         <button type="button" data-animation aria-pressed="false" aria-label={en ? 'Pause ocean animation' : 'Pausar animación del océano'}>⏸</button>
       </div>
+      <p class="globe-legend">{en ? 'Arcs connect academic locations represented in the same paper.' : 'Los arcos conectan sedes académicas representadas en una misma publicación.'}</p>
       <small class="globe-credits"><a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-map/">NASA Blue Marble</a> · <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a></small>
     </div>
     <div class="connection-information">
@@ -112,12 +118,12 @@ import '../scripts/connections-globe';
 
 <style>
 .connection-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(1rem,3vw,2.4rem); align-items:start; }
-.globe-panel { background:#101d38; color:#f4f7ff; padding:clamp(.85rem,2vw,1.5rem); border-radius:1rem; }
+.globe-panel { background:linear-gradient(180deg,#050e23a6 0%,transparent 27%,transparent 77%,#050e23ad),var(--globe-sky) center/cover,#071125; color:#f4f7ff; padding:clamp(.85rem,2vw,1.5rem); border-radius:1rem; }
 .globe-instructions h2 { font-size:clamp(1.25rem,2.3vw,1.7rem); }
 .globe-instructions p { font-size:.85rem; }
 .globe-canvas { position:relative; width:min(100%,31rem); aspect-ratio:1; margin:.8rem auto; touch-action:none; cursor:grab; }
 .globe-canvas:active { cursor:grabbing; }
-.globe-canvas canvas { position:absolute; inset:0; width:100%; height:100%; }
+.globe-canvas canvas { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 0 12px #8cb5df52); }
 .globe-pin { position:absolute; transform:translate(-50%,-50%); width:1.05rem; aspect-ratio:1; padding:0; border:2px solid #fff; border-radius:50%; background:#f2ba57; box-shadow:0 0 0 3px #0d224d; cursor:pointer; }
 .globe-pin[data-active] { background:#e0f8ff; box-shadow:0 0 0 4px #3177dd; z-index:2; }
 .globe-pin:hover,.globe-pin:focus-visible { z-index:3; }
@@ -126,6 +132,7 @@ import '../scripts/connections-globe';
 .globe-toolbar button { min-width:2.35rem; cursor:pointer; }
 .globe-toolbar button[aria-pressed=true] { background:#d5e7ff; }
 .globe-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.globe-legend { margin:.85rem auto 0; max-width:36ch; color:#dce8fc; text-align:center; font-size:.78rem; line-height:1.45; }
 .globe-credits { display:block; text-align:center; margin-top:.6rem; color:#d2e1ff; }
 .connection-information { min-width:0; }
 .connection-location { font-weight:700; color:#1b3c81; }

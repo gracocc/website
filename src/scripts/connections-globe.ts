@@ -14,6 +14,19 @@ if (root) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const angle = Math.PI / 180;
   const coordinates = pins.map(pin => ({ pin, lat: Number(pin.dataset.lat) * angle, lon: Number(pin.dataset.lon) * angle }));
+  const byId = new Map(coordinates.map(point => [point.pin.dataset.pin, point]));
+  const arcs = (JSON.parse(root.dataset.routes || '[]') as [string, string][]).map(([from, to]) => {
+    const endpoints = [byId.get(from)!, byId.get(to)!];
+    const [a, b] = endpoints.map(({lat, lon}) => [Math.cos(lat)*Math.cos(lon), Math.sin(lat), Math.cos(lat)*Math.sin(lon)]);
+    const span = Math.acos(Math.min(1, a.reduce((dot, value, axis) => dot + value*b[axis], 0)));
+    const points = Array.from({length:41}, (_, i) => {
+      const t = i/40;
+      const height = 1 + Math.sin(t*Math.PI) * Math.min(.16,span*.42);
+      return a.map((value, axis) => height * (value*Math.sin((1-t)*span) + b[axis]*Math.sin(t*span))/Math.sin(span));
+    });
+    return {from, to, points};
+  });
+  let flight: { lat: number; lon: number; dLat: number; dLon: number; start: number } | undefined;
   let lat = -18 * angle;
   let lon = -68 * angle;
   let selectedPlace = city.value;
@@ -25,7 +38,7 @@ if (root) {
   let texture: ImageData | undefined;
   const ctx = canvas.getContext('2d', { alpha: true });
   const size = canvas.width;
-  const radius = size / 2 - 4;
+  const radius = size * .436;
   const picture = ctx?.createImageData(size, size);
   const pixels = [];
 
@@ -42,6 +55,8 @@ if (root) {
   const wrap = (value: number) => value - Math.floor(value);
   function render(time: number) {
     const sinLat = Math.sin(lat), cosLat = Math.cos(lat);
+    const sinLon = Math.sin(lon), cosLon = Math.cos(lon);
+    ctx?.clearRect(0, 0, size, size);
     if (ctx && picture && texture) {
       const source = texture.data, data = picture.data;
       const width = texture.width, height = texture.height;
@@ -53,13 +68,51 @@ if (root) {
         const i = ((Math.min(height - 1, Math.floor(v * height)) * width) + Math.floor(u * width)) * 4;
         const r = source[i], g = source[i + 1], b = source[i + 2];
         const sea = b > r * 1.2 && b > g * 1.08 && r < 98;
-        const ripple = sea ? Math.max(0, Math.sin(v * 150 + u * 32 + 1.6 * Math.sin(u * 53 - phase * .35) - phase) + .42 * Math.sin(v * 214 - u * 37 + phase * .7)) * 4.5 : 0;
+        const ripple = sea ? Math.max(0, Math.sin(v * 150 + u * 32 + 1.6 * Math.sin(u * 53 - phase * .35) - phase) + .42 * Math.sin(v * 214 - u * 37 + phase * .7)) * 2.7 : 0;
         data[at] = r * light + ripple * .5;
         data[at + 1] = g * light + ripple;
-        data[at + 2] = b * light + ripple * 1.45 + (1 - z) * 11;
-        data[at + 3] = 255;
+        const air = (1-z)**3;
+        data[at] += air*10;
+        data[at + 1] += air*22;
+        data[at + 2] = b * light + ripple * 1.45 + air*48;
+        data[at + 3] = Math.min(255,z*2600);
       }
       ctx.putImageData(picture, 0, 0);
+      const half = size/2;
+      const limb = ctx.createRadialGradient(half,half,radius-1,half,half,radius+12);
+      limb.addColorStop(0,'#759ed670');
+      limb.addColorStop(1,'#759ed600');
+      ctx.fillStyle = limb;
+      ctx.beginPath();
+      ctx.arc(half,half,radius+12,0,2*Math.PI);
+      ctx.arc(half,half,radius-1,0,2*Math.PI);
+      ctx.fill('evenodd');
+      for (const {from,to,points} of arcs) {
+        if (from !== selectedPlace && to !== selectedPlace) continue;
+        const path = points.map(([x,y,z]) => {
+          const depth = x*cosLon + z*sinLon;
+          const px = z*cosLon - x*sinLon;
+          const py = y*cosLat - depth*sinLat;
+          const facing = y*sinLat + depth*cosLat;
+          return {x:half+px*radius,y:half-py*radius, visible:facing>0 || px*px+py*py>1};
+        });
+        ctx.beginPath();
+        path.forEach((p,i) => {
+          if (!p.visible) return;
+          if (path[i-1]?.visible) ctx.lineTo(p.x,p.y); else ctx.moveTo(p.x,p.y);
+        });
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#c4ddffcc';
+        ctx.stroke();
+        const travel = Math.floor((time/1550 % 1) * (path.length-1));
+        const point = path[to === selectedPlace ? path.length-1-travel : travel];
+        if (!paused && !motion.matches && point.visible) {
+          ctx.beginPath();
+          ctx.arc(point.x,point.y,2.4,0,2*Math.PI);
+          ctx.fillStyle = '#ffdc91';
+          ctx.fill();
+        }
+      }
     }
     for (const { pin, lat: phi, lon: lambda } of coordinates) {
       const delta = lambda - lon;
@@ -73,23 +126,40 @@ if (root) {
   }
 
   function schedule() {
-    if (!nextFrame && visible) nextFrame = requestAnimationFrame(tick);
+    if (!nextFrame && visible && !document.hidden) nextFrame = requestAnimationFrame(tick);
   }
 
   function tick(time: number) {
     nextFrame = 0;
+    if (!visible || document.hidden) return;
+    const travelling = !!flight;
+    if (flight) {
+      const t = Math.min(1,(time-flight.start)/780);
+      const eased = t*t*(3-2*t);
+      lat = flight.lat + flight.dLat*eased;
+      lon = flight.lon + flight.dLon*eased;
+      if (t === 1) flight = undefined;
+    }
     const animated = !!texture && !motion.matches && !paused;
-    if (dirty || (animated && time - lastFrame >= 55)) {
+    if (dirty || ((travelling || animated) && time - lastFrame >= (travelling ? 28 : 64)) || (travelling && !flight)) {
       render(time);
       dirty = false;
       lastFrame = time;
     }
-    if (animated) schedule();
+    if (animated || flight) schedule();
   }
 
   function refresh() {
     dirty = true;
     schedule();
+  }
+
+  document.addEventListener('visibilitychange', refresh);
+
+  function flyTo(phi: number, lambda: number) {
+    if (motion.matches || paused) { lat = phi; lon = lambda; flight = undefined; return; }
+    const dLon = Math.atan2(Math.sin(lambda-lon), Math.cos(lambda-lon));
+    flight = { lat, lon, dLat: phi-lat, dLon, start: performance.now() };
   }
 
   function selectPerson(slug: string, recenter = false, announce = false) {
@@ -100,7 +170,7 @@ if (root) {
     if (location) {
       city.value = selectedPlace;
       locationLabel.textContent = location.pin.getAttribute('aria-label');
-      if (recenter) { lat = location.lat; lon = location.lon; }
+      if (recenter) flyTo(location.lat, location.lon);
     } else {
       city.selectedIndex = -1;
       locationLabel.textContent = root?.closest('html')?.lang === 'en' ? 'Academic location unconfirmed' : 'Sede académica por confirmar';
@@ -109,7 +179,13 @@ if (root) {
       button.hidden = selectedPlace ? button.dataset.place !== selectedPlace : button !== avatar;
       button.setAttribute('aria-pressed', String(button === avatar));
     }
-    for (const profile of profiles) profile.hidden = profile.dataset.profile !== slug;
+    for (const profile of profiles) {
+      const wasHidden = profile.hidden;
+      profile.hidden = profile.dataset.profile !== slug;
+      if (!profile.hidden && wasHidden && !motion.matches) {
+        profile.animate([{opacity:.55, transform:'translateY(5px)'},{opacity:1, transform:'none'}], {duration:280, easing:'ease-out'});
+      }
+    }
     directory.value = slug;
     if (announce) announcement.textContent = avatar.textContent?.trim() ?? '';
     refresh();
@@ -121,13 +197,17 @@ if (root) {
     avatar.addEventListener('focus', () => select());
     avatar.addEventListener('click', () => select(true));
   }
-  for (const pin of pins) pin.addEventListener('click', () => selectPerson(pin.dataset.person ?? '', false, true));
+  for (const pin of pins) pin.addEventListener('click', () => selectPerson(pin.dataset.person ?? '', true, true));
   city.addEventListener('change', () => selectPerson(city.selectedOptions[0]?.dataset.person ?? '', true, true));
   directory.addEventListener('change', () => selectPerson(directory.value, true, true));
   for (const turn of root.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
-    turn.addEventListener('click', () => { lon += Number(turn.dataset.turn) * angle; refresh(); });
+    turn.addEventListener('click', () => { flyTo(lat, (flight ? flight.lon + flight.dLon : lon) + Number(turn.dataset.turn) * angle); refresh(); });
   }
-  function syncMotion() { pause.hidden = motion.matches; refresh(); }
+  function syncMotion() {
+    pause.hidden = motion.matches;
+    if (motion.matches && flight) flyTo(flight.lat + flight.dLat, flight.lon + flight.dLon);
+    refresh();
+  }
   pause.addEventListener('click', () => {
     paused = !paused;
     pause.setAttribute('aria-pressed', String(paused));
@@ -139,6 +219,7 @@ if (root) {
   let drag: { id: number; x: number; y: number } | undefined;
   viewport.addEventListener('pointerdown', event => {
     if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return;
+    flight = undefined;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
     viewport.setPointerCapture(event.pointerId);
   });

@@ -1,7 +1,7 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 const main = document.querySelector('main');
-const cardSelector = '.card, .purpose-card, .publication, .research-panel';
+const cardSelector = '.card:not(.member-carousel .member-card), .purpose-card, .publication, .research-panel';
 
 if (main) {
   const cards = main.querySelectorAll<HTMLElement>(cardSelector);
@@ -9,12 +9,12 @@ if (main) {
 
   if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const observer = new IntersectionObserver(entries => {
-      let portraitIndex = 0;
+      let cardIndex = 0;
       for (const entry of entries.filter(item => item.isIntersecting).sort((a, b) =>
         a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left
       )) {
-        if (entry.target instanceof HTMLElement && entry.target.matches('.member-card')) {
-          entry.target.style.setProperty('--reveal-delay', Math.min(portraitIndex++ * 125, 625) + 'ms');
+        if (entry.target instanceof HTMLElement && entry.target.matches('.member-card, .research-panel, .agenda-item, .publication-spread article')) {
+          entry.target.style.setProperty('--reveal-delay', Math.min(cardIndex++ * 95, 380) + 'ms');
         }
         entry.target.classList.remove('motion-waiting');
         if (!reducedMotion.matches) entry.target.classList.add('motion-entered');
@@ -23,7 +23,7 @@ if (main) {
     }, { threshold: .08 });
 
     const reveal = main.querySelectorAll(
-      cardSelector + ', .editorial-heading h2, .member-category > h2, .agenda-layout h2, .agenda-item, .publication-spread article, .team-spread, .about-group-photos'
+      cardSelector + ', .editorial-heading h2, .member-category > h2, .agenda-layout h2, .agenda-item, .publication-spread article, .team-spread h2, .team-spread .team-photo, .about-gallery'
     );
     for (const element of reveal) {
       if (element.getBoundingClientRect().top >= innerHeight) {
