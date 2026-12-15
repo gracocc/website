@@ -36,7 +36,7 @@ void main() {
   if (observatory > .5) {
     float advance = smoothstep(.19, .96, progress);
     float bank = smoothstep(.34, .76, progress);
-    azimuth = -.65 + .62 * advance + 1.08 * bank + pointer.x * .22;
+    azimuth = -.65 + .62 * advance + 1.08 * bank + pointer.x * .22 + sin(ambientTime * .47) * .07 * (1. - .7 * advance);
     elevation = mix(.30, .10, bank) + .24 * crossing + pointer.y * .10;
     distance = mix(mix(14.6, 4.25, advance), 1.64, smoothstep(.78, 1., progress));
   }
@@ -52,16 +52,25 @@ void main() {
   vec3 light = vec3(0.);
   float alpha = 0.;
   bool captured = false;
+  float closest = distance;
 
   // Approximate light bending and sample the glowing disk at plane crossings.
   for (int i = 0; i < 82; i++) {
     float radius = length(ray);
-    if (radius < .94) { captured = true; break; }
+    closest = min(closest, radius);
+    if (radius < .94) {
+      captured = true;
+      if (observatory < .5 || radius < .865) break;
+    }
     if (radius > 24.) break;
     float stepSize = clamp(radius * .12, .095, .50);
     direction = normalize(direction - ray * (.70 * stepSize / (radius * radius * radius)));
     vec3 nextRay = ray + direction * stepSize;
-    if (ray.y * nextRay.y < 0.) {
+    if (observatory > .5 && radius < 2.) {
+      float along = clamp(-dot(ray,direction),0.,stepSize);
+      closest = min(closest,length(ray + direction*along));
+    }
+    if (ray.y * nextRay.y < 0. && !captured) {
       vec3 p = mix(ray, nextRay, ray.y / (ray.y - nextRay.y));
       float r = length(p.xz);
       float edge = smoothstep(1.08, 1.48, r) * (1. - smoothstep(3., 4.7, r));
@@ -77,15 +86,15 @@ void main() {
       float emission = edge * bands * flow * dust * beaming * (.35 + temperature * .65);
       vec3 tint = mix(vec3(.16,.32,.71), vec3(.62,.79,1.), temperature);
       if (observatory > .5) {
-        float rotation = (progress * 1.9 + ambientTime * .047) / pow(max(r, 1.1), .65) + .28 * log(max(r, 1.)) + turbulence * .055;
+        float rotation = (progress * 1.9 + ambientTime * .09) / pow(max(r, 1.1), .65) + .28 * log(max(r, 1.)) + turbulence * .055;
         vec2 mapUV = mat2(cos(rotation),sin(rotation),-sin(rotation),cos(rotation)) * p.xz / 9.5 + .5;
         vec3 material = texture2D(materialMap,mapUV).rgb;
         float density = dot(material,vec3(.22,.45,.33));
         float strand = texture2D(materialMap, .5 + (mapUV - .5) * 1.78 + vec2(.13,-.19)).r;
-        float braid = .5 + .5 * sin(45. * log(max(r, 1.)) + 3. * theta + 5. * density);
+        float braid = .5 + .5 * sin(45. * log(max(r, 1.)) + 3. * theta + 7. * density + 2. * strand);
         float filament = pow(clamp(density * .8 + strand * .2, 0., 1.), 1.55);
         float core = exp(-abs(r-1.49)*4.6);
-        emission = min(.89, edge * (.065 + filament * 1.38 + braid * .12 + core * .22) * (.64 + .48 * flow));
+        emission = min(.89, edge * (.065 + filament * 1.38 + braid * .075 + core * .22) * (.64 + .48 * flow));
         tint = mix(vec3(.23,.4,.65),vec3(.74,.85,1.), clamp(density*1.24+core*.49,0.,1.));
       }
       light += (1. - alpha) * emission * tint;
@@ -100,6 +109,12 @@ void main() {
     float aperture = length((screen - vec2(.17,.06)) * vec2(.92,1.));
     edgeFade *= smoothstep(reveal * 1.53 - .27, reveal * 1.53 + .13, aperture);
     edgeFade *= 1. - smoothstep(.93, 1., progress);
+    float shadow = 1. - smoothstep(.887,.969,closest);
+    float occlusion = (1. - alpha) * shadow;
+    float coverage = alpha + occlusion;
+    vec3 color = (light + vec3(.005,.009,.021)*occlusion) / max(.001,coverage);
+    gl_FragColor = vec4(color,coverage*edgeFade);
+    return;
   }
   if (captured) {
     gl_FragColor = vec4(light + vec3(.005,.009,.021) * (1. - alpha), edgeFade);
@@ -168,7 +183,7 @@ export function initSingularity(stage: HTMLElement, cover: HTMLElement, canvas: 
     if (material && !materialReady) return;
     cover.style.setProperty('--journey', String(progress));
     const size = canvas.getBoundingClientRect();
-    const width = Math.min(innerWidth < 700 ? 440 : 760, Math.max(240, Math.round(size.width * .62)));
+    const width = Math.min(innerWidth < 700 ? 440 : 880, Math.max(240, Math.round(size.width * .68)));
     const height = Math.max(1, Math.round(width * size.height / Math.max(1, size.width)));
     if (width !== canvas.width || height !== canvas.height) {
       canvas.width = width;
@@ -180,11 +195,11 @@ export function initSingularity(stage: HTMLElement, cover: HTMLElement, canvas: 
     gl!.uniform1f(travel, progress);
     gl!.uniform1f(ambientTime, (performance.now() - started) / 1000);
     gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-    if (material && materialReady && progress >= .2 && progress < .73 && innerWidth >= 700 && !ambientTimer) {
+    if (material && materialReady && progress < .995 && !ambientTimer) {
       ambientTimer = window.setTimeout(() => {
         ambientTimer = 0;
         schedule();
-      }, 90);
+      }, innerWidth < 700 ? 125 : 65);
     }
     if (material && materialReady) cover.setAttribute('data-rendered', '');
   }
@@ -214,6 +229,7 @@ export function initSingularity(stage: HTMLElement, cover: HTMLElement, canvas: 
   cover.addEventListener('pointerup', event => { if (event.pointerType === 'touch') reset(); });
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
+  if (material) document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', applyMotion);
   canvas.addEventListener('webglcontextlost', () => { lost = true; applyMotion(); });
   if ('IntersectionObserver' in window) {

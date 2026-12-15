@@ -1,0 +1,32 @@
+---
+const en=Astro.props.lang==='en';
+---
+<section class="research-throat" data-research-throat aria-label={en?'Research journey':'Viaje por las líneas de investigación'}>
+  <div class="throat-frame">
+    <canvas aria-hidden="true"></canvas>
+    <div class="throat-destination wrap"><slot /></div>
+    <nav class="throat-nav wrap" aria-label={en?'Research destinations':'Destinos de investigación'} hidden>
+      <a href="#gravitacion">{en?'Gravitation':'Gravitación'}</a>
+      <a href="#cosmologia">{en?'Cosmology':'Cosmología'}</a>
+      <a href="#matematicas">{en?'Mathematics':'Matemáticas'}</a>
+    </nav>
+  </div>
+</section>
+<style>
+.research-throat{position:relative;background:#09172e;color:#f6f9ff}
+.throat-frame{position:relative;isolation:isolate}
+.throat-destination{padding-block:clamp(2.5rem,7vh,5rem)}
+[data-live]{height:270svh}
+[data-live] .throat-frame{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;visibility:hidden}
+[data-live] canvas{visibility:visible;opacity:calc(1 - var(--room,0)*.88)}
+[data-live] .throat-destination{align-self:center;max-height:100%;overflow:auto;opacity:var(--arrival,1);transform:scale(var(--approach-scale,1));transform-origin:center}
+[data-live] .throat-destination:focus-within{opacity:1;transform:none}
+.throat-nav{display:flex;justify-content:center;gap:.4rem clamp(.5rem,3vw,2rem);flex-wrap:wrap;padding-block:.8rem 1.4rem}
+.throat-nav[hidden]{display:none}
+.throat-nav a{color:#e2edff;min-height:2.3rem;display:inline-flex;align-items:center;text-decoration:none;border-bottom:1px solid transparent;background:#09172e;padding-inline:.4rem}
+.throat-nav a:is(:hover,[aria-current]){border-color:#99c8ff}
+</style>
+<script>
+import '../scripts/research-throats';
+</script>

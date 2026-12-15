@@ -32,25 +32,6 @@ if (atlas && canvas && ctx) {
       const theta = Math.floor(i / 10) / 61 * TAU;
       return [Math.cos(theta)*orbit, -.31 * Math.exp(-orbit*orbit*2.9), Math.sin(theta)*orbit];
     }
-    if (chapter === 2) {
-      const shell = i % 4;
-      const sample = Math.floor(i / 4) / 155;
-      const latitude = 2 * sample - 1;
-      const radius = [.27,.47,.72,1.06][shell];
-      const ring = radius * Math.sqrt(1-latitude*latitude);
-      return [Math.cos(a)*ring, latitude*radius, Math.sin(a)*ring];
-    }
-    if (chapter === 3) {
-      const lane = i%11-5;
-      const along = (Math.floor(i/11)/56-.5)*2;
-      const impact = (Math.abs(lane)+1)*.105;
-      return [along, lane*.12 + Math.sign(lane)*.33*Math.exp(-along*along*6)/(1+impact*8), .22*Math.sin(along*2)];
-    }
-    if (chapter === 4) {
-      const along = (Math.floor(i/10)/61-.5)*2;
-      const row = i%10;
-      return [along, Math.sin(along*6.4+row*.42)*.28, (row-5)*.16];
-    }
     const theta = i / points.length * 2 * TAU;
     const line = .72 + .27*Math.cos(3*theta);
     return [line*Math.cos(2*theta), .37*Math.sin(3*theta), line*Math.sin(2*theta)];
@@ -94,7 +75,7 @@ if (atlas && canvas && ctx) {
       surface.fillStyle='rgba('+ink+','+(i%13===0 ? .96 : light)+')';
       surface.beginPath();surface.arc(cameraX+cx*radius*scale,cameraY-py*radius*scale,(i%13===0?2.2:1)*scale,0,TAU);surface.fill();
     }
-    const lines = [0,10,0,11,10,1][labelIndex];
+    const lines = [0,10,1][labelIndex];
     if (lines) {
       surface.lineWidth = .65;
       surface.strokeStyle = 'rgba('+ink+',' + (.49 * Math.max(0, 1 - Math.abs(progress - labelIndex) * 2)) + ')';

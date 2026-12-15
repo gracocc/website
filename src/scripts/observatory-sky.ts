@@ -25,8 +25,8 @@ if (cover && stars) {
     }
   }
   function move(x: number,y: number) {
-    sky.style.setProperty('--mist-x', x * 37 + 'px');
-    sky.style.setProperty('--mist-y', y * 27 + 'px');
+    sky.style.setProperty('--mist-x', x * 49 + 'px');
+    sky.style.setProperty('--mist-y', y * 36 + 'px');
     sky.style.setProperty('--stars-x', x * 17 + 'px');
     sky.style.setProperty('--stars-y', y * 12 + 'px');
   }
@@ -35,7 +35,8 @@ if (cover && stars) {
     const bounds = sky.getBoundingClientRect();
     move((event.clientX - bounds.left) / bounds.width - .5, (event.clientY - bounds.top) / bounds.height - .5);
   }, {passive:true});
-  for (const event of ['pointerleave','pointercancel','pointerup']) sky.addEventListener(event, () => move(0,0));
+  for (const event of ['pointerleave','pointercancel']) sky.addEventListener(event, () => move(0,0));
+  sky.addEventListener('pointerup', event => { if (event.pointerType === 'touch') move(0,0); });
   reduce.addEventListener('change', () => move(0,0));
   new ResizeObserver(drawStars).observe(sky);
   drawStars();

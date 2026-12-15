@@ -8,9 +8,6 @@ const bySlug=Object.fromEntries(items.map(item=>[item.slug,item]));
 const chapters=[
   {id:'cosmologia',title:bySlug.cosmologia.title,summary:bySlug.cosmologia.intro,anchor:'cosmologia'},
   {id:'gravitacion',title:bySlug.gravitacion.title,summary:bySlug.gravitacion.intro,anchor:'gravitacion'},
-  {id:'energia',title:en?'Dark energy':'Energía oscura',summary:en?'GRACOCC compares models of cosmic acceleration with astronomical measurements.':'GRACOCC contrasta modelos de expansión acelerada con mediciones astronómicas.',anchor:'cosmologia'},
-  {id:'relatividad',title:en?'General relativity':'Relatividad general',summary:en?'The geometry of spacetime changes the paths of light and matter near massive objects.':'La geometría del espacio-tiempo modifica las trayectorias de la luz y la materia cerca de objetos masivos.',anchor:'gravitacion'},
-  {id:'teorica',title:en?'Theoretical physics':'Física teórica',summary:en?'The group uses mathematical models to investigate fields, spacetime and the evolution of the universe.':'El grupo usa modelos matemáticos para estudiar los campos, el espacio-tiempo y la evolución del universo.',anchor:''},
   {id:'matematicas',title:bySlug.matematicas.title,summary:bySlug.matematicas.intro,anchor:'matematicas'},
 ];
 ---

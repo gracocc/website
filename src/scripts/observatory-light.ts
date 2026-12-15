@@ -3,7 +3,7 @@ const front = document.querySelector<HTMLElement>('.front:has([data-observatory]
 if (front) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const selectors = ['[data-inquiry-chapter]', '.agenda-band', '.team-spread', '.publications-band', '#proyectos-pic'];
-  const colors = [[22,51,107],[183,215,244],[239,246,252],[112,166,220],[29,63,120],[196,222,243],[29,57,101],[232,242,251],[181,206,232],[227,239,250]];
+  const colors = [[22,51,107],[183,215,244],[196,222,243],[29,57,101],[232,242,251],[181,206,232],[227,239,250]];
   const chapters = [...front.querySelectorAll<HTMLElement>(selectors.join(','))].sort((a,b) =>
     a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
   );

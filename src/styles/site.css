@@ -84,3 +84,4 @@ figcaption{margin-top:.5rem;color:var(--muted);font-size:.9rem}
   .head-inner #nav{gap:.2rem}
   .head-inner #nav a{padding-inline:.35rem}
 }
+.footer-brand img{display:block;width:9rem;max-width:100%;height:auto}
